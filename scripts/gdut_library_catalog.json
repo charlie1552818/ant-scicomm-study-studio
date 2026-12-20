@@ -1,0 +1,78 @@
+{
+  "portalUrl": "https://library.gdut.edu.cn/",
+  "checkedAt": "2026-12-20",
+  "loginEntryUrl": "https://opac.gdut.edu.cn/#/personalExternal/0",
+  "loginNote": "校园网 IP 环境下广工 OPAC、读秀、爱学术与广州地区高校图书馆联盟均免个人账号检索；如需纸本预约委托可进入 OPAC 我的图书馆登录，外文未购电子书可在对应详情页查看试读或通过联盟文献传递获取。",
+  "books": [
+    {
+      "title": "科学在行动：怎样在社会中跟随科学家和工程师 / Science in Action",
+      "author": "Bruno Latour 著；刘文旋、郑开 译；东方出版社 2005",
+      "role": "行动者网络理论奠基著作，阐释科学事实黑箱化、实验室转译与异质结盟",
+      "status": "found",
+      "callNumber": "G301/L111",
+      "holdings": "纸本 2 册全数在架可借：龙洞人文社会科学借阅室 A1442759、龙洞样本书库 A1442758",
+      "ebookNote": "OPAC 与读秀仅显示馆藏纸本，无电子全文",
+      "url": "https://opac.gdut.edu.cn/#/searchList/bookDetails/342904"
+    },
+    {
+      "title": "Reassembling the Social: An Introduction to Actor-Network-Theory / 重组社会",
+      "author": "Bruno Latour 著；Oxford University Press 2005",
+      "role": "行动者网络理论系统导论，阐明中介者与传递者、追踪联结与广义对称性",
+      "status": "login_required",
+      "callNumber": "广工 OPAC 暂无馆藏；同类中文馆藏见刘鹏主编《行动者网络理论：理论、方法与实践》N02-53/L73",
+      "holdings": "广工 OPAC 另藏 Latour《我们从未现代过》《自然的政治》《阿拉米斯，或对技术的爱》N02/L111 纸本可借",
+      "ebookNote": "爱学术收录 2005 年牛津英文原版，校园 IP 支持免登录试读，全文未购需登录荐购或经广州高校联盟查询文献传递",
+      "url": "https://www.iresearchbook.cn/f/ebook/detail?id=93aa4ab02c574fb3aa7c9d280be20fb8"
+    },
+    {
+      "title": "Mapping the Dynamics of Science and Technology: Sociology of Science in the Real World",
+      "author": "Michel Callon, John Law, Arie Rip 编；Palgrave Macmillan 1986",
+      "role": "收录论文核心参考文献 [7] Callon 1986 电动车案例原典，定义行动者世界、必经点与转译",
+      "status": "login_required",
+      "callNumber": "广工 OPAC 无纸本馆藏；站内原件库已收录第 2 章 R07 原文 PDF",
+      "holdings": "Springer Nature Link 收录 1986 年全书目录与摘要；广州地区高校图书馆联盟有外文条目",
+      "ebookNote": "Springer 页面提示需机构订阅权限登录查看全文；日常学习可直接打开站内 R07 扫描原件阅读",
+      "url": "https://link.springer.com/book/10.1007/978-1-349-07408-2"
+    },
+    {
+      "title": "社会网络分析：方法与应用 / Social Network Analysis: Methods and Applications",
+      "author": "Stanley Wasserman, Katherine Faust 著；陈禹、孙彩虹 译；中国人民大学出版社 2012",
+      "role": "社会网络分析标准方法教材，覆盖连通分量、中心性、二模隶属网络投影与凝聚子群",
+      "status": "found",
+      "callNumber": "C915/W71",
+      "holdings": "纸本 3 册全数在架可借：龙洞人文社科 A2996156、龙洞信息共享空间 A2996157、大学城密集书库 A2996155",
+      "ebookNote": "OPAC 与读秀仅显示馆藏纸本，无电子全文",
+      "url": "https://opac.gdut.edu.cn/#/searchList/bookDetails/550435"
+    },
+    {
+      "title": "Networks: An Introduction / 网络科学导论",
+      "author": "M. E. J. Newman 著；Oxford University Press 2010",
+      "role": "加权网络、随机零模型、模块度社区发现与路径效率经典教材",
+      "status": "not_found",
+      "callNumber": "广工 OPAC 暂无馆藏；站内已内嵌作者 2004 与 2006 两篇合法开放 arXiv 原典 L04、L06",
+      "holdings": "广州地区高校图书馆联盟收录 2010 年牛津版外文条目，提供免费部分试读与图书馆文献传递",
+      "ebookNote": "日常公式推导可直接站内查阅 L04 加权网络与 L06 模块度原典，也可经联盟链接申请文献传递",
+      "url": "http://eng.th.superlib.net/views/specific/2929/FBookDetail.jsp?dxNumber=164019969000&d=21ECE8D0CCC07BE5FA828CFE443B60C4#ctop"
+    },
+    {
+      "title": "结构洞：竞争的社会结构 / Structural Holes",
+      "author": "Ronald S. Burt 著；任敏、李璐、林虹 译；格致出版社 2017 / 汉语大词典出版社 2008",
+      "role": "直接支撑论文表 7 中 Burt 限制度与有效规模测度及跨界桥接枢纽解释",
+      "status": "found",
+      "callNumber": "C912/B91（2017 版 4 册） / C912/R26（2008 版 3 册）",
+      "holdings": "两版次共 7 册纸本全数在架可借，大学城校区与龙洞校区人文社科借阅室均有复本",
+      "ebookNote": "读秀支持免登录部分试读与邮箱文献传递，单次最多申请 50 页",
+      "url": "https://book.duxiu.com/search?exp=0&sw=%E7%BB%93%E6%9E%84%E6%B4%9E&allsw=&channel=search&bCon=&ecode=utf-8&Field=1"
+    },
+    {
+      "title": "整体网分析：UCINET 等软件实用指南（第 4 版 / 初版）",
+      "author": "刘军、杨张博 著；格致出版社 2026 / 2009",
+      "role": "中文社会网络分析实操经典，覆盖整体网密度、中心性、结构洞与凝聚子群软件计算",
+      "status": "found",
+      "callNumber": "C912.3-39/L72(4)（2026 版） / C912.3-39/L72（2009 版）",
+      "holdings": "第 4 版龙洞新书借阅区 2 册可借；2009 版东风路与大学城 2 册在架可借；另《社会网络分析导论》2004 版广工暂缺，华工、广外、暨大等广州联盟馆有藏",
+      "ebookNote": "读秀仅显示馆藏纸本；《社会网络分析导论》可通过右侧广州地区高校图书馆联盟链接查联盟馆藏",
+      "url": "http://book.th.superlib.net/views/specific/2929/bookDetail.jsp?dxNumber=000005075073&d=8BD0428C35DD4BAF42820B734DA4FAAF&fenlei=0310"
+    }
+  ]
+}

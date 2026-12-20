@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECE4D2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141311" />
+    <title>粤港澳大湾区高校科技传播行动者网络精研题库 — ANT SciComm Study Studio</title>
+    <meta
+      name="description"
+      content="面向《行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径》初稿、高亮佐证报告、全部 7 篇本地核心文献及 7 份公开课程讲义构建的交互式题库与站内原件溯源工作台。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ant-scicomm-study-theme-v1');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
