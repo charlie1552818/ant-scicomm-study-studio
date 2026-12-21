@@ -1,5 +1,18 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BookOpenCheck, GitBranch, Library, Moon, Search, Sun, X } from 'lucide-react';
+import {
+  BookOpenCheck,
+  Check,
+  CloudMoon,
+  GitBranch,
+  Keyboard,
+  Library,
+  Moon,
+  RefreshCw,
+  Search,
+  Sun,
+  Waves,
+  X,
+} from 'lucide-react';
 import type {
   AppView,
   EvidenceItem,
@@ -8,18 +21,31 @@ import type {
   PracticeState,
   StudyDataset,
 } from './types/study';
+import { loadPracticeState, savePracticeState } from './utils/storage';
 import {
-  loadPracticeState,
-  loadTheme,
-  savePracticeState,
-  saveTheme,
-  type ThemeMode,
-} from './utils/storage';
+  THEME_CYCLE,
+  THEME_META,
+  applyThemeToDom,
+  cycleThemeManually,
+  loadEffectiveTheme,
+  type EffectiveThemeResult,
+} from './utils/themeSchedule';
 import { LibraryView } from './components/LibraryView';
 import { LightboxModal } from './components/LightboxModal';
 import { MockExamBank } from './components/MockExamBank';
 import { PdfReaderDrawer } from './components/PdfReaderDrawer';
 import { ProofMapView } from './components/ProofMapView';
+
+const NAV_ITEMS: Array<{
+  id: AppView;
+  label: string;
+  shortLabel: string;
+  icon: typeof BookOpenCheck;
+}> = [
+  { id: 'mockbank', label: '在线刷题', shortLabel: '刷题', icon: BookOpenCheck },
+  { id: 'proofmap', label: '推导链与待测问题', shortLabel: '推导', icon: GitBranch },
+  { id: 'library', label: '原件与讲义库', shortLabel: '原件', icon: Library },
+];
 
 function readInitialView(): AppView {
   if (typeof window === 'undefined') return 'mockbank';
@@ -28,8 +54,46 @@ function readInitialView(): AppView {
   return 'mockbank';
 }
 
+function MiniProgressRing({ value, max, size = 20 }: { value: number; max: number; size?: number }) {
+  const strokeWidth = 2.5;
+  const pct = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
+  const r = (size - strokeWidth) / 2;
+  const c = 2 * Math.PI * r;
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={r}
+        fill="none"
+        stroke="var(--color-border-strong)"
+        strokeWidth={strokeWidth}
+      />
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={r}
+        fill="none"
+        stroke="var(--color-accent)"
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeDasharray={c}
+        strokeDashoffset={c * (1 - pct)}
+        transform={`rotate(-90 ${size / 2} ${size / 2})`}
+      />
+    </svg>
+  );
+}
+
 export function App() {
-  const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
+  const [themeState, setThemeState] = useState<EffectiveThemeResult>(() => loadEffectiveTheme());
+  const theme = themeState.theme;
+  const [globalToast, setGlobalToast] = useState<string | null>(null);
+  const [swWaitingWorker, setSwWaitingWorker] = useState<ServiceWorker | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileQuizFocus, setMobileQuizFocus] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+
   const [view, setView] = useState<AppView>(() => readInitialView());
   const [dataset, setDataset] = useState<StudyDataset | null>(null);
   const [dataError, setDataError] = useState<string | null>(null);
@@ -38,12 +102,74 @@ export function App() {
   const [drawerTarget, setDrawerTarget] = useState<PdfDrawerTarget | null>(null);
   const [jumpQuestionId, setJumpQuestionId] = useState<string | null>(null);
   const [jumpPaperId, setJumpPaperId] = useState<number | null>(null);
+  const [jumpTab, setJumpTab] = useState<'srs' | null>(null);
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState('');
 
   useEffect(() => {
-    saveTheme(theme);
+    applyThemeToDom(theme);
   }, [theme]);
+
+  useEffect(() => {
+    const syncByBeijingClock = () => {
+      const next = loadEffectiveTheme();
+      setThemeState((prev) => {
+        if (prev.theme !== next.theme) {
+          const root = document.documentElement;
+          root.classList.add('theme-switching');
+          applyThemeToDom(next.theme);
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              root.classList.remove('theme-switching');
+            });
+          });
+          setGlobalToast(
+            `北京时间 ${next.scheduled.timeLabel}（${next.scheduled.slotLabel}），已自动切换至：${THEME_META[next.theme].label}`,
+          );
+          window.setTimeout(() => setGlobalToast(null), 3000);
+          return next;
+        }
+        if (
+          prev.isManual !== next.isManual ||
+          prev.scheduled.slotKey !== next.scheduled.slotKey ||
+          prev.scheduled.timeLabel !== next.scheduled.timeLabel
+        ) {
+          return next;
+        }
+        return prev;
+      });
+    };
+
+    const timerId = window.setInterval(syncByBeijingClock, 20000);
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') syncByBeijingClock();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearInterval(timerId);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    const onSwUpdate = (ev: Event) => {
+      const customEv = ev as CustomEvent<{ waiting?: ServiceWorker }>;
+      if (customEv.detail?.waiting) setSwWaitingWorker(customEv.detail.waiting);
+    };
+    window.addEventListener('ant-scicomm-sw-update', onSwUpdate);
+    return () => window.removeEventListener('ant-scicomm-sw-update', onSwUpdate);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (view !== 'mockbank') setMobileQuizFocus(false);
+  }, [view]);
 
   useEffect(() => {
     let active = true;
@@ -67,14 +193,26 @@ export function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setShortcutsOpen(false);
         setQuickOpen((v) => !v);
-      } else if (e.key === 'Escape' && quickOpen) {
+      } else if (
+        e.key === '?' &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement | null)?.tagName || '')
+      ) {
+        e.preventDefault();
         setQuickOpen(false);
+        setShortcutsOpen((v) => !v);
+      } else if (e.key === 'Escape') {
+        if (quickOpen) setQuickOpen(false);
+        if (shortcutsOpen) setShortcutsOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [quickOpen]);
+  }, [quickOpen, shortcutsOpen]);
 
   const switchView = useCallback((next: AppView) => {
     setView(next);
@@ -138,6 +276,25 @@ export function App() {
     });
   }, []);
 
+  const handleToggleTheme = useCallback(() => {
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+    const next = cycleThemeManually(themeState.theme);
+    applyThemeToDom(next.theme);
+    setThemeState(next);
+    setGlobalToast(
+      next.isManual
+        ? `已手动切换至：${THEME_META[next.theme].label}（当前时段内有效，下一北京时间时段自动恢复）`
+        : `已恢复当前北京时间自动主题：${THEME_META[next.theme].label}`,
+    );
+    window.setTimeout(() => setGlobalToast(null), 2600);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        root.classList.remove('theme-switching');
+      });
+    });
+  }, [themeState.theme]);
+
   const quickResults = useMemo(() => {
     const kw = quickQuery.trim().toLowerCase();
     if (!kw || !dataset) return { qs: [], papers: [], docs: [] };
@@ -171,11 +328,39 @@ export function App() {
     return { qs, papers, docs };
   }, [quickQuery, dataset]);
 
-  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  const topbarStats = useMemo(() => {
+    const total = dataset?.questions.length || 0;
+    const now = Date.now();
+    let done = 0;
+    let due = 0;
+    if (dataset) {
+      for (const q of dataset.questions) {
+        if (practice.doneKeys[q.id]) done++;
+        const nextDue = practice.srsNextDue[q.id];
+        if (nextDue !== undefined && nextDue <= now) due++;
+      }
+    }
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    return { total, done, due, pct };
+  }, [dataset, practice.doneKeys, practice.srsNextDue]);
+
+  const nextTheme = THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
+  const themeTooltip = `当前：${THEME_META[theme].label}（${
+    themeState.isManual ? '手动覆盖' : '自动'
+  } · 北京时间 ${themeState.scheduled.timeLabel} ${themeState.scheduled.slotLabel}）· 点击切换至「${
+    THEME_META[nextTheme].short
+  }」`;
 
   return (
-    <div className="app-shell">
-      <header className="topbar">
+    <div className={mobileQuizFocus ? 'app-shell app-shell--quiz-focus' : 'app-shell'}>
+      {globalToast && (
+        <div className="toast-notice" role="status" aria-live="polite">
+          <Check size={15} aria-hidden="true" />
+          <span>{globalToast}</span>
+        </div>
+      )}
+
+      <header className={scrolled ? 'topbar topbar--scrolled' : 'topbar'}>
         <div className="topbar__inner">
           <div className="brand-wrap">
             <button
@@ -188,59 +373,98 @@ export function App() {
               </span>
               <span className="brand-title">行动者网络科技传播题库</span>
             </button>
-            <span className="brand-sub hide-mobile">GBA-ANT / 16 Openable Docs</span>
           </div>
 
-          <nav className="topnav" aria-label="主功能导航">
-            <button
-              type="button"
-              className={view === 'mockbank' ? 'topnav__btn topnav__btn--active' : 'topnav__btn'}
-              onClick={() => switchView('mockbank')}
-            >
-              <BookOpenCheck size={15} aria-hidden="true" />
-              <span>在线刷题</span>
-            </button>
-            <button
-              type="button"
-              className={view === 'proofmap' ? 'topnav__btn topnav__btn--active' : 'topnav__btn'}
-              onClick={() => switchView('proofmap')}
-            >
-              <GitBranch size={15} aria-hidden="true" />
-              <span>推导链与待测问题</span>
-            </button>
-            <button
-              type="button"
-              className={view === 'library' ? 'topnav__btn topnav__btn--active' : 'topnav__btn'}
-              onClick={() => switchView('library')}
-            >
-              <Library size={15} aria-hidden="true" />
-              <span>原件与讲义库</span>
-            </button>
+          <nav className="primary-tabs" role="tablist" aria-label="主功能导航">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const selected = view === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  className="primary-tab"
+                  onClick={() => switchView(item.id)}
+                >
+                  <Icon size={15} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
           </nav>
 
           <div className="topbar__actions">
             <button
               type="button"
-              className="btn btn--secondary btn--sm"
+              className="topbar-search-btn"
               onClick={() => setQuickOpen(true)}
               title="全局检索题目、公式、原文引句与本地原件"
             >
               <Search size={14} aria-hidden="true" />
-              <span className="hide-mobile">全局检索</span>
+              <span className="hide-mobile">搜索</span>
               <kbd className="kbd mono hide-mobile">Ctrl K</kbd>
+            </button>
+
+            {topbarStats.due > 0 && (
+              <button
+                type="button"
+                className="srs-due-pill num"
+                onClick={() => {
+                  switchView('mockbank');
+                  setJumpTab('srs');
+                }}
+                title="点击前往今日待复习题目"
+              >
+                待复习 {topbarStats.due}
+              </button>
+            )}
+
+            {topbarStats.total > 0 && (
+              <button
+                type="button"
+                className="progress-widget hide-mobile"
+                onClick={() => switchView('mockbank')}
+                title={`已练习 ${topbarStats.done}/${topbarStats.total} · ${topbarStats.pct}%`}
+              >
+                <MiniProgressRing value={topbarStats.done} max={topbarStats.total} />
+                <span className="progress-widget__pair num">
+                  <strong>
+                    {topbarStats.done}/{topbarStats.total}
+                  </strong>
+                  <span>· {topbarStats.pct}%</span>
+                </span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              className="icon-btn hide-mobile"
+              aria-label="键盘快捷键速查"
+              title="键盘快捷键速查"
+              onClick={() => setShortcutsOpen(true)}
+            >
+              <Keyboard size={15} aria-hidden="true" />
             </button>
 
             <button
               type="button"
-              className="icon-btn"
-              aria-label={theme === 'dark' ? '切换浅色纸面模式' : '切换深色炭纸模式'}
-              onClick={toggleTheme}
+              className="theme-cycle-btn"
+              aria-label={themeTooltip}
+              title={themeTooltip}
+              onClick={handleToggleTheme}
             >
-              {theme === 'dark' ? (
+              {theme === 'suncoast' ? (
+                <Waves size={16} aria-hidden="true" />
+              ) : theme === 'suncoast-dark' ? (
+                <CloudMoon size={16} aria-hidden="true" />
+              ) : theme === 'light' ? (
                 <Sun size={16} aria-hidden="true" />
               ) : (
                 <Moon size={16} aria-hidden="true" />
               )}
+              <span>{THEME_META[theme].short}</span>
             </button>
           </div>
         </div>
@@ -269,6 +493,9 @@ export function App() {
             onClearJump={() => setJumpQuestionId(null)}
             jumpPaperId={jumpPaperId}
             onClearJumpPaper={() => setJumpPaperId(null)}
+            jumpTab={jumpTab}
+            onClearJumpTab={() => setJumpTab(null)}
+            onQuizFocusChange={setMobileQuizFocus}
           />
         )}
 
@@ -290,6 +517,26 @@ export function App() {
           />
         )}
       </main>
+
+      <nav className="mobile-bottom-nav" role="tablist" aria-label="移动端主导航">
+        {NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const selected = view === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              className="mobile-bottom-nav__btn"
+              onClick={() => switchView(item.id)}
+            >
+              <Icon size={20} aria-hidden="true" />
+              <span>{item.shortLabel}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       <LightboxModal
         item={zoomItem}
@@ -410,6 +657,72 @@ export function App() {
               )}
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Shortcuts Help Modal */}
+      {shortcutsOpen && (
+        <div
+          className="modal-scrim"
+          onClick={() => setShortcutsOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="键盘快捷键速查"
+        >
+          <div className="shortcuts-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="shortcuts-modal__head">
+              <strong>键盘快捷键速查</strong>
+              <button
+                type="button"
+                className="icon-btn icon-btn--sm"
+                aria-label="关闭快捷键帮助"
+                onClick={() => setShortcutsOpen(false)}
+              >
+                <X size={15} aria-hidden="true" />
+              </button>
+            </div>
+            <div className="shortcuts-list">
+              <div className="shortcuts-row">
+                <span>选择题快速作答</span>
+                <kbd className="kbd mono">A – D / 1 – 4</kbd>
+              </div>
+              <div className="shortcuts-row">
+                <span>上一题 / 下一题</span>
+                <kbd className="kbd mono">← / →</kbd>
+              </div>
+              <div className="shortcuts-row">
+                <span>全局搜索题目、文献与讲义</span>
+                <kbd className="kbd mono">Ctrl + K</kbd>
+              </div>
+              <div className="shortcuts-row">
+                <span>切换快捷键帮助弹窗</span>
+                <kbd className="kbd mono">?</kbd>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* PWA Update Toast */}
+      {swWaitingWorker && (
+        <div className="sw-update-toast" role="status" aria-live="polite">
+          <span>发现新版本内容已就绪</span>
+          <button
+            type="button"
+            className="btn btn--primary btn--xs"
+            onClick={() => swWaitingWorker.postMessage({ type: 'SKIP_WAITING' })}
+          >
+            <RefreshCw size={13} aria-hidden="true" />
+            <span>点击刷新</span>
+          </button>
+          <button
+            type="button"
+            className="icon-btn icon-btn--sm"
+            aria-label="稍后刷新"
+            onClick={() => setSwWaitingWorker(null)}
+          >
+            <X size={14} aria-hidden="true" />
+          </button>
         </div>
       )}
     </div>

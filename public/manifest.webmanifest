@@ -1,0 +1,40 @@
+{
+  "id": "/ant-scicomm-study-studio/",
+  "name": "粤港澳大湾区高校科技传播行动者网络精研题库 — ANT SciComm Study Studio",
+  "short_name": "科技传播题库",
+  "description": "面向行动者网络科技传播研究论文、本地核心文献与公开课程讲义的离线刷题与原文溯源工作台。",
+  "start_url": "/ant-scicomm-study-studio/?view=mockbank",
+  "scope": "/ant-scicomm-study-studio/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF6E6",
+  "theme_color": "#FFF6E6",
+  "lang": "zh-CN",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "/ant-scicomm-study-studio/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ant-scicomm-study-studio/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/ant-scicomm-study-studio/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ant-scicomm-study-studio/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

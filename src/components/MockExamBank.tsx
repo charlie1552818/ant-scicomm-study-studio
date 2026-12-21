@@ -60,6 +60,9 @@ interface MockExamBankProps {
   onClearJump?: () => void;
   jumpPaperId?: number | null;
   onClearJumpPaper?: () => void;
+  jumpTab?: 'srs' | null;
+  onClearJumpTab?: () => void;
+  onQuizFocusChange?: (active: boolean) => void;
 }
 
 type BankTab = 'papers' | 'custom' | 'wrong' | 'bookmarks' | 'srs' | 'search';
@@ -329,6 +332,9 @@ export function MockExamBank({
   onClearJump,
   jumpPaperId,
   onClearJumpPaper,
+  jumpTab,
+  onClearJumpTab,
+  onQuizFocusChange,
 }: MockExamBankProps) {
   const [tab, setTab] = useState<BankTab>('papers');
   const [paperScope, setPaperScope] = useState<PaperScope>('all');
@@ -606,6 +612,21 @@ export function MockExamBank({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, activePaper?.id, safeIndex]);
+
+  // Handle jump from topbar SRS pill
+  useEffect(() => {
+    if (!jumpTab) return;
+    setTab(jumpTab);
+    setCurIndex(0);
+    setLastSubmission(null);
+    onClearJumpTab?.();
+  }, [jumpTab, onClearJumpTab]);
+
+  // Report phone quiz focus mode so mobile bottom nav yields space to sticky quiz bar
+  useEffect(() => {
+    onQuizFocusChange?.(tab !== 'search' && activeQuestions.length > 0);
+    return () => onQuizFocusChange?.(false);
+  }, [tab, activeQuestions.length, onQuizFocusChange]);
 
   // Reset collapsed attempt history when switching question
   useEffect(() => {
