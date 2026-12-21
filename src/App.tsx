@@ -369,9 +369,19 @@ export function App() {
               onClick={() => switchView('mockbank')}
             >
               <span className="brand-stamp" aria-hidden="true">
-                AN
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M9.8 6.5H15M6.5 9.8V15M17.5 9V14.2M9 17.5H14.2M8.9 8.9L15.1 15.1"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                  <circle cx="6.5" cy="6.5" r="3.5" fill="currentColor" />
+                  <rect x="15" y="4" width="5" height="5" stroke="currentColor" strokeWidth="2" />
+                  <rect x="4" y="15" width="5" height="5" stroke="currentColor" strokeWidth="2" />
+                  <circle cx="17.5" cy="17.5" r="3.5" fill="currentColor" />
+                </svg>
               </span>
-              <span className="brand-title">行动者网络科技传播题库</span>
+              <span className="brand-title">行动者网络</span>
             </button>
           </div>
 
