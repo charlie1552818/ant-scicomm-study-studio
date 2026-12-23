@@ -3190,3 +3190,199 @@ html.theme-switching *::after {
     justify-content: space-between;
   }
 }
+
+/* =====================================================================
+ * Question + Options + My-Answer Snapshot Card (No Explanation)
+ * ===================================================================== */
+.btn--shot-ok {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.q-shot-mount {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 760px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.q-shot-sheet {
+  width: 760px;
+  padding: var(--space-5);
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.q-shot-card {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.q-shot-card__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.q-shot-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.q-shot-card__brand {
+  flex-shrink: 0;
+  font-size: var(--text-12);
+  font-weight: 700;
+  color: var(--color-text-3);
+  letter-spacing: 0.04em;
+}
+
+.q-shot-card__paper {
+  font-size: var(--text-12);
+  color: var(--color-text-3);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.q-shot-card__stem-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-canvas);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip);
+}
+
+.q-shot-card__title {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  font-size: var(--text-16);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.q-shot-card__stem {
+  font-size: var(--text-14);
+  color: var(--color-text);
+}
+
+.q-shot-card__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.q-shot-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.q-shot-opt--picked {
+  border-color: var(--color-accent);
+  border-width: 2px;
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+.q-shot-opt__bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-chip);
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-size: var(--text-12);
+  font-weight: 700;
+}
+
+.q-shot-opt--picked .q-shot-opt__bubble {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.q-shot-opt__text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.55;
+  padding-top: 2px;
+}
+
+.q-shot-opt__tag {
+  flex-shrink: 0;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-12);
+  font-weight: 700;
+}
+
+.q-shot-card__answer {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-gold-soft);
+  color: var(--color-text);
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius-chip);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.q-shot-card__answer-head {
+  font-size: var(--text-12);
+  font-weight: 700;
+  color: var(--color-gold-ink);
+}
+
+.q-shot-card__answer-val {
+  font-size: var(--text-14);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.q-shot-card__draft {
+  font-size: var(--text-13);
+  line-height: 1.65;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.q-shot-card__answer-empty {
+  font-size: var(--text-13);
+  color: var(--color-text-3);
+}

@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Award,
   Bookmark,
+  Camera,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -46,6 +47,10 @@ import type {
 } from '../types/study';
 import { computeNextSrsDue, createEmptyPracticeState } from '../utils/storage';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
+import {
+  copyQuestionImageToClipboard,
+  type SnapshotOptionItem,
+} from '../utils/captureQuestionImage';
 import { RichMathMarkdown } from './RichMathMarkdown';
 import { EvidenceStrip } from './EvidenceStrip';
 
@@ -363,6 +368,9 @@ export function MockExamBank({
   const [expandedSubId, setExpandedSubId] = useState<string | null>(null);
   const [browseReturnActive, setBrowseReturnActive] = useState<boolean>(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [capturingId, setCapturingId] = useState<string | null>(null);
+  const [copiedShotId, setCopiedShotId] = useState<string | null>(null);
+  const shotFeedbackTimerRef = useRef<number | null>(null);
 
   // Exam countdown timer
   const [timerDurationMin, setTimerDurationMin] = useState<number>(30);
@@ -400,6 +408,45 @@ export function MockExamBank({
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 2600);
   }, []);
+
+  const handleCopyQuestionShot = useCallback(
+    async (
+      q: StudyQuestion,
+      options: SnapshotOptionItem[],
+      paperLabel?: string,
+      positionLabel?: string,
+    ) => {
+      if (capturingId) return;
+      setCapturingId(q.id);
+      try {
+        const result = await copyQuestionImageToClipboard({
+          question: q,
+          options,
+          selectedOriginalKeys: practice.selectedOptions[q.id] || [],
+          draftText: practice.selfDrafts[q.id] || '',
+          paperLabel,
+          positionLabel,
+        });
+        setCopiedShotId(q.id);
+        if (shotFeedbackTimerRef.current) {
+          window.clearTimeout(shotFeedbackTimerRef.current);
+        }
+        shotFeedbackTimerRef.current = window.setTimeout(() => {
+          setCopiedShotId((prev) => (prev === q.id ? null : prev));
+        }, 2200);
+        if (result === 'copied') {
+          showToast(`已将 ${q.id} 题目与我的作答截图复制到剪贴板，不含解析，可直接粘贴`);
+        } else {
+          showToast(`当前环境限制写入图片剪贴板，已自动下载 ${q.id} 题图 PNG`);
+        }
+      } catch {
+        showToast('题图生成失败，请稍后重试');
+      } finally {
+        setCapturingId((prev) => (prev === q.id ? null : prev));
+      }
+    },
+    [capturingId, practice.selectedOptions, practice.selfDrafts, showToast],
+  );
 
   const qById = useMemo(() => {
     const map = new Map<string, StudyQuestion>();
@@ -2330,6 +2377,47 @@ export function MockExamBank({
                       <div className="q-card__head-actions">
                         <button
                           type="button"
+                          className={
+                            copiedShotId === currentQ.id
+                              ? 'btn btn--secondary btn--xs btn--shot-ok'
+                              : 'btn btn--secondary btn--xs'
+                          }
+                          disabled={capturingId !== null}
+                          title="把题干、选项与我的作答截图复制到剪贴板，不含解析，可直接粘贴"
+                          onClick={() =>
+                            void handleCopyQuestionShot(
+                              currentQ,
+                              currentShuffled
+                                ? currentShuffled.entries.map((e) => ({
+                                    displayKey: e.displayKey,
+                                    originalKey: e.originalKey,
+                                    text: e.item.text,
+                                  }))
+                                : currentQ.options.map((o) => ({
+                                    displayKey: o.key,
+                                    originalKey: o.key,
+                                    text: o.text,
+                                  })),
+                              rawDeck.title,
+                              `第 ${safeIndex + 1} / ${activeQuestions.length} 题`,
+                            )
+                          }
+                        >
+                          {copiedShotId === currentQ.id ? (
+                            <Check size={13} aria-hidden="true" />
+                          ) : (
+                            <Camera size={13} aria-hidden="true" />
+                          )}
+                          <span>
+                            {capturingId === currentQ.id
+                              ? '截图中…'
+                              : copiedShotId === currentQ.id
+                                ? '已复制题图'
+                                : '复制题图'}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
                           className={starred ? 'icon-btn icon-btn--sm icon-btn--active' : 'icon-btn icon-btn--sm'}
                           aria-label={starred ? '取消收藏' : '收藏此题'}
                           title={starred ? '已收藏，点击取消' : '收藏此题'}
@@ -2775,6 +2863,41 @@ export function MockExamBank({
                     <span className="meta-chip mono">{q.sectionTag}</span>
                   </div>
                   <div className="lib-actions">
+                    <button
+                      type="button"
+                      className={
+                        copiedShotId === q.id
+                          ? 'btn btn--secondary btn--xs btn--shot-ok'
+                          : 'btn btn--secondary btn--xs'
+                      }
+                      disabled={capturingId !== null}
+                      title="把题干、选项与我的作答截图复制到剪贴板，不含解析，可直接粘贴"
+                      onClick={() => {
+                        const p = dataset.papers.find((x) => x.id === q.paperId);
+                        void handleCopyQuestionShot(
+                          q,
+                          q.options.map((o) => ({
+                            displayKey: o.key,
+                            originalKey: o.key,
+                            text: o.text,
+                          })),
+                          p ? `${p.code} · ${p.title}` : undefined,
+                        );
+                      }}
+                    >
+                      {copiedShotId === q.id ? (
+                        <Check size={12} aria-hidden="true" />
+                      ) : (
+                        <Camera size={12} aria-hidden="true" />
+                      )}
+                      <span>
+                        {capturingId === q.id
+                          ? '截图中…'
+                          : copiedShotId === q.id
+                            ? '已复制'
+                            : '复制题图'}
+                      </span>
+                    </button>
                     {q.evidence[0] && (
                       <button
                         type="button"
