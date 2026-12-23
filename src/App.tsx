@@ -15,8 +15,10 @@ import {
 } from 'lucide-react';
 import type {
   AppView,
+  CodeDrawerTarget,
   EvidenceItem,
   OpenableDocument,
+  OpenableSourceFile,
   PdfDrawerTarget,
   PracticeState,
   StudyDataset,
@@ -30,6 +32,7 @@ import {
   loadEffectiveTheme,
   type EffectiveThemeResult,
 } from './utils/themeSchedule';
+import { CodeReaderDrawer } from './components/CodeReaderDrawer';
 import { LibraryView } from './components/LibraryView';
 import { LightboxModal } from './components/LightboxModal';
 import { MockExamBank } from './components/MockExamBank';
@@ -44,7 +47,7 @@ const NAV_ITEMS: Array<{
 }> = [
   { id: 'mockbank', label: '在线刷题', shortLabel: '刷题', icon: BookOpenCheck },
   { id: 'proofmap', label: '推导链与待测问题', shortLabel: '推导', icon: GitBranch },
-  { id: 'library', label: '原件与讲义库', shortLabel: '原件', icon: Library },
+  { id: 'library', label: '原件与源码库', shortLabel: '原件', icon: Library },
 ];
 
 function readInitialView(): AppView {
@@ -100,6 +103,7 @@ export function App() {
   const [practice, setPractice] = useState<PracticeState>(() => loadPracticeState());
   const [zoomItem, setZoomItem] = useState<EvidenceItem | null>(null);
   const [drawerTarget, setDrawerTarget] = useState<PdfDrawerTarget | null>(null);
+  const [codeTarget, setCodeTarget] = useState<CodeDrawerTarget | null>(null);
   const [jumpQuestionId, setJumpQuestionId] = useState<string | null>(null);
   const [jumpPaperId, setJumpPaperId] = useState<number | null>(null);
   const [jumpTab, setJumpTab] = useState<'srs' | null>(null);
@@ -252,6 +256,7 @@ export function App() {
 
   const handleOpenEvidencePdf = useCallback((ev: EvidenceItem) => {
     if (!ev.pdfUrl) return;
+    setCodeTarget(null);
     setDrawerTarget({
       docCode: ev.docCode,
       docTitle: ev.docTitle,
@@ -265,6 +270,7 @@ export function App() {
   }, []);
 
   const handleOpenDocument = useCallback((doc: OpenableDocument, page = 1) => {
+    setCodeTarget(null);
     setDrawerTarget({
       docCode: doc.docCode,
       docTitle: doc.title,
@@ -273,6 +279,22 @@ export function App() {
       totalPages: doc.totalPages,
       whyRelevant: doc.sourceNote,
       sourceKind: doc.group,
+    });
+  }, []);
+
+  const handleOpenCodeJump = useCallback((target: CodeDrawerTarget) => {
+    setDrawerTarget(null);
+    setCodeTarget(target);
+  }, []);
+
+  const handleOpenSourceFile = useCallback((sf: OpenableSourceFile) => {
+    setDrawerTarget(null);
+    setCodeTarget({
+      filePath: sf.filePath,
+      fileTitle: `${sf.fileName} · ${sf.title}`,
+      language: sf.language,
+      url: sf.url,
+      whyRelevant: sf.title,
     });
   }, []);
 
@@ -297,7 +319,7 @@ export function App() {
 
   const quickResults = useMemo(() => {
     const kw = quickQuery.trim().toLowerCase();
-    if (!kw || !dataset) return { qs: [], papers: [], docs: [] };
+    if (!kw || !dataset) return { qs: [], papers: [], docs: [], codes: [] };
     const qs = dataset.questions
       .filter(
         (q) =>
@@ -305,6 +327,8 @@ export function App() {
           q.title.toLowerCase().includes(kw) ||
           q.moduleTag.toLowerCase().includes(kw) ||
           q.sectionTag.toLowerCase().includes(kw) ||
+          (q.sentenceId && q.sentenceId.toLowerCase().includes(kw)) ||
+          (q.codeJump && q.codeJump.filePath.toLowerCase().includes(kw)) ||
           q.evidence.some((e) => e.quote.toLowerCase().includes(kw)),
       )
       .slice(0, 8);
@@ -325,7 +349,15 @@ export function App() {
           d.authors.toLowerCase().includes(kw),
       )
       .slice(0, 5);
-    return { qs, papers, docs };
+    const codes = (dataset.sourceFiles || [])
+      .filter(
+        (sf) =>
+          sf.fileName.toLowerCase().includes(kw) ||
+          sf.filePath.toLowerCase().includes(kw) ||
+          sf.title.toLowerCase().includes(kw),
+      )
+      .slice(0, 5);
+    return { qs, papers, docs, codes };
   }, [quickQuery, dataset]);
 
   const topbarStats = useMemo(() => {
@@ -410,7 +442,7 @@ export function App() {
               type="button"
               className="topbar-search-btn"
               onClick={() => setQuickOpen(true)}
-              title="全局检索题目、公式、原文引句与本地原件"
+              title="全局检索题目、公式、原文引句、本地原件与源码"
             >
               <Search size={14} aria-hidden="true" />
               <span className="hide-mobile">搜索</span>
@@ -488,7 +520,9 @@ export function App() {
         )}
 
         {!dataset && !dataError && (
-          <div className="panel empty-state">正在加载论文、7 篇核心文献与 7 份公开讲义完整题库…</div>
+          <div className="panel empty-state">
+            正在加载新版论文 146 句挖空题、图表素材、10 篇核心文献、7 份讲义与 10 份本地源码题库…
+          </div>
         )}
 
         {dataset && view === 'mockbank' && (
@@ -499,6 +533,7 @@ export function App() {
             onZoomEvidence={setZoomItem}
             onOpenEvidencePdf={handleOpenEvidencePdf}
             onOpenDocument={handleOpenDocument}
+            onOpenCodeJump={handleOpenCodeJump}
             jumpQuestionId={jumpQuestionId}
             onClearJump={() => setJumpQuestionId(null)}
             jumpPaperId={jumpPaperId}
@@ -524,6 +559,7 @@ export function App() {
             practice={practice}
             onSelectPaper={handleSelectPaperFromLibrary}
             onOpenDocument={handleOpenDocument}
+            onOpenSourceFile={handleOpenSourceFile}
           />
         )}
       </main>
@@ -556,6 +592,8 @@ export function App() {
 
       <PdfReaderDrawer target={drawerTarget} onClose={() => setDrawerTarget(null)} />
 
+      <CodeReaderDrawer target={codeTarget} onClose={() => setCodeTarget(null)} />
+
       {/* Ctrl+K Quick Jump Modal */}
       {quickOpen && (
         <div
@@ -563,7 +601,7 @@ export function App() {
           onClick={() => setQuickOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="全局题库、文献与讲义检索"
+          aria-label="全局题库、文献与源码检索"
         >
           <div className="panel panel--framed quick-modal" onClick={(e) => e.stopPropagation()}>
             <div className="quick-modal__bar">
@@ -572,7 +610,7 @@ export function App() {
                 autoFocus
                 type="search"
                 className="quick-modal__input"
-                placeholder="检索题目、公式、原文引句或原件，例如：关系转译、EffW、Louvain、Burt、Callon、Law…"
+                placeholder="检索题目、句号 S001、Curveball、Latour、Kitagawa、P23 或本地源码文件名…"
                 value={quickQuery}
                 onChange={(e) => setQuickQuery(e.target.value)}
               />
@@ -589,7 +627,7 @@ export function App() {
             <div className="quick-modal__body">
               {!quickQuery.trim() ? (
                 <p className="quick-modal__hint">
-                  输入关键词直达对应题目、参考文献套卷，或直接在站内打开对应本地 PDF 与公开课程讲义。
+                  输入关键词直达对应挖空题目、图表素材卷、本地文献 PDF，或直接打开 R/Python 源码文件定位到具体行。
                 </p>
               ) : (
                 <>
@@ -637,6 +675,29 @@ export function App() {
                     </div>
                   )}
 
+                  {quickResults.codes.length > 0 && (
+                    <div className="quick-group">
+                      <div className="quick-group__title">站内打开本地源码</div>
+                      {quickResults.codes.map((sf) => (
+                        <button
+                          key={sf.filePath}
+                          type="button"
+                          className="quick-row"
+                          onClick={() => {
+                            setQuickOpen(false);
+                            handleOpenSourceFile(sf);
+                          }}
+                        >
+                          <span className="mono quick-row__id">{sf.language.toUpperCase()}</span>
+                          <span className="quick-row__text">
+                            {sf.fileName} · {sf.title}
+                          </span>
+                          <span className="meta-chip mono">{sf.lineCount} 行</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
                   {quickResults.docs.length > 0 && (
                     <div className="quick-group">
                       <div className="quick-group__title">站内打开原件 PDF</div>
@@ -660,6 +721,7 @@ export function App() {
 
                   {quickResults.qs.length === 0 &&
                     quickResults.papers.length === 0 &&
+                    quickResults.codes.length === 0 &&
                     quickResults.docs.length === 0 && (
                       <p className="quick-modal__hint">没有找到匹配结果，请更换关键词重试。</p>
                     )}
@@ -694,14 +756,14 @@ export function App() {
             <div className="shortcuts-list">
               <div className="shortcuts-row">
                 <span>选择题快速作答</span>
-                <kbd className="kbd mono">A – D / 1 – 4</kbd>
+                <kbd className="kbd mono">A - D / 1 - 4</kbd>
               </div>
               <div className="shortcuts-row">
                 <span>上一题 / 下一题</span>
                 <kbd className="kbd mono">← / →</kbd>
               </div>
               <div className="shortcuts-row">
-                <span>全局搜索题目、文献与讲义</span>
+                <span>全局搜索题目、文献与本地源码</span>
                 <kbd className="kbd mono">Ctrl + K</kbd>
               </div>
               <div className="shortcuts-row">

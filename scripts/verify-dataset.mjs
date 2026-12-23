@@ -14,8 +14,11 @@ let formulas = 0;
 let katexErrors = 0;
 let missingImages = 0;
 let missingPdfs = 0;
-let missingEvidence = 0;
+let missingSources = 0;
+let missingStimuli = 0;
+let missingProvenance = 0;
 let missingQuotes = 0;
+let badCodeLineRanges = 0;
 
 for (const d of dataset.documents || []) {
   const rel = (d.pdfUrl || '').replace(/^\.\//, '');
@@ -26,12 +29,26 @@ for (const d of dataset.documents || []) {
   }
 }
 
+const sourceLineCounts = new Map();
+for (const sf of dataset.sourceFiles || []) {
+  const rel = (sf.url || '').replace(/^\.\//, '');
+  const full = path.join(root, 'public', rel);
+  if (!rel || !fs.existsSync(full) || fs.statSync(full).size < 10) {
+    missingSources++;
+    console.error('MISSING SOURCE FILE:', sf.filePath, full);
+  } else {
+    const lc = fs.readFileSync(full, 'utf8').split(/\r?\n/).length;
+    sourceLineCounts.set(sf.filePath, lc);
+  }
+}
+
 for (const q of dataset.questions) {
+  // Check KaTeX outside fenced code blocks
   const texts = [
     q.title || '',
-    q.stemMarkdown || '',
-    q.answerMarkdown || '',
-    ...(q.options || []).map((o) => o.text || ''),
+    (q.stemMarkdown || '').replace(/```[\s\S]*?```/g, ''),
+    (q.answerMarkdown || '').replace(/```[\s\S]*?```/g, ''),
+    ...(q.options || []).map((o) => (o.text || '').replace(/`[^`\n]+?`/g, '')),
     ...(q.evidence || []).map((e) => e.whyRelevant || ''),
   ];
   for (const t of texts) {
@@ -49,12 +66,39 @@ for (const q of dataset.questions) {
       }
     }
   }
-  if (!Array.isArray(q.evidence) || q.evidence.length === 0) {
-    missingEvidence++;
-    console.error('MISSING EVIDENCE:', q.id);
-    continue;
+
+  const hasPdfEv = Array.isArray(q.evidence) && q.evidence.length > 0;
+  const hasCodeJump = Boolean(q.codeJump && q.codeJump.filePath);
+  if (!hasPdfEv && !hasCodeJump) {
+    missingProvenance++;
+    console.error('MISSING PROVENANCE (no evidence & no codeJump):', q.id);
   }
-  for (const ev of q.evidence) {
+
+  if (hasCodeJump) {
+    const lc = sourceLineCounts.get(q.codeJump.filePath);
+    if (!lc) {
+      missingSources++;
+      console.error('MISSING CODEJUMP FILE:', q.id, q.codeJump.filePath);
+    } else if (
+      q.codeJump.startLine < 1 ||
+      q.codeJump.endLine > lc ||
+      q.codeJump.startLine > q.codeJump.endLine
+    ) {
+      badCodeLineRanges++;
+      console.error('BAD CODEJUMP LINES:', q.id, q.codeJump.filePath, q.codeJump.startLine, q.codeJump.endLine, lc);
+    }
+  }
+
+  for (const simg of q.stemImages || []) {
+    const rel = (simg.imageUrl || '').replace(/^\.\//, '');
+    const full = path.join(root, 'public', rel);
+    if (!rel || !fs.existsSync(full) || fs.statSync(full).size < 1000) {
+      missingStimuli++;
+      console.error('MISSING STIMULUS IMAGE:', q.id, full);
+    }
+  }
+
+  for (const ev of q.evidence || []) {
     if (!ev.quote || !ev.quote.trim()) {
       missingQuotes++;
       console.error('MISSING QUOTE:', q.id, ev.docCode);
@@ -80,9 +124,29 @@ for (const q of dataset.questions) {
   }
 }
 
+const sentenceCov = dataset.summary?.revisedSentenceCoverage || 0;
+if (sentenceCov !== 146) {
+  console.error(`EXPECTED 146/146 revised sentence coverage, got ${sentenceCov}`);
+  process.exit(1);
+}
+
 console.log(
-  `Verified ${dataset.papers.length} papers, ${dataset.questions.length} questions, ${(dataset.documents || []).length} openable PDFs, ${formulas} KaTeX formulas (${katexErrors} errors), missingEvidence=${missingEvidence}, missingQuotes=${missingQuotes}, missingImages=${missingImages}, missingPdfs=${missingPdfs}.`,
+  `Verified ${dataset.papers.length} papers, ${dataset.questions.length} questions (${sentenceCov}/146 sentences), ` +
+    `${(dataset.documents || []).length} PDFs, ${(dataset.sourceFiles || []).length} source files, ` +
+    `${formulas} KaTeX formulas (${katexErrors} errors), missingProvenance=${missingProvenance}, ` +
+    `missingQuotes=${missingQuotes}, missingImages=${missingImages}, missingStimuli=${missingStimuli}, ` +
+    `missingPdfs=${missingPdfs}, missingSources=${missingSources}, badCodeLineRanges=${badCodeLineRanges}.`,
 );
-if (katexErrors > 0 || missingImages > 0 || missingEvidence > 0 || missingQuotes > 0 || missingPdfs > 0) {
+
+if (
+  katexErrors > 0 ||
+  missingImages > 0 ||
+  missingStimuli > 0 ||
+  missingProvenance > 0 ||
+  missingQuotes > 0 ||
+  missingPdfs > 0 ||
+  missingSources > 0 ||
+  badCodeLineRanges > 0
+) {
   process.exit(1);
 }

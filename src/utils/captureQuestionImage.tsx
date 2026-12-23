@@ -149,6 +149,20 @@ function QuestionSnapshotCard({
           <div className="q-shot-card__stem">
             <RichMathMarkdown content={question.stemMarkdown} />
           </div>
+          {question.stemImages && question.stemImages.length > 0 && (
+            <div className="q-shot-card__stimuli">
+              {question.stemImages.map((simg, idx) => (
+                <figure key={idx} className="q-shot-stimulus">
+                  <img
+                    src={simg.imageUrl}
+                    alt={simg.caption}
+                    className="q-shot-stimulus__img"
+                  />
+                  <figcaption className="q-shot-stimulus__cap">{simg.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </div>
 
         {isObj && (
@@ -198,6 +212,29 @@ function nextFrame(): Promise<void> {
   });
 }
 
+async function waitForImages(container: HTMLElement): Promise<void> {
+  const imgs = Array.from(container.querySelectorAll('img'));
+  await Promise.all(
+    imgs.map(
+      (img) =>
+        new Promise<void>((resolve) => {
+          if (img.complete && img.naturalWidth > 0) {
+            if (typeof img.decode === 'function') {
+              img.decode().catch(() => undefined).finally(() => resolve());
+            } else {
+              resolve();
+            }
+            return;
+          }
+          const done = () => resolve();
+          img.addEventListener('load', done, { once: true });
+          img.addEventListener('error', done, { once: true });
+          window.setTimeout(done, 4000);
+        }),
+    ),
+  );
+}
+
 export async function renderQuestionToPngBlob(
   payload: QuestionSnapshotPayload,
 ): Promise<Blob> {
@@ -216,6 +253,9 @@ export async function renderQuestionToPngBlob(
     if (!sheet) {
       throw new Error('题图容器尚未完成挂载');
     }
+
+    await waitForImages(sheet);
+    await nextFrame();
 
     const hasMath = Boolean(sheet.querySelector('.katex'));
     const katexCss = hasMath ? await getCachedKatexFontCss() : '';

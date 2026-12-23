@@ -1,0 +1,4 @@
+﻿group,n_universities,n_projects,T_pct,H_pct,C_pct,X_pct,R_pct,V_pct,mean_duration_years,mean_external_actors,mean_nonhuman_types,nonhuman_categories_covered,nonhuman_shannon_H,full_lcc_pct,human_lcc_pct,human_components,full_global_eff_w,human_global_eff_w
+理工科特色高校,6,22,100.0,81.8,54.5,9.1,40.9,9.1,1.64,1.09,2.77,8,1.947,100.0,53.6,4,1.3637,0.2896
+综合性高校,5,24,100.0,100.0,79.2,12.5,83.3,12.5,2.58,1.58,2.75,10,2.161,100.0,88.6,2,2.5079,1.0424
+全样本合计,11,46,100.0,91.3,67.4,10.9,63.0,10.9,2.13,1.35,2.76,10,2.209,100.0,81.4,3,1.9195,0.6105

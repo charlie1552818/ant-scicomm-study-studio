@@ -10,6 +10,8 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Code2,
+  Compass,
   Copy,
   Download,
   Eye,
@@ -20,6 +22,7 @@ import {
   Grid2x2,
   History,
   Layers,
+  Maximize2,
   Pause,
   Play,
   RotateCcw,
@@ -34,6 +37,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type {
+  CodeDrawerTarget,
   EvidenceItem,
   OpenableDocument,
   PaperGroup,
@@ -41,6 +45,7 @@ import type {
   PracticeState,
   QuestionType,
   SelfRating,
+  StemImageItem,
   StudyDataset,
   StudyPaper,
   StudyQuestion,
@@ -61,6 +66,7 @@ interface MockExamBankProps {
   onZoomEvidence: (item: EvidenceItem) => void;
   onOpenEvidencePdf: (item: EvidenceItem) => void;
   onOpenDocument: (doc: OpenableDocument, page?: number) => void;
+  onOpenCodeJump: (target: CodeDrawerTarget) => void;
   jumpQuestionId?: string | null;
   onClearJump?: () => void;
   jumpPaperId?: number | null;
@@ -73,11 +79,12 @@ interface MockExamBankProps {
 type BankTab = 'papers' | 'custom' | 'wrong' | 'bookmarks' | 'srs' | 'search';
 type QuizMode = 'instant' | 'exam';
 type PaperScope = 'all' | PaperGroup;
-type CustomBucket = 'main_theory' | 'main_math' | 'main_open' | 'refs' | 'lectures';
+type CustomBucket = 'v_text' | 'v_visual' | 'code' | 'refs' | 'lectures';
 
 const SHUFFLE_STORAGE_KEY = 'ant-scicomm-shuffle-v1';
 
 const QUESTION_TYPES: QuestionType[] = [
+  '挖空选择题',
   '单选题',
   '多选题',
   '推导与计算题',
@@ -86,10 +93,10 @@ const QUESTION_TYPES: QuestionType[] = [
 ];
 
 const CUSTOM_BUCKETS: Array<{ id: CustomBucket; label: string; desc: string }> = [
-  { id: 'main_theory', label: '主论文理论与编码 (M01-M03)', desc: '双轨转译、样本与编码' },
-  { id: 'main_math', label: '网络公式与消融 (M04-M06)', desc: '分步推导、消融与三法域' },
-  { id: 'main_open', label: '开放测量与待补 (M07)', desc: '局限诊断与第 5 章设计' },
-  { id: 'refs', label: '本地核心文献 7 篇 (R01-R07)', desc: '7 篇本地归档原件全覆盖' },
+  { id: 'v_text', label: '新版论文逐句挖空 (V01-V07 · 146句)', desc: '摘要至附录 A 全文逐句覆盖' },
+  { id: 'v_visual', label: '图表素材与第 5 章诊断 (V08-V10)', desc: '6 张表图、4 幅高清图与开放诊断' },
+  { id: 'code', label: '全部 10 份本地源码 (C01-C03)', desc: 'R 统计绘图与 Python 复核管线' },
+  { id: 'refs', label: '全部 10 篇核心文献 (R01-R10)', desc: '含 Latour、Strona 与 Neal 新增原典' },
   { id: 'lectures', label: '公开讲义与原典 (L01-L03)', desc: 'Law、Easley、Latora、Newman、Blondel' },
 ];
 
@@ -168,9 +175,9 @@ function downloadTextFile(filename: string, content: string, mime = 'text/markdo
 }
 
 function questionMatchesBucket(q: StudyQuestion, bucket: CustomBucket): boolean {
-  if (bucket === 'main_theory') return ['M01', 'M02', 'M03'].includes(q.paperCode);
-  if (bucket === 'main_math') return ['M04', 'M05', 'M06'].includes(q.paperCode);
-  if (bucket === 'main_open') return q.paperCode === 'M07';
+  if (bucket === 'v_text') return ['V01', 'V02', 'V03', 'V04', 'V05', 'V06', 'V07'].includes(q.paperCode);
+  if (bucket === 'v_visual') return ['V08', 'V09', 'V10'].includes(q.paperCode);
+  if (bucket === 'code') return q.paperCode.startsWith('C');
   if (bucket === 'refs') return q.paperCode.startsWith('R');
   return q.paperCode.startsWith('L');
 }
@@ -333,6 +340,7 @@ export function MockExamBank({
   onZoomEvidence,
   onOpenEvidencePdf,
   onOpenDocument,
+  onOpenCodeJump,
   jumpQuestionId,
   onClearJump,
   jumpPaperId,
@@ -380,9 +388,9 @@ export function MockExamBank({
 
   // Custom quiz generator state
   const [customBuckets, setCustomBuckets] = useState<CustomBucket[]>([
-    'main_theory',
-    'main_math',
-    'main_open',
+    'v_text',
+    'v_visual',
+    'code',
     'refs',
     'lectures',
   ]);
@@ -459,6 +467,74 @@ export function MockExamBank({
     dataset.documents.forEach((d) => map.set(d.docCode, d));
     return map;
   }, [dataset.documents]);
+
+  const handleJumpBackQuestion = useCallback(
+    (q: StudyQuestion, revealed: boolean) => {
+      const jb = q.jumpBack;
+      if (jb && jb.kind === 'code') {
+        onOpenCodeJump({
+          filePath: jb.filePath,
+          fileTitle: jb.fileTitle,
+          language: jb.language,
+          url: `./source-files/${jb.filePath}`,
+          startLine: jb.startLine,
+          endLine: jb.endLine,
+          highlightLines: jb.highlightLines,
+          whyRelevant: revealed ? q.codeJump?.whyRelevant : '源码原文位置定位（作答后可查看详细考点解析）',
+        });
+        return;
+      }
+      if (q.codeJump) {
+        onOpenCodeJump({
+          filePath: q.codeJump.filePath,
+          fileTitle: q.codeJump.fileTitle,
+          language: q.codeJump.language,
+          url: `./source-files/${q.codeJump.filePath}`,
+          startLine: q.codeJump.startLine,
+          endLine: q.codeJump.endLine,
+          highlightLines: q.codeJump.highlightLines,
+          whyRelevant: revealed ? q.codeJump.whyRelevant : '源码原文位置定位（作答后可查看详细考点解析）',
+        });
+        return;
+      }
+      const targetCode = jb?.kind === 'pdf' ? jb.docCode : q.evidence[0]?.docCode;
+      const targetPage = jb?.kind === 'pdf' ? jb.page : q.evidence[0]?.page || 1;
+      if (revealed && q.evidence[0] && q.evidence[0].docCode === targetCode) {
+        onOpenEvidencePdf(q.evidence[0]);
+        return;
+      }
+      if (targetCode) {
+        const doc = docByCode.get(targetCode);
+        if (doc) {
+          onOpenDocument(doc, targetPage);
+        }
+      }
+    },
+    [docByCode, onOpenCodeJump, onOpenDocument, onOpenEvidencePdf],
+  );
+
+  const handleZoomStimulus = useCallback(
+    (simg: StemImageItem, q: StudyQuestion) => {
+      const docCode = simg.docCode || 'M_LATEX';
+      const doc = docByCode.get(docCode);
+      const fakeEvidence: EvidenceItem = {
+        sourceKind: doc?.group || 'manuscript',
+        docCode,
+        docTitle: doc?.title || '新版期刊排版稿',
+        page: simg.page || 1,
+        totalPages: doc?.totalPages || 10,
+        section: `${q.id} 题干图表素材`,
+        quote: simg.caption,
+        whyRelevant: `点击右上角按钮可直接在站内打开新版期刊稿第 ${simg.page || 1} 页对照正文。`,
+        imageUrl: simg.imageUrl,
+        imageWidth: simg.width || 1200,
+        imageHeight: simg.height || 800,
+        pdfUrl: doc?.pdfUrl || './docs/main/manuscript_latex.pdf',
+      };
+      onZoomEvidence(fakeEvidence);
+    },
+    [docByCode, onZoomEvidence],
+  );
 
   const visiblePapers = useMemo(() => {
     if (paperScope === 'all') return dataset.papers;
@@ -1338,6 +1414,9 @@ export function MockExamBank({
         q.id.toLowerCase().includes(kw) ||
         q.title.toLowerCase().includes(kw) ||
         q.moduleTag.toLowerCase().includes(kw) ||
+        q.sectionTag.toLowerCase().includes(kw) ||
+        (q.sentenceId && q.sentenceId.toLowerCase().includes(kw)) ||
+        (q.codeJump && q.codeJump.filePath.toLowerCase().includes(kw)) ||
         q.stemMarkdown.toLowerCase().includes(kw) ||
         q.answerMarkdown.toLowerCase().includes(kw) ||
         q.evidence.some(
@@ -1598,10 +1677,13 @@ export function MockExamBank({
           </span>
         </div>
         <div className="kpi-card">
-          <span className="kpi-card__label">可打开溯源原件</span>
-          <strong className="kpi-card__val mono">{dataset.documents.length}</strong>
+          <span className="kpi-card__label">可打开溯源原件与源码</span>
+          <strong className="kpi-card__val mono">
+            {dataset.documents.length + (dataset.sourceFiles?.length || 0)}
+          </strong>
           <span className="kpi-card__sub">
-            {dataset.summary.totalEvidenceImages} 张高亮原页 / 7 文献 + 7 讲义
+            {dataset.documents.length} PDF / {dataset.sourceFiles?.length || 0} 源码 /{' '}
+            {dataset.summary.revisedSentenceCoverage || 146} 句全覆盖
           </span>
         </div>
       </section>
@@ -1906,8 +1988,9 @@ export function MockExamBank({
               {(
                 [
                   { id: 'all', label: `全部 (${dataset.papers.length} 卷)` },
-                  { id: 'manuscript', label: `主论文与诊断 (${dataset.summary.manuscriptPaperCount} 卷)` },
-                  { id: 'reference', label: `本地文献 (${dataset.summary.referencePaperCount} 卷)` },
+                  { id: 'manuscript', label: `新版论文与图表 (${dataset.summary.manuscriptPaperCount} 卷)` },
+                  { id: 'code', label: `本地源码 (${dataset.summary.codePaperCount || 3} 卷)` },
+                  { id: 'reference', label: `核心文献 (${dataset.summary.referencePaperCount} 卷)` },
                   { id: 'lecture', label: `公开讲义 (${dataset.summary.lecturePaperCount} 卷)` },
                 ] as Array<{ id: PaperScope; label: string }>
               ).map((sc) => (
@@ -2465,6 +2548,58 @@ export function MockExamBank({
                       <div className="q-card__stem">
                         <RichMathMarkdown content={currentQ.stemMarkdown} />
                       </div>
+
+                      {currentQ.stemImages && currentQ.stemImages.length > 0 && (
+                        <div className="stem-stimuli" aria-label="题干图表素材">
+                          {currentQ.stemImages.map((simg, sIdx) => (
+                            <figure key={`${currentQ.id}-stim-${sIdx}`} className="stem-stimulus-card">
+                              <button
+                                type="button"
+                                className="stem-stimulus-btn"
+                                onClick={() => handleZoomStimulus(simg, currentQ)}
+                                title="点击放大查看高清图表素材"
+                              >
+                                <img
+                                  src={simg.imageUrl}
+                                  alt={simg.caption}
+                                  className="stem-stimulus-img"
+                                  loading="eager"
+                                />
+                                <span className="stem-stimulus-zoom">
+                                  <Maximize2 size={13} aria-hidden="true" />
+                                  <span>点击放大高清图表素材</span>
+                                </span>
+                              </button>
+                              <figcaption className="stem-stimulus-cap">{simg.caption}</figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      )}
+
+                      {(currentQ.jumpBack || currentQ.codeJump || currentQ.evidence[0]) && (
+                        <div className="jump-back-bar">
+                          <button
+                            type="button"
+                            className="btn btn--secondary btn--xs btn--jump-back"
+                            onClick={() => handleJumpBackQuestion(currentQ, showAns)}
+                          >
+                            {currentQ.jumpBack?.kind === 'code' || currentQ.codeJump ? (
+                              <Code2 size={13} aria-hidden="true" />
+                            ) : (
+                              <Compass size={13} aria-hidden="true" />
+                            )}
+                            <span>
+                              {currentQ.jumpBack?.label ||
+                                (currentQ.evidence[0]
+                                  ? `位置跳回 · ${currentQ.evidence[0].docCode} 第 ${currentQ.evidence[0].page} 页`
+                                  : '位置跳回 · 查看原件')}
+                            </span>
+                          </button>
+                          {currentQ.sentenceId && (
+                            <span className="meta-chip mono">逐句定位 {currentQ.sentenceId}</span>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     {/* Objective Options */}
@@ -2654,14 +2789,43 @@ export function MockExamBank({
                           <RichMathMarkdown content={currentQ.answerMarkdown} />
                         </div>
 
-                        <EvidenceStrip
-                          questionId={currentQ.id}
-                          evidence={currentQ.evidence}
-                          showImages
-                          eagerFirst
-                          onZoomImage={onZoomEvidence}
-                          onOpenPdf={onOpenEvidencePdf}
-                        />
+                        {currentQ.codeJump && (
+                          <div className="code-jump-card">
+                            <div className="code-jump-card__head">
+                              <div className="code-jump-card__meta">
+                                <span className="source-pill source-pill--code mono">
+                                  {currentQ.codeJump.language.toUpperCase()}
+                                </span>
+                                <strong className="mono">{currentQ.codeJump.filePath}</strong>
+                                <span className="meta-chip mono">
+                                  第 {currentQ.codeJump.startLine} 至 {currentQ.codeJump.endLine} 行
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                className="btn btn--primary btn--xs"
+                                onClick={() => handleJumpBackQuestion(currentQ, true)}
+                              >
+                                <Code2 size={13} aria-hidden="true" />
+                                <span>站内跳回源码高亮行</span>
+                              </button>
+                            </div>
+                            {currentQ.codeJump.whyRelevant && (
+                              <p className="code-jump-card__desc">{currentQ.codeJump.whyRelevant}</p>
+                            )}
+                          </div>
+                        )}
+
+                        {currentQ.evidence.length > 0 && (
+                          <EvidenceStrip
+                            questionId={currentQ.id}
+                            evidence={currentQ.evidence}
+                            showImages
+                            eagerFirst
+                            onZoomImage={onZoomEvidence}
+                            onOpenPdf={onOpenEvidencePdf}
+                          />
+                        )}
                       </div>
                     )}
 
@@ -2795,7 +2959,7 @@ export function MockExamBank({
             <input
               type="search"
               className="search-input"
-              placeholder="检索全库 85 道题的标题、公式、推导步骤与原文引句，例如: 关系转译、Louvain、Burt、Callon、Law、团膨胀…"
+              placeholder={`检索全库 ${dataset.questions.length} 道题的标题、句号 S001、公式、图表、源码文件名与原文引句…`}
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
             />
@@ -2804,8 +2968,9 @@ export function MockExamBank({
                 {(
                   [
                     ['all', '全部来源'],
-                    ['manuscript', '主论文'],
-                    ['reference', '本地文献'],
+                    ['manuscript', '新版论文与图表'],
+                    ['code', '本地源码'],
+                    ['reference', '核心文献'],
                     ['lecture', '公开讲义'],
                   ] as Array<[PaperScope, string]>
                 ).map(([g, label]) => (
@@ -2898,7 +3063,18 @@ export function MockExamBank({
                             : '复制题图'}
                       </span>
                     </button>
-                    {q.evidence[0] && (
+                    {q.codeJump ? (
+                      <button
+                        type="button"
+                        className="btn btn--secondary btn--xs"
+                        onClick={() => handleJumpBackQuestion(q, true)}
+                      >
+                        <Code2 size={12} aria-hidden="true" />
+                        <span>
+                          源码 L{q.codeJump.startLine}-{q.codeJump.endLine}
+                        </span>
+                      </button>
+                    ) : q.evidence[0] ? (
                       <button
                         type="button"
                         className="btn btn--secondary btn--xs"
@@ -2907,7 +3083,7 @@ export function MockExamBank({
                         <FileText size={12} aria-hidden="true" />
                         <span>原件第 {q.evidence[0].page} 页</span>
                       </button>
-                    )}
+                    ) : null}
                     <button
                       type="button"
                       className="btn btn--primary btn--xs"

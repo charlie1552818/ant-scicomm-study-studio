@@ -1,0 +1,47 @@
+﻿id,university,years_before,duration_before,multi_before,years_after,duration_after,multi_after,change_note,status_2026,coverage,event_2026,evidence,source_url,archived_file,checked_on
+P01,广东工业大学,2024,1,0,2024—2025,2,1,2024年1月、2025年1月、2026年2月均有同一中心的中学生体验营报道；年数统计至2025年，计2年，依据P01_2025_edition.txt,found,—,2026-02-01至02-06,广州市第十六中学与广州大学附属中学到工程训练中心开展一日研学,https://etc.gdut.edu.cn/info/1033/2127.htm,P01_2026_edition.txt,2026-12-23
+P02,广东工业大学,2024,1,0,2024,1,0,,not_found,完整,,已查：cxcy.gdut.edu.cn 学院动态全部列表页,https://cxcy.gdut.edu.cn/info/1112/3225.htm,,2026-12-23
+P03,广东工业大学,2024,1,0,2024、2026,2,1,2024年7月首次接待林大辉中学，2026年3月续办，计2年，依据P03_2026_edition.txt；2026年报道把首期记在上一年7月，与2024年8月报道不一致,found,—,2026-03-30,2026年穗港中学生科技创新工作坊，香港林大辉中学参加,https://cxcy.gdut.edu.cn/info/1080/3770.htm,P03_2026_edition.txt,2026-12-23
+P04,广东工业大学,2025,1,0,2025,1,0,,not_found,完整,,已查：atc.gdut.edu.cn 中心新闻全部列表页,https://atc.gdut.edu.cn/info/1033/3104.htm,,2026-12-23
+P05,广东工业大学,2025,1,0,2025,1,0,,not_found,部分,,已查：tmjtxy.gdut.edu.cn 首页新闻,https://tmjtxy.gdut.edu.cn/info/1039/5046.htm,,2026-12-23
+P06,广东工业大学,2025,1,0,2025,1,0,,not_found,完整,,已查：cxcy.gdut.edu.cn 学院动态全部列表页,https://cxcy.gdut.edu.cn/info/1080/3579.htm,,2026-12-23
+P07,华南理工大学,2024,1,0,2024,1,0,,not_found,完整,,已查：news.scut.edu.cn 栏目41与55全部列表页,https://news.scut.edu.cn/2024/0924/c41a50096/page.htm,,2026-12-23
+P08,华南理工大学,2025,1,0,2025,1,0,,not_found,完整,,已查：news.scut.edu.cn 栏目41与55全部列表页,https://news.scut.edu.cn/2025/0616/c55a57627/page.htm,,2026-12-23
+P09,华南理工大学,2024,1,0,2024,1,0,,not_found,完整,,已查：news.scut.edu.cn 栏目41与55全部列表页,https://news.scut.edu.cn/2024/0530/c41a49175/page.htm,,2026-12-23
+P10,南方科技大学,2021—2025,5,1,2021—2025,5,1,,not_found,部分,,已查：ess.sustech.edu.cn 新闻动态前几页与网络检索,https://ess.sustech.edu.cn/New-detail-id-938.html,,2026-12-23
+P11,香港科技大学,2023—2025,3,1,2023—2025,3,1,,found,—,2026-05-01至05-02,HKUST Underwater Robot Competition 2026,https://seng.hkust.edu.hk/news/20260825/hkust-underwater-robot-competition-2026-inspiring-inclusive-isteam-learning-and-cross-school-collaboration,P11_2026_edition.txt,2026-12-23
+P12,香港科技大学,2023—2025,3,1,2023—2025,3,1,,found,—,2026-11-14,HKUST-ExxonMobil iSTEAM Program 2026,https://seng.hkust.edu.hk/news/20261211/exploring-robotics-and-computer-vision-hkust-exxonmobil-isteam-program-2026,P12_2026_edition.txt,2026-12-23
+P13,香港科技大学,2024—2025,2,1,2024—2025,2,1,,not_found,部分,,已查：seng.hkust.edu.hk STEAM与社区专题列表及网络检索,https://seng.hkust.edu.hk/news/20251118/fourth-robot-explorer-cup-showcase-innovation-and-community-engagement,,2026-12-23
+P14,香港科技大学,2025,1,0,2024—2025,2,1,原文称2025年1月的活动为年度活动第二届，首届计入2024年，计2年,not_found,部分,,已查：seng.hkust.edu.hk STEAM与社区专题列表,https://seng.hkust.edu.hk/news/20250124/steam-dayhkust-sparked-inspiration-future-engineers,,2026-12-23
+P15,香港理工大学,2023—2025,2,1,2023—2025,2,1,,not_found,部分,,已查：polyu.edu.hk/sd 活动页与网络检索,https://www.polyu.edu.hk/sd/news-and-events/events/2025/5/20-mechanical-flower-exhibition-2025/,,2026-12-23
+P16,香港理工大学,2024,1,0,2024,1,0,,not_found,部分,,已查：polyu.edu.hk/rio 2026年新闻首页,https://www.polyu.edu.hk/rio/news/2024/20240704---underwater-unmanned-systems-challenge/?sc_lang=sc,,2026-12-23
+P17,香港理工大学,2024—2025,1,0,2024—2025,1,0,,not_found,完整,,已查：polyufuntech.com 全站,https://polyufuntech.com/,,2026-12-23
+P18,澳门科技大学,2022—2023,2,1,2022—2023,2,1,,not_found,部分,,已查：mss.must.edu.mo 首页,https://www.must.edu.mo/news/48259-article1220154708,,2026-12-23
+P19,澳门科技大学,2024,1,0,2024,1,0,,not_found,部分,,已查：mista.must.edu.mo 首页,https://mista.must.edu.mo/id-2964/article/view/id-23613.html,,2026-12-23
+P20,澳门科技大学,2024,1,0,2024,1,0,,not_found,部分,,已查：mtdc.must.edu.mo 研学页与网络检索,https://mtdc.must.edu.mo/id-14964/article/view/id-30647.html,,2026-12-23
+P21,南方科技大学,2024,1,0,2024,1,0,,not_found,部分,,已查：bme.sustech.edu.cn 首页,https://bme.sustech.edu.cn/1891.html,,2026-12-23
+P22,南方科技大学,2024,1,0,2024,1,0,,not_found,完整,,已查：chemlab.chem.sustech.edu.cn 新闻与公告列表,https://chemlab.chem.sustech.edu.cn/New-tzdetail-id-164.html,,2026-12-23
+P23,中山大学,2022—2025,4,1,2022—2025,4,1,,not_accessible,无,,中山大学各站点回查时返回访问受限页面，未能核验,https://coe.sysu.edu.cn/article/235,,2026-12-23
+P24,中山大学,2024—2025,2,1,2024—2025,2,1,,not_accessible,无,,中山大学各站点回查时返回访问受限页面，未能核验；受限前学院首页列表可见2026年11月三亚开放日标题，原文未能归档，不计入,http://www.news.cn/science/20240917/66ae2da91528499eb2c8a0037def33b8/c.html,,2026-12-23
+P25,中山大学,2022—2025,4,1,2022—2025,4,1,,not_accessible,无,,中山大学各站点回查时返回访问受限页面，未能核验,https://tianqin.sysu.edu.cn/article/613,,2026-12-23
+P26,中山大学,2023—2025,3,1,2023—2025,3,1,,not_accessible,无,,中山大学各站点回查时返回访问受限页面，未能核验,https://zssom.sysu.edu.cn/article/11422,,2026-12-23
+P27,中山大学,2024,1,0,2024,1,0,,not_accessible,无,,中山大学各站点回查时返回访问受限页面，未能核验,https://iarc.sysu.edu.cn/article/885,,2026-12-23
+P28,深圳大学,2025—2026,2,1,2025—2026,2,1,,found,—,2026-11-28,实验动物科普教育基地参加西丽湖论坛开放日,https://med.szu.edu.cn/xwzx/xbxw/content_12437,../raw_projects/P28_szu_lab_animal_xilihu_openday.txt,2026-12-23
+P29,深圳大学,2025,1,0,2025,1,0,,not_found,完整,,已查：cmse.szu.edu.cn 学院新闻全部列表页,https://cmse.szu.edu.cn/info/1056/8463.htm,,2026-12-23
+P30,深圳大学,2024—2025,2,1,2024—2025,2,1,,not_found,完整,,已查：bio.szu.edu.cn 头条新闻全部列表页,https://bio.szu.edu.cn/info/1050/3243.htm,,2026-12-23
+P31,深圳大学,2023—2025,3,1,2023—2025,3,1,,found,—,2026-10-21,“小小科学家”研学实践活动,https://celab.szu.edu.cn/kpjyjd/ztkphd.htm,../raw_projects/P31_szu_civil_little_scientist.txt,2026-12-23
+P32,香港大学,2023—2025,3,1,2023—2025,3,1,,found,—,2026-11-14,Junior Science Institute 2026-27 1st Semester,https://www.scifac.hku.hk/photo-gallery/jsi2627sem1,P32_2026_edition.txt,2026-12-23
+P33,香港大学,2024—2025,2,1,2024—2025,2,1,,not_found,部分,,已查：swims.hku.hk 参观页与博客,https://www.scifac.hku.hk/news/swire-coastal-outreach-hub-opens-to-promote-marine-conservation-and-research,,2026-12-23
+P34,香港大学,2023—2025,3,1,2023—2025,3,1,,found,—,2026-04-20至04-24,博物馆公开活动 Earth Day 2026,https://shmuseum.hku.hk/news-and-events/events/earth-day2026,P34_2026_edition.txt,2026-12-23
+P35,香港大学,2024,1,0,2024,1,0,,not_found,完整,,已查：earthsciences.hku.hk 外展列表,https://www.earthsciences.hku.hk/museum_and_outreach/outreach/15/,,2026-12-23
+P36,香港大学,2023—2025,3,1,2023—2025,3,1,,found,—,2026-09-19,第四届全港校际地质探索赛,https://www.earthsciences.hku.hk/museum_and_outreach/outreach/30/,../raw_projects/P36_hku_cuhk_geology_quest.txt,2026-12-23
+P37,香港中文大学,2023—2025,3,1,2023—2025,3,1,,found,—,2026年暑期,SAYT Summer Courses 2026,https://www.sci.cuhk.edu.hk/sayt/news-events/,../raw_projects/P37_cuhk_sayt_science_academy.txt,2026-12-23
+P38,香港中文大学,2023—2025,3,1,2023—2025,3,1,,found,—,2026-01-17至02-28,MoCC 12th Anniversary Exhibition,https://www.mocc.cuhk.edu.hk/en-gb/news/2026,P38_2026_edition.txt,2026-12-23
+P39,香港中文大学,2023—2025,3,1,2023—2025,3,1,,found,—,2026年暑期,AI for the Future Summer Camp 2026,https://www.platform-aiforfuture.com/en/ai-summit-2025/,P39_2026_edition.txt,2026-12-23
+P40,香港中文大学,2023—2025,3,1,2023—2025,3,1,,found,—,2026-05-23,第十四届胡秀英日,https://syhuherbarium.sls.cuhk.edu.hk/events/,P40_2026_edition.txt,2026-12-23
+P41,香港中文大学,2023—2025,3,1,2023—2025,3,1,,not_found,部分,,已查：tpymt.math.cuhk.edu.hk 全站与网络检索，页面未标年份,https://tpymt.math.cuhk.edu.hk/,,2026-12-23
+P42,澳门大学,2022—2025,4,1,2022—2025,4,1,,not_found,完整,,已查：umstem.um.edu.mo 全站,https://umstem.um.edu.mo/about-us/introduction/?lang=zh-hant,,2026-12-23
+P43,澳门大学,2022—2023,2,1,2022—2023,1,0,原文为2022年9月至2023年6月一个学年，计1年,not_found,完整,,已查：umstem.um.edu.mo 全站,https://www.gov.mo/zh-hant/news/945272/,,2026-12-23
+P44,澳门大学,2022—2025,3,1,2022—2025,3,1,,not_found,完整,,已查：umstem.um.edu.mo 全站，最近一届为2024届,https://umstem.um.edu.mo/2024%E4%B8%AD%E9%8A%80%E7%A7%91%E5%89%B5%E8%8F%81%E8%8B%B1%E6%8C%91%E6%88%B0%E8%B3%BD-%E6%96%BC2024%E5%B9%B412%E6%9C%881%E6%97%A5%E9%96%8B%E5%A7%8B%E5%A0%B1%E5%90%8D/?lang=zh-hant,,2026-12-23
+P45,澳门大学,2023—2025,3,1,2023—2025,3,1,,found,—,2026-07,科技学院夏令营2026,https://www.fst.um.edu.mo/academics/summer-camp/summer-camp-2026/,../raw_projects/P45_um_fst_science_summer_camps.txt,2026-12-23
+P46,澳门大学,2025,1,0,2025—2026,2,1,原文称开放日一年一度，2025年与2026年两届均有归档报道，计2年，依据P46_2026_edition.txt,found,—,2026-01-11,澳门大学2026年开放日中华医药研究院活动，主题改为香囊制作,https://sklmqcm.um.edu.mo/20260116n/?lang=zh-hant,P46_2026_edition.txt,2026-12-23

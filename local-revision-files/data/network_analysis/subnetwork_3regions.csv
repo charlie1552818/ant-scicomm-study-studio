@@ -1,0 +1,4 @@
+﻿group,n_universities,n_projects,T_pct,H_pct,C_pct,X_pct,R_pct,V_pct,mean_duration_years,mean_external_actors,mean_nonhuman_types,nonhuman_categories_covered,nonhuman_shannon_H,full_lcc_pct,human_lcc_pct,human_components,full_global_eff_w,human_global_eff_w
+广东,5,21,100.0,95.2,61.9,14.3,47.6,9.5,1.9,1.14,2.71,9,2.07,100.0,56.0,3,1.7754,0.5224
+香港,4,17,100.0,94.1,82.4,11.8,82.4,11.8,2.41,1.47,2.76,10,2.086,100.0,65.4,2,1.9908,0.7761
+澳门,2,8,100.0,75.0,50.0,0.0,62.5,12.5,2.12,1.62,2.88,10,2.163,100.0,100.0,1,2.6176,2.6727

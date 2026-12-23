@@ -1,0 +1,44 @@
+{
+  "full": {
+    "network": "完整人—物异质加权网络",
+    "nodes_N": 69,
+    "edges_E": 365,
+    "total_weight_years": 1332,
+    "density": 0.1556,
+    "lcc_nodes": 69,
+    "lcc_pct": 100,
+    "components": 1,
+    "mean_strength": 38.61,
+    "global_eff_unw": 0.5597,
+    "global_eff_w": 1.9195,
+    "louvain_modularity_Q": 0.2871
+  },
+  "human_only": {
+    "network": "去除非人行动者：纯人类网络",
+    "nodes_N": 59,
+    "edges_E": 116,
+    "total_weight_years": 312,
+    "density": 0.0678,
+    "lcc_nodes": 48,
+    "lcc_pct": 81.4,
+    "components": 3,
+    "mean_strength": 10.58,
+    "global_eff_unw": 0.2543,
+    "global_eff_w": 0.6105,
+    "louvain_modularity_Q": 0.6455
+  },
+  "nonhuman_only": {
+    "network": "去除人类行动者：纯非人网络",
+    "nodes_N": 10,
+    "edges_E": 38,
+    "total_weight_years": 324,
+    "density": 0.8444,
+    "lcc_nodes": 10,
+    "lcc_pct": 100,
+    "components": 1,
+    "mean_strength": 64.8,
+    "global_eff_unw": 0.9222,
+    "global_eff_w": 8.7239,
+    "louvain_modularity_Q": 0.072
+  }
+}

@@ -3386,3 +3386,300 @@ html.theme-switching *::after {
   font-size: var(--text-13);
   color: var(--color-text-3);
 }
+
+/* =====================================================================
+ * Cloze Blanks, Code Blocks, Visual Stimuli & Jump-Back Code Drawer
+ * ===================================================================== */
+.type-badge--挖空选择题 {
+  background: var(--color-gold-soft);
+  color: var(--color-gold-ink);
+  border-color: var(--color-gold-border);
+}
+
+.diff-badge--核心 {
+  background: var(--color-lecture-soft);
+  color: var(--color-lecture);
+  border-color: var(--color-lecture-border);
+}
+
+.source-pill--code {
+  background: var(--color-lecture-soft);
+  color: var(--color-lecture);
+  border-color: var(--color-lecture-border);
+}
+
+.cloze-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 0 var(--space-2);
+  margin: 0 var(--space-1);
+  border-bottom: 2px solid var(--color-gold-accent);
+  background: var(--color-gold-soft);
+  color: var(--color-gold-ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  vertical-align: baseline;
+}
+
+.cloze-blank--code {
+  padding: 1px var(--space-2);
+  border: 1px solid var(--color-gold-border);
+  border-bottom: 2px solid var(--color-gold-accent);
+}
+
+.rich-math__quote {
+  margin: var(--space-2) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-gold-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  line-height: 1.75;
+}
+
+.rich-math__h {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: var(--text-15);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.rich-code-block {
+  margin: var(--space-3) 0;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.rich-code-block__lang {
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text-3);
+  font-size: var(--text-12);
+}
+
+.rich-code-block__pre {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
+  font-size: var(--text-13);
+  line-height: 1.65;
+  color: var(--color-text);
+  background: var(--color-surface);
+  white-space: pre;
+}
+
+.stem-stimuli {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.stem-stimulus-card {
+  margin: 0;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.stem-stimulus-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  cursor: zoom-in;
+}
+
+.stem-stimulus-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  background: var(--color-paper-sheet);
+}
+
+.stem-stimulus-zoom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  font-size: var(--text-12);
+}
+
+.stem-stimulus-cap {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--text-12);
+  line-height: 1.5;
+}
+
+.jump-back-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--color-border);
+}
+
+.btn--jump-back {
+  border-color: var(--color-gold-border);
+  background: var(--color-gold-soft);
+  color: var(--color-gold-ink);
+}
+
+.btn--jump-back:hover {
+  border-color: var(--color-gold-accent);
+}
+
+.code-jump-card {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-lecture-border);
+  background: var(--color-lecture-soft);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.code-jump-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.code-jump-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-13);
+}
+
+.code-jump-card__desc {
+  margin: 0;
+  font-size: var(--text-13);
+  color: var(--color-text-2);
+  line-height: 1.55;
+}
+
+.drawer-panel--code {
+  max-width: 920px;
+}
+
+.code-drawer__path {
+  font-size: var(--text-12);
+  color: var(--color-text-3);
+  margin-top: var(--space-1);
+}
+
+.code-drawer__stat {
+  font-size: var(--text-12);
+  color: var(--color-text-2);
+}
+
+.code-drawer__state {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--color-text-3);
+}
+
+.drawer-body--code {
+  padding: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.code-viewer {
+  width: 100%;
+  font-size: var(--text-13);
+  line-height: 1.65;
+  overflow-x: auto;
+  padding: var(--space-3) 0;
+}
+
+.code-line {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  padding: 0 var(--space-3);
+  white-space: pre;
+  color: var(--color-text);
+}
+
+.code-line--range {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.code-line--hl {
+  background: var(--color-gold-soft);
+  color: var(--color-text);
+  outline: 1px solid var(--color-gold-border);
+}
+
+.code-line__num {
+  color: var(--color-text-3);
+  text-align: right;
+  padding-right: var(--space-3);
+  user-select: none;
+  border-right: 1px solid var(--color-border);
+  margin-right: var(--space-3);
+}
+
+.code-line--hl .code-line__num {
+  color: var(--color-gold-ink);
+  font-weight: 700;
+}
+
+.code-line__text {
+  white-space: pre;
+}
+
+.q-shot-card__stimuli {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.q-shot-stimulus {
+  margin: 0;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.q-shot-stimulus__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-paper-sheet);
+}
+
+.q-shot-stimulus__cap {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--text-12);
+}

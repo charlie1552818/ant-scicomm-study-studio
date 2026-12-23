@@ -1,15 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-Build public/mock-exams.json and cropped yellow-highlighted original PDF excerpts
-for ant-scicomm-study-studio.
+Build public/mock-exams.json and cropped amber-highlighted original PDF excerpts
+for ant-scicomm-study-studio (Revised Full-Coverage Edition).
+
 Covers:
-  - 2 main manuscripts (manuscript_latex.pdf, manuscript_report.pdf)
-  - 7 local core references (R01-R07)
-  - 7 legal open-access textbook chapters & lecture/method papers (L01-L07)
+  - 2 updated main manuscripts (manuscript_latex.pdf 10p, manuscript_report.pdf 22p)
+  - 10 local core references (R01-R07 + NEW R08 Latour 1990, R09 Strona 2014, R10 Neal 2022)
+  - 7 legal open-access textbook chapters & method papers (L01-L07)
+  - 11 openable local source files (all 10 Python/R scripts + manuscript_journal.tex)
+  - 10 visual stimulus images (all 6 cropped tables + all 4 revised 600-DPI figures)
+  - 100% sentence-by-sentence cloze MCQ coverage (146/146 sentences in manuscript_content.py)
 """
 
+import hashlib
 import json
-import os
 import pathlib
 import re
 import numpy as np
@@ -20,26 +24,28 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB_DIR = ROOT / "public"
 DOCS_DIR = PUB_DIR / "docs"
 EXCERPTS_DIR = PUB_DIR / "excerpts"
+STIMULI_DIR = PUB_DIR / "stimuli"
+SOURCE_DIR = PUB_DIR / "source-files"
 EXCERPTS_DIR.mkdir(parents=True, exist_ok=True)
 
 DOC_REGISTRY = [
     {
         "docCode": "M_LATEX",
         "group": "manuscript",
-        "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（期刊排版初稿）",
-        "authors": "匿名研究稿",
-        "venue": "《科技管理研究》排版初稿，14 页",
+        "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版期刊排版稿）",
+        "authors": "匿名研究稿（新版）",
+        "venue": "《科技管理研究》新版排版稿，10 页",
         "relPath": "docs/main/manuscript_latex.pdf",
-        "sourceNote": "包含双轨转译机制、11 校 46 项编码、异质加权网络可视化、双向消融、三法域分层比较与附表 A1。",
+        "sourceNote": "新版重构稿：引入 Curveball 1 万次零模型、分层精确置换检验、经费—设施替代性双锚定、Kitagawa 分解、2026 年 12 月回查校正、QAP 错配检验与随机证伪。",
     },
     {
         "docCode": "M_REPORT",
         "group": "manuscript",
-        "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（文献高亮佐证报告）",
-        "authors": "匿名研究报告",
-        "venue": "带原文高亮佐证研究报告，26 页",
+        "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版高亮佐证报告）",
+        "authors": "匿名研究报告（新版）",
+        "venue": "带 10 篇原件高亮佐证研究报告，22 页",
         "relPath": "docs/main/manuscript_report.pdf",
-        "sourceNote": "正文全部引文段落后紧跟本地原件黄色高亮截图，便于逐段对照核验。",
+        "sourceNote": "新版同源佐证报告，含全部 10 篇本地核心文献（含新增 Latour 1990、Strona 2014、Neal 2022）逐段高亮截图与高清四图。",
     },
     {
         "docCode": "R01",
@@ -93,7 +99,7 @@ DOC_REGISTRY = [
         "authors": "Kadia Georges Aka",
         "venue": "Cleaner Production Letters, 2025, 8: 100084",
         "relPath": "docs/refs/R06_aka_2025_ant_sustainability_review.pdf",
-        "sourceNote": "本地核心参考文献 [6]，综述 ANT 异质性与对称性原则、社会技术图谱法及 197 篇文献科学计量格局。",
+        "sourceNote": "本地核心参考文献 [6]，综述 ANT 异质性与对称性原则、转译定义、社会技术图谱法及 197 篇文献科学计量格局。",
     },
     {
         "docCode": "R07",
@@ -103,6 +109,33 @@ DOC_REGISTRY = [
         "venue": "Mapping the Dynamics of Science and Technology, Macmillan, 1986: 19-34",
         "relPath": "docs/refs/R07_callon_1986_electric_vehicle_ant.pdf",
         "sourceNote": "本地核心参考文献 [7]，通过法国电力公司电动车案例奠定行动者世界、转译、必经点、简化与并置原典。",
+    },
+    {
+        "docCode": "R08",
+        "group": "reference",
+        "title": "Technology is society made durable",
+        "authors": "Bruno Latour",
+        "venue": "The Sociological Review, 1990, 38(S1): 103-131",
+        "relPath": "docs/refs/R08_latour_1990_technology_society_durable.pdf",
+        "sourceNote": "新版新增核心参考文献 [10]，通过旅馆钥匙配重案例阐释非人行动者如何维系社会持久性及 AND/OR 关联与替代维度。",
+    },
+    {
+        "docCode": "R09",
+        "group": "reference",
+        "title": "A fast and unbiased procedure to randomize ecological binary matrices with fixed row and column totals",
+        "authors": "Giovanni Strona, Domenico Nappo, Francesco Boccacci, et al.",
+        "venue": "Nature Communications, 2014, 5: 4114",
+        "relPath": "docs/refs/R09_strona_2014_curveball_binary_matrices.pdf",
+        "sourceNote": "新版新增核心参考文献 [9]，提出固定行列总数的无偏 Curveball 随机矩阵算法，支撑主稿第 3.2 节 1 万次零模型检验。",
+    },
+    {
+        "docCode": "R10",
+        "group": "reference",
+        "title": "backbone: An R package to extract network backbones",
+        "authors": "Zachary P. Neal",
+        "venue": "PLOS ONE, 2022, 17(5): e0269137",
+        "relPath": "docs/refs/R10_neal_2022_backbone_r_package.pdf",
+        "sourceNote": "新版新增核心参考文献 [8]，揭示二部投影连边膨胀机制与行列边际度信息缺失，支撑主稿二部共现随机对照设计。",
     },
     {
         "docCode": "L01",
@@ -167,6 +200,20 @@ DOC_REGISTRY = [
         "relPath": "docs/lectures/law_1992_notes_on_ant_lancaster.pdf",
         "sourceNote": "兰卡斯特大学行动者网络经典导论讲义，阐释异质工程、点化、排序过程、持久材料与不可变移动物。",
     },
+]
+
+SOURCE_FILES_META = [
+    ("build/r/02_network_analysis.R", "r", "R (igraph) 基础网络独立复核脚本", [11]),
+    ("build/r/03_translation_synergy_analysis.R", "r", "第 3–4 节统计检验、Curveball 零模型与协同网络唯一计算脚本", [11]),
+    ("build/r/04_generate_figures.R", "r", "图 1 至图 4 高清 600-DPI 绘图脚本", [12]),
+    ("build/python/06_verify_section34.py", "python", "零图库纯 NumPy/SciPy 跨平台独立复核脚本", [12]),
+    ("build/python/01_build_and_analyze_ant_data.py", "python", "46 项编码主表、五维文本分析与主网络构建脚本", [13]),
+    ("build/python/manuscript_content.py", "python", "三稿同源正文信源与启动断言模块（零手工录入）", [13]),
+    ("build/python/manuscript_refs_and_tables.py", "python", "10 篇本地文献注册表与全部三线表动态生成模块", [13]),
+    ("build/python/04_build_latex_and_word.py", "python", "期刊 LaTeX 与单栏 Word 同源排版及规范守门脚本", [13]),
+    ("build/python/05_build_highlighted_report.py", "python", "高亮佐证研究报告自动分节组装脚本", [13]),
+    ("build/python/05a_crop_evidence_and_terms.py", "python", "本地文献 PDF 原文黄色高亮防断字裁切引擎", [13]),
+    ("build/latex/journal/manuscript_journal.tex", "latex", "新版《科技管理研究》XeLaTeX 完整源文件", [1, 2, 3, 4, 5, 6, 7]),
 ]
 
 DOC_BY_CODE = {d["docCode"]: d for d in DOC_REGISTRY}
@@ -292,11 +339,6 @@ class PdfCache:
 
 
 def crop_evidence(cache, doc_code, page_hint, anchors, out_png, scan_box=None):
-    """
-    Crop a full-context highlighted paragraph from doc_code PDF.
-    scan_box: optional (x0f, y0f, x1f, y1f, hx0f, hy0f, hx1f, hy1f) for scanned PDFs like R07.
-    Returns (matched_page_1based, total_pages, width, height, match_status).
-    """
     doc = cache.get(doc_code)
     n_pages = len(doc)
     scale = 2.0
@@ -342,7 +384,6 @@ def crop_evidence(cache, doc_code, page_hint, anchors, out_png, scan_box=None):
             break
 
     if best_pi is None:
-        # Try shorter whitespace-split sub-phrases
         for anc in anchors:
             tokens = [t for t in re.split(r"\s+", anc.strip()) if len(t) >= 4]
             for tok in tokens[:3]:
@@ -396,27 +437,74 @@ def load_gdut_catalog():
         return json.loads(cat_path.read_text(encoding="utf-8"))
     return {
         "portalUrl": "https://library.gdut.edu.cn/",
-        "checkedAt": "2026-12-20",
+        "checkedAt": "2026-12-23",
         "loginEntryUrl": "https://library.gdut.edu.cn/",
         "loginNote": "正在同步广东工业大学图书馆馆藏目录与电子书登录入口信息。",
         "books": [],
     }
 
 
+def remap_paper_ids(papers, questions, id_offset):
+    remapped_papers = []
+    for p in papers:
+        p2 = dict(p)
+        p2["id"] = p["id"] + id_offset
+        remapped_papers.append(p2)
+    remapped_qs = []
+    for q in questions:
+        q2 = dict(q)
+        q2["paperId"] = q["paperId"] + id_offset
+        remapped_qs.append(q2)
+    return remapped_papers, remapped_qs
+
+
 def main():
-    from q_manuscript import MANUSCRIPT_PAPERS, MANUSCRIPT_QUESTIONS, PROOF_CHAINS
+    from q_revised_part1 import REVISED_PAPERS_PART1, REVISED_QUESTIONS_PART1, SENT_BY_ID
+    from q_revised_part2 import REVISED_PAPERS_PART2, REVISED_QUESTIONS_PART2
+    from q_tables_figures import TABLE_FIGURE_PAPERS, TABLE_FIGURE_QUESTIONS, REVISED_PROOF_CHAINS
+    from q_source_code import CODE_PAPERS, CODE_QUESTIONS
     from q_references import REFERENCE_PAPERS, REFERENCE_QUESTIONS
+    from q_new_references import NEW_REFERENCE_PAPERS, NEW_REFERENCE_QUESTIONS
     from q_lectures import LECTURE_PAPERS, LECTURE_QUESTIONS
 
-    all_papers_spec = MANUSCRIPT_PAPERS + REFERENCE_PAPERS + LECTURE_PAPERS
-    all_questions_spec = MANUSCRIPT_QUESTIONS + REFERENCE_QUESTIONS + LECTURE_QUESTIONS
+    # Remap existing R01-R07 (8..14 -> 14..20) and L01-L03 (15..17 -> 24..26) cleanly
+    ref_old_papers, ref_old_qs = remap_paper_ids(REFERENCE_PAPERS, REFERENCE_QUESTIONS, +6)
+    lec_papers, lec_qs = remap_paper_ids(LECTURE_PAPERS, LECTURE_QUESTIONS, +9)
 
-    # Clean old excerpts
-    for f in EXCERPTS_DIR.glob("*.png"):
-        f.unlink()
+    all_papers_spec = (
+        REVISED_PAPERS_PART1
+        + REVISED_PAPERS_PART2
+        + TABLE_FIGURE_PAPERS
+        + CODE_PAPERS
+        + ref_old_papers
+        + NEW_REFERENCE_PAPERS
+        + lec_papers
+    )
+    all_questions_spec = (
+        REVISED_QUESTIONS_PART1
+        + REVISED_QUESTIONS_PART2
+        + TABLE_FIGURE_QUESTIONS
+        + CODE_QUESTIONS
+        + ref_old_qs
+        + NEW_REFERENCE_QUESTIONS
+        + lec_qs
+    )
+
+    # Assert contiguous unique paper IDs 1..26
+    pids = [p["id"] for p in all_papers_spec]
+    assert pids == list(range(1, len(all_papers_spec) + 1)), f"Non-contiguous paper IDs: {pids}"
+
+    # Assert 100% revised manuscript sentence coverage (146/146)
+    covered_sids = {q["sentenceId"] for q in all_questions_spec if q.get("sentenceId")}
+    assert covered_sids == set(SENT_BY_ID.keys()), (
+        f"Sentence coverage gap! {len(covered_sids)}/{len(SENT_BY_ID)}; missing={sorted(set(SENT_BY_ID) - covered_sids)}"
+    )
+
+    # Cache-aware crop generation: reuse existing content-addressed crops & clean stale ones at end
+    existing_pngs = {f.name for f in EXCERPTS_DIR.glob("*.png")}
+    used_pngs = set()
 
     cache = PdfCache()
-    # Populate openable documents metadata
     documents = []
     paper_ids_by_doc = {}
     for p in all_papers_spec:
@@ -441,34 +529,90 @@ def main():
             }
         )
 
+    # Register openable source files
+    source_files = []
+    for rel_path, lang, desc, sf_pids in SOURCE_FILES_META:
+        fp = SOURCE_DIR / rel_path
+        assert fp.exists(), f"Missing staged source file: {fp}"
+        text = fp.read_text(encoding="utf-8", errors="replace")
+        source_files.append(
+            {
+                "filePath": rel_path,
+                "fileName": fp.name,
+                "title": desc,
+                "language": lang,
+                "lineCount": len(text.splitlines()),
+                "sizeKb": max(1, fp.stat().st_size // 1024),
+                "url": f"./source-files/{rel_path}",
+                "paperIds": sf_pids,
+            }
+        )
+
     doc_pages_map = {d["docCode"]: d["totalPages"] for d in documents}
     doc_url_map = {d["docCode"]: d["pdfUrl"] for d in documents}
     doc_title_map = {d["docCode"]: d["title"] for d in documents}
     doc_group_map = {d["docCode"]: d["group"] for d in documents}
 
-    # Build questions & crop highlighted excerpts
+    # Build questions & crop highlighted excerpts (content-addressed cache for fast rebuilds)
     built_questions = []
     status_counts = {"exact": 0, "normalized": 0, "scan": 0, "fallback": 0}
-    total_images = 0
+    fallback_items = []
+    crop_cache = {}
+    unique_crops = 0
     cited_docs = set()
 
     for q in all_questions_spec:
         ev_items = []
-        for idx, ev in enumerate(q["evidence"]):
+        for idx, ev in enumerate(q.get("evidence", [])):
             dc = ev["docCode"]
             cited_docs.add(dc)
-            img_name = f"{q['id']}_ev{idx + 1}.png"
-            out_png = EXCERPTS_DIR / img_name
-            pg, tot, w, h, st = crop_evidence(
-                cache,
+            dedup_key = (
                 dc,
                 ev.get("page", 1),
-                ev.get("anchors", []),
-                out_png,
-                scan_box=ev.get("scanBox"),
+                tuple(ev.get("anchors", [])),
+                tuple(ev["scanBox"]) if ev.get("scanBox") else None,
             )
+            if dedup_key in crop_cache:
+                img_name, pg, tot, w, h, st = crop_cache[dedup_key]
+            else:
+                h_hex = hashlib.md5(repr(dedup_key).encode("utf-8")).hexdigest()[:10]
+                img_name = f"{q['id']}_ev{idx + 1}_{h_hex}.png"
+                out_png = EXCERPTS_DIR / img_name
+                if out_png.exists() and out_png.stat().st_size > 1000:
+                    doc_obj = cache.get(dc)
+                    tot = len(doc_obj)
+                    ph = max(1, min(tot, ev.get("page", 1)))
+                    reused = False
+                    if ev.get("scanBox"):
+                        with Image.open(out_png) as im:
+                            w, h = im.size
+                        pg, st, reused = ph, "scan", True
+                    else:
+                        for anc in ev.get("anchors", []):
+                            if anc and doc_obj[ph - 1].search_for(anc):
+                                with Image.open(out_png) as im:
+                                    w, h = im.size
+                                pg, st, reused = ph, "exact", True
+                                break
+                    if not reused:
+                        pg, tot, w, h, st = crop_evidence(
+                            cache, dc, ev.get("page", 1), ev.get("anchors", []), out_png, scan_box=ev.get("scanBox")
+                        )
+                else:
+                    pg, tot, w, h, st = crop_evidence(
+                        cache,
+                        dc,
+                        ev.get("page", 1),
+                        ev.get("anchors", []),
+                        out_png,
+                        scan_box=ev.get("scanBox"),
+                    )
+                crop_cache[dedup_key] = (img_name, pg, tot, w, h, st)
+                unique_crops += 1
+            used_pngs.add(img_name)
             status_counts[st] = status_counts.get(st, 0) + 1
-            total_images += 1
+            if st == "fallback":
+                fallback_items.append((q["id"], dc, ev.get("page"), ev.get("anchors")))
             ev_items.append(
                 {
                     "sourceKind": doc_group_map[dc],
@@ -486,32 +630,94 @@ def main():
                     "matchStatus": st,
                 }
             )
-        built_questions.append(
-            {
-                "id": q["id"],
-                "paperId": q["paperId"],
-                "paperCode": q["paperCode"],
-                "num": q["num"],
-                "type": q["type"],
-                "title": q["title"],
-                "moduleTag": q["moduleTag"],
-                "sectionTag": q["sectionTag"],
-                "difficulty": q["difficulty"],
-                "stemMarkdown": q["stemMarkdown"],
-                "options": q.get("options", []),
-                "answerKeys": q.get("answerKeys", []),
-                "answerMarkdown": q["answerMarkdown"],
-                "evidence": ev_items,
+
+        # Populate stemImages dimensions
+        stem_images = []
+        for simg in q.get("stemImages", []):
+            rel = simg["imageUrl"].lstrip("./")
+            sp = PUB_DIR / rel
+            assert sp.exists(), f"Missing stem stimulus image: {sp}"
+            with Image.open(sp) as im:
+                sw, sh = im.size
+            stem_images.append(
+                {
+                    "imageUrl": simg["imageUrl"],
+                    "caption": simg["caption"],
+                    "docCode": simg.get("docCode", "M_LATEX"),
+                    "page": simg.get("page", 1),
+                    "width": sw,
+                    "height": sh,
+                }
+            )
+
+        # Ensure every question has explicit jumpBack
+        jb = q.get("jumpBack")
+        if jb is None and ev_items:
+            first_ev = ev_items[0]
+            jb = {
+                "kind": "pdf",
+                "docCode": first_ev["docCode"],
+                "page": first_ev["page"],
+                "label": f"位置跳回 · {first_ev['docCode']} 第 {first_ev['page']} 页",
+                "section": first_ev["section"],
             }
-        )
+        elif jb and jb.get("kind") == "pdf" and ev_items:
+            # Sync page with matched evidence page if same docCode
+            if ev_items[0]["docCode"] == jb["docCode"]:
+                jb = dict(jb)
+                jb["page"] = ev_items[0]["page"]
+
+        q_obj = {
+            "id": q["id"],
+            "paperId": q["paperId"],
+            "paperCode": q["paperCode"],
+            "num": q["num"],
+            "type": q["type"],
+            "title": q["title"],
+            "moduleTag": q["moduleTag"],
+            "sectionTag": q["sectionTag"],
+            "difficulty": q["difficulty"],
+            "stemMarkdown": q["stemMarkdown"],
+            "options": q.get("options", []),
+            "answerKeys": q.get("answerKeys", []),
+            "answerMarkdown": q["answerMarkdown"],
+            "evidence": ev_items,
+        }
+        if q.get("sentenceId"):
+            q_obj["sentenceId"] = q["sentenceId"]
+        if stem_images:
+            q_obj["stemImages"] = stem_images
+        if jb:
+            q_obj["jumpBack"] = jb
+        if q.get("codeJump"):
+            cj = dict(q["codeJump"])
+            assert (SOURCE_DIR / cj["filePath"]).exists(), f"Missing codeJump file: {cj['filePath']}"
+            q_obj["codeJump"] = cj
+
+        built_questions.append(q_obj)
 
     cache.close_all()
 
-    # Build papers list with dynamic counts
+    for stale in existing_pngs - used_pngs:
+        sp = EXCERPTS_DIR / stale
+        if sp.exists():
+            sp.unlink()
+
+    if fallback_items:
+        print("FALLBACK CROPS FOUND:", fallback_items)
+        raise RuntimeError(f"Found {len(fallback_items)} fallback PDF crops!")
+
+    # Verify proof chain questionIds all exist
+    all_qids = {q["id"] for q in built_questions}
+    for ch in REVISED_PROOF_CHAINS:
+        for node in ch["nodes"]:
+            for qid in node["questionIds"]:
+                assert qid in all_qids, f"Proof chain {ch['id']} references missing question {qid}"
+
     built_papers = []
     for p in all_papers_spec:
         pqs = [q for q in built_questions if q["paperId"] == p["id"]]
-        mcq_n = sum(1 for q in pqs if q["type"] in ("单选题", "多选题"))
+        mcq_n = sum(1 for q in pqs if len(q["options"]) > 0 and len(q["answerKeys"]) > 0)
         built_papers.append(
             {
                 "id": p["id"],
@@ -538,30 +744,37 @@ def main():
     for q in built_questions:
         type_counts[q["type"]] = type_counts.get(q["type"], 0) + 1
 
+    stim_files = list(STIMULI_DIR.glob("*.png"))
     dataset = {
         "summary": {
             "sourceTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径",
             "totalPapers": len(built_papers),
             "manuscriptPaperCount": sum(1 for p in built_papers if p["group"] == "manuscript"),
+            "codePaperCount": sum(1 for p in built_papers if p["group"] == "code"),
             "referencePaperCount": sum(1 for p in built_papers if p["group"] == "reference"),
             "lecturePaperCount": sum(1 for p in built_papers if p["group"] == "lecture"),
             "totalQuestions": len(built_questions),
             "typeCounts": type_counts,
-            "totalEvidenceImages": total_images,
+            "totalEvidenceImages": unique_crops,
+            "totalStimulusImages": len(stim_files),
+            "totalSourceFiles": len(source_files),
+            "revisedSentenceCoverage": len(covered_sids),
             "uniqueDocsCited": len(cited_docs),
         },
         "documents": documents,
+        "sourceFiles": source_files,
         "gdutLibraryCatalog": load_gdut_catalog(),
         "papers": built_papers,
-        "proofChains": PROOF_CHAINS,
+        "proofChains": REVISED_PROOF_CHAINS,
         "questions": built_questions,
     }
 
     out_json = PUB_DIR / "mock-exams.json"
     out_json.write_text(json.dumps(dataset, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"BUILT mock-exams.json: {len(built_papers)} papers, {len(built_questions)} questions, "
-        f"{len(documents)} openable PDFs, {total_images} highlighted crops. Match stats: {status_counts}"
+        f"BUILT mock-exams.json: {len(built_papers)} papers, {len(built_questions)} questions "
+        f"(146/146 revised sentences!), {len(documents)} PDFs, {len(source_files)} source files, "
+        f"{len(stim_files)} stimuli, {unique_crops} unique amber crops. Match stats: {status_counts}"
     )
 
 

@@ -1,0 +1,280 @@
+URL: https://seng.hkust.edu.hk/news/20261211/exploring-robotics-and-computer-vision-hkust-exxonmobil-isteam-program-2026
+RETRIEVED: 2026-12-23
+TITLE: Exploring Robotics and Computer Vision at the HKUST-ExxonMobil iSTEAM Program 2026 | HKUST School of Engineering
+
+Exploring Robotics and Computer Vision at the HKUST-ExxonMobil iSTEAM Program 2026 | HKUST School of Engineering
+Skip to main content
+More about HKUST
+University News
+Academic Departments A-Z
+Life@HKUST
+Library
+Map & Directions
+Jobs@HKUST
+Faculty Profiles
+About HKUST
+Follow us on
+Facebook
+Instagram
+LinkedIn
+YouTube
+WeChat
+Information for
+Prospective Students
+Current Students
+Alumni
+Faculty & Staff
+Media
+A
+A
+A
+Academics
+Undergraduate Study
+Research Postgraduate Study
+Taught Postgraduate Study
+Executive Technology Education
+Academy for Continuing Education
+Faculty & Research
+Overview
+Our Faculty
+CBE
+CIVL
+CSE
+ECE
+IEDA
+MAE
+Faculty Recruitment
+Strategic Research Areas
+Research Infrastructure
+News & Events
+Highlights
+SENG News
+Feature Stories
+Press Releases
+Media Coverage
+Publications
+Upcoming Events
+About SENG
+About SENG
+HKUST Engineering
+Advisory Committee
+Committees
+Industry Engagement Committee
+Mission & Vision
+Dean’s Message
+School Management
+Departments & Centers
+Recognitions
+Milestones
+Rankings
+Facts & Figures
+Awards
+International Recognition
+University Recognition
+SENG Research Excellence
+SENG Teaching Excellence
+People
+Faculty
+Administrative Staff
+Engineering Student Ambassadors
+Peer Mentors
+Entrepreneurship
+Jobs@HKUST
+Contact Us
+Search
+Follow us on
+Facebook
+Instagram
+LinkedIn
+YouTube
+WeChat
+Search
+Menu
+Academics
+Undergraduate Study
+Research Postgraduate Study
+Taught Postgraduate Study
+Executive Technology Education
+Academy for Continuing Education
+Faculty & Research
+Overview
+Our Faculty
+CBE
+CIVL
+CSE
+ECE
+IEDA
+MAE
+Faculty Recruitment
+Strategic Research Areas
+Research Infrastructure
+News & Events
+Highlights
+SENG News
+Feature Stories
+Press Releases
+Media Coverage
+Publications
+Upcoming Events
+About SENG
+About SENG
+HKUST Engineering
+Advisory Committee
+Committees
+Industry Engagement Committee
+Mission & Vision
+Dean’s Message
+School Management
+Departments & Centers
+Recognitions
+Milestones
+Rankings
+Facts & Figures
+Awards
+International Recognition
+University Recognition
+SENG Research Excellence
+SENG Teaching Excellence
+People
+Faculty
+Administrative Staff
+Engineering Student Ambassadors
+Peer Mentors
+Entrepreneurship
+Jobs@HKUST
+Contact Us
+Information for
+Prospective Students
+Current Students
+Alumni
+Faculty & Staff
+Media
+Search
+News
+Announcement
+Alumni Connection
+Entrepreneurship
+Greater Bay
+Insight Exchange
+Outreach & Community
+Partnership
+Recognition
+Research & Innovation
+Robotics
+STEAM Education
+Sustainability
+Teaching & Learning
+Women in Engineering
+Home
+News & Events
+STEAM Education
+11/12/2026
+EN
+Thumbnail Title
+Empower Young Engineers
+Exploring Robotics and Computer Vision at the HKUST-ExxonMobil iSTEAM Program 2026
+Content Banner
+The “HKUST-ExxonMobil iSTEAM Program 2026 – Smartbot Desert Vision Challenge” brought together 112 students from 19 primary and secondary schools to explore robotics, programming, and computer vision through hands-on learning activities.
+[Download Photo]
+Body
+On November 14, 2026, the Center for Global & Community Engagement at the HKUST School of Engineering, supported by ExxonMobil Hong Kong Limited, hosted the “HKUST-ExxonMobil iSTEAM Program 2026 – Smartbot Desert Vision Challenge”. The program brought together 112 students from 19 primary and secondary schools, offering an exciting opportunity to explore robotics, programming, and computer vision through hands-on learning activities.
+The event commenced with an opening ceremony featuring
+Mr. Tony KWOK
+, Hong Kong and Macau Fuels Sales Director of ExxonMobil Hong Kong Limited. Mr. Kwok introduced ExxonMobil’s energy business and shared the company’s longstanding commitment to youth education and community engagement.
+Mr. Tony Kwok from ExxonMobil Hong Kong Limited, introducing the growth story of the company
+Following the ceremony, the 38 participating teams were divided into two competition streams: Maze Hunter and Ore Miner. Participants attended hands-on workshops that combined robotics with computer vision. Guided by HKUST undergraduate students from various engineering and science disciplines, they learned how to integrate micro:bit controllers with camera modules, enabling their robots to recognize AprilTags and respond autonomously to visual markers.
+Maze Hunter Workshop
+Ore Miner Workshop
+After assembling and programming their robots, students put their newly acquired knowledge into action during the Smartbot Desert Vision Challenge.
+In the Maze Hunter Competition, teams competed in an exciting 1-versus-3 challenge. One team controlled a camera-equipped Hunter vehicle tasked with navigating a maze to locate and capture three opposing Spider robots. Marked with AprilTags and operated by other teams, the Spider robots attempted to evade detection while searching for hidden treasures throughout the maze.
+In the Ore Miner Competition, teams drove their Ore Detector vehicles across a simulated desert environment. Using camera modules to identify different AprilTags representing various mineral ores, participants programmed their robots to recognize and locate valuable deposits.
+Maze Hunter Competition
+Ore Miner Competition, with volunteers from ExxonMobil Hong Kong Limited as judges
+The day concluded with an award presentation ceremony celebrating the participants’ outstanding teamwork, creativity, and problem-solving abilities. Awards were presented by Mr. Tony Kwok and
+Mr. Desmond CHAN
+, Vice President, Public & Government Affairs – Hong Kong/Guangzhou/Shanghai, ExxonMobil Hong Kong Limited.
+The HKUST-ExxonMobil iSTEAM Program continues to reflect the shared commitment of HKUST and ExxonMobil Hong Kong Limited to nurturing future innovators. By providing students with opportunities to apply emerging technologies in real-world challenges, the program inspires the next generation to develop the skills, curiosity, and confidence needed to thrive in a rapidly evolving technological world.
+The winners are as follows:
+Maze Hunter Competition
+Champion
+Tseung Kwan O Government Secondary School (C17)
+First Runner-up
+HKWMA Chu Shek Lun Secondary School (C15)
+Second Runner-up
+Cheung Chuk Shan College (C14)
+Ore Miner Competition
+Champion
+TWGHs Tsoi Wing Sing Primary School (M5)
+First Runner-up
+POH Chan Kai Memorial College (M18)
+Second Runner-up
+N.T. Heung Yee Kuk Yuen Long District Secondary School (M11)
+News Tags
+Competition
+STEM Education
+Robotics
+Community Engagement
+Industry Engagement
+High School Learners
+Share
+Mr. Tony Kwok (center) of ExxonMobil Hong Kong Limited and the winning team of Maze Hunter Competition
+Mr. Desmond Chan (first right) of ExxonMobil Hong Kong Limited and the winning team of Ore Miner Competition
+News Tags
+Competition
+STEM Education
+Robotics
+Community Engagement
+Industry Engagement
+High School Learners
+Share
+Footer Secondary Menu
+Departments
+Chemical & Biological Engineering
+Civil & Environmental Engineering
+Computer Science & Engineering
+Electronic & Computer Engineering
+Industrial Engineering & Decision Analytics
+Mechanical & Aerospace Engineering
+Materials
+Information for
+Prospective Students
+Current Students
+Alumni
+Faculty & Staff
+Media
+Resources
+Faculty Profiles
+Multimedia
+Jobs @ HKUST
+Library
+A - Z Directory
+University Departments
+University Admin Offices
+Contact Us
+Contacts
+SENG NEWS
+To keep abreast of our latest news and updates
+Subscribe
+Accessibility
+Privacy
+Sitemap
+Copyright © The Hong Kong University of Science and Technology. All rights reserved. Designed by
+MTPC
+Follow us on
+Accessibility
+Privacy
+Sitemap
+Follow us on
+Copyright © The Hong Kong University of Science and Technology. All rights reserved. Designed by
+MTPC
+Subscription
+Email
+I am interested in
+Alumni Related Information
+Entrepreneurship
+News
+Research Postgraduate Study
+Taught Postgraduate Study
+Undergraduate Study
+Others
+Leave this field blank

@@ -1,0 +1,62 @@
+{
+  "ev_li2024": {
+    "png": "ev_li2024.png",
+    "page": 1,
+    "pdf": "core/01_李邱荔_粤港澳大湾区科普资源的共建共享实践探索_科技与金融_2024.pdf"
+  },
+  "ev_qiu2024": {
+    "png": "ev_qiu2024.png",
+    "page": 1,
+    "pdf": "core/02_邱银忠等_政产学研用五位一体科技馆大科普协同创新实践_广东科技_2024.pdf"
+  },
+  "ev_lu2022": {
+    "png": "ev_lu2022.png",
+    "page": 1,
+    "pdf": "core/03_卢金贵等_高质量展览创新助力现代科技馆体系建设_自然科学博物馆研究_2022.pdf"
+  },
+  "ev_zhangn2023": {
+    "png": "ev_zhangn2023.png",
+    "page": 1,
+    "pdf": "core/07_张娜等_大科普生态系统构建模式与机制_科技管理研究_2023.pdf"
+  },
+  "ev_deng2016": {
+    "png": "ev_deng2016.png",
+    "page": 1,
+    "pdf": "core/08_邓理峰_涂胜彬_青年学生的核电认知态度及核电科普偏好_科普研究_2016.pdf"
+  },
+  "ev_aka2025": {
+    "png": "ev_aka2025.png",
+    "page": 2,
+    "pdf": "core/10_AKA_Actor_network_theory_sustainability_systematic_review_CPL_2025.pdf"
+  },
+  "ev_callon1986_ev": {
+    "png": "ev_callon1986_ev.png",
+    "page": 2,
+    "pdf": "core/14_CALLON_Sociology_of_an_actor_network_electric_vehicle_1986.pdf"
+  },
+  "ev_neal2022": {
+    "png": "ev_neal2022.png",
+    "page": 7,
+    "pdf": "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf"
+  },
+  "ev_strona2014": {
+    "png": "ev_strona2014.png",
+    "page": 1,
+    "pdf": "core/16_STRONA_Fast_unbiased_procedure_randomize_binary_matrices_Nature_Communications_2014.pdf"
+  },
+  "ev_aka2025_tr": {
+    "png": "ev_aka2025_tr.png",
+    "page": 2,
+    "pdf": "core/10_AKA_Actor_network_theory_sustainability_systematic_review_CPL_2025.pdf"
+  },
+  "ev_callon1986_tr": {
+    "png": "ev_callon1986_tr.png",
+    "page": 7,
+    "pdf": "core/14_CALLON_Sociology_of_an_actor_network_electric_vehicle_1986.pdf"
+  },
+  "ev_latour1990": {
+    "png": "ev_latour1990.png",
+    "page": 1,
+    "pdf": "core/15_LATOUR_Technology_is_society_made_durable_Sociological_Review_1990.pdf"
+  }
+}

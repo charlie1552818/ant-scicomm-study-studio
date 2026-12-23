@@ -1,11 +1,12 @@
 export type QuestionType =
+  | '挖空选择题'
   | '单选题'
   | '多选题'
   | '推导与计算题'
   | '文献分析题'
   | '开放测量与补充题';
 
-export type PaperGroup = 'manuscript' | 'reference' | 'lecture';
+export type PaperGroup = 'manuscript' | 'code' | 'reference' | 'lecture';
 
 export interface EvidenceItem {
   sourceKind: PaperGroup;
@@ -23,6 +24,44 @@ export interface EvidenceItem {
   matchStatus?: 'exact' | 'normalized' | 'scan' | 'fallback';
 }
 
+export interface StemImageItem {
+  imageUrl: string;
+  caption: string;
+  docCode?: string;
+  page?: number;
+  width?: number;
+  height?: number;
+}
+
+export type JumpBackTarget =
+  | {
+      kind: 'pdf';
+      docCode: string;
+      page: number;
+      label: string;
+      section?: string;
+    }
+  | {
+      kind: 'code';
+      filePath: string;
+      fileTitle: string;
+      language: string;
+      startLine: number;
+      endLine: number;
+      highlightLines: number[];
+      label: string;
+    };
+
+export interface CodeJumpTarget {
+  filePath: string;
+  fileTitle: string;
+  language: string;
+  startLine: number;
+  endLine: number;
+  highlightLines: number[];
+  whyRelevant?: string;
+}
+
 export interface QuestionOption {
   key: string;
   text: string;
@@ -37,8 +76,12 @@ export interface StudyQuestion {
   title: string;
   moduleTag: string;
   sectionTag: string;
-  difficulty: '基础' | '进阶' | '困难';
+  sentenceId?: string;
+  difficulty: '基础' | '核心' | '进阶' | '困难';
   stemMarkdown: string;
+  stemImages?: StemImageItem[];
+  jumpBack?: JumpBackTarget;
+  codeJump?: CodeJumpTarget;
   options: QuestionOption[];
   answerKeys: string[];
   answerMarkdown: string;
@@ -78,6 +121,17 @@ export interface OpenableDocument {
   paperIds: number[];
 }
 
+export interface OpenableSourceFile {
+  filePath: string;
+  fileName: string;
+  title: string;
+  language: string;
+  lineCount: number;
+  sizeKb: number;
+  url: string;
+  paperIds: number[];
+}
+
 export interface LibraryCatalogBook {
   title: string;
   author: string;
@@ -109,14 +163,19 @@ export interface StudyDataset {
     sourceTitle: string;
     totalPapers: number;
     manuscriptPaperCount: number;
+    codePaperCount?: number;
     referencePaperCount: number;
     lecturePaperCount: number;
     totalQuestions: number;
     typeCounts: Record<string, number>;
     totalEvidenceImages: number;
+    totalStimulusImages?: number;
+    totalSourceFiles?: number;
+    revisedSentenceCoverage?: number;
     uniqueDocsCited: number;
   };
   documents: OpenableDocument[];
+  sourceFiles?: OpenableSourceFile[];
   gdutLibraryCatalog: {
     portalUrl: string;
     checkedAt: string;
@@ -138,6 +197,17 @@ export interface PdfDrawerTarget {
   quote?: string;
   whyRelevant?: string;
   sourceKind?: PaperGroup;
+}
+
+export interface CodeDrawerTarget {
+  filePath: string;
+  fileTitle: string;
+  language: string;
+  url: string;
+  startLine?: number;
+  endLine?: number;
+  highlightLines?: number[];
+  whyRelevant?: string;
 }
 
 export type SelfRating = 'mastered' | 'fuzzy' | 'missed';
