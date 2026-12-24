@@ -139,13 +139,13 @@ if (fs.existsSync(stimDir)) {
 }
 
 const sentenceCov = dataset.summary?.revisedSentenceCoverage || 0;
-if (sentenceCov !== 146) {
-  console.error(`EXPECTED 146/146 revised sentence coverage, got ${sentenceCov}`);
+if (sentenceCov !== 140) {
+  console.error(`EXPECTED 140/140 revised sentence coverage, got ${sentenceCov}`);
   process.exit(1);
 }
 
 console.log(
-  `Verified ${dataset.papers.length} papers, ${dataset.questions.length} questions (${sentenceCov}/146 sentences), ` +
+  `Verified ${dataset.papers.length} papers, ${dataset.questions.length} questions (${sentenceCov}/140 sentences), ` +
     `${(dataset.documents || []).length} PDFs, ${(dataset.sourceFiles || []).length} source files, ` +
     `${usedStimulusNames.size} stimuli (unreferenced=${unreferencedStimuli}), ` +
     `${formulas} KaTeX formulas (${katexErrors} errors), missingProvenance=${missingProvenance}, ` +

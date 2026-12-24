@@ -94,8 +94,8 @@ const QUESTION_TYPES: QuestionType[] = [
 ];
 
 const CUSTOM_BUCKETS: Array<{ id: CustomBucket; label: string; desc: string }> = [
-  { id: 'v_text', label: '新版论文逐句挖空 (V01-V07 · 146句)', desc: '摘要至附录 A 全文逐句覆盖' },
-  { id: 'v_visual', label: '图表、证据图与第 5 章诊断 (V08-V11)', desc: '6 张表图、4 幅高清图、15 张文献证据图与开放诊断' },
+  { id: 'v_text', label: '新版论文逐句挖空 (V01-V07 · 140句)', desc: '摘要至附录 A 全文逐句覆盖' },
+  { id: 'v_visual', label: '图表、证据图与第 5 章诊断 (V08-V11)', desc: '6 张表图、4 幅高清图、16 张文献证据图与开放诊断' },
   { id: 'code', label: '全部 10 份本地源码 (C01-C03)', desc: 'R 统计绘图与 Python 复核管线' },
   { id: 'refs', label: '全部 10 篇核心文献 (R01-R10)', desc: '含 Latour、Strona 与 Neal 新增原典' },
   { id: 'lectures', label: '公开讲义与原典 (L01-L03)', desc: 'Law、Easley、Latora、Newman、Blondel' },
@@ -1799,7 +1799,7 @@ export function MockExamBank({
           </strong>
           <span className="kpi-card__sub">
             {dataset.documents.length} PDF / {dataset.sourceFiles?.length || 0} 源码 /{' '}
-            {dataset.summary.revisedSentenceCoverage || 146} 句全覆盖
+            {dataset.summary.revisedSentenceCoverage || 140} 句全覆盖
           </span>
         </div>
       </section>

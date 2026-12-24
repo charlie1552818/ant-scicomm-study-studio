@@ -109,6 +109,8 @@ def resolve_evid_key(sec_label, raw_para_text, key):
             return "ev_neal2022_density"
         if "最大连通子图" in raw_para_text or "连通分支" in raw_para_text:
             return "ev_neal2022_comp"
+        if "多重比较" in raw_para_text or "校正后" in raw_para_text:
+            return "ev_neal2022_mtc"
         return "ev_neal2022"
     if key == "strona2014":
         if "Curveball" in raw_para_text:

@@ -521,7 +521,7 @@ export function App() {
 
         {!dataset && !dataError && (
           <div className="panel empty-state">
-            正在加载新版论文 146 句挖空题、图表素材、10 篇核心文献、7 份讲义与 10 份本地源码题库…
+            正在加载新版论文 140 句挖空题、图表素材、10 篇核心文献、7 份讲义与 10 份本地源码题库…
           </div>
         )}
 

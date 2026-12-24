@@ -49,6 +49,11 @@
     "page": 11,
     "pdf": "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf"
   },
+  "ev_neal2022_mtc": {
+    "png": "ev_neal2022_mtc.png",
+    "page": 19,
+    "pdf": "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf"
+  },
   "ev_strona2014": {
     "png": "ev_strona2014.png",
     "page": 1,

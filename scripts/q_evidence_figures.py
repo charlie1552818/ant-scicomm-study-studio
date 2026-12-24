@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-V11: 报告全部 15 张文献原文高亮佐证图读图挖空卷（共 15 题）。
-将 manuscript_report.pdf 内嵌的全部 15 张本地文献原文高亮裁切图（ev_*.png，含 3 张新增术语佐证图）
-逐一直接嵌入题干 stemImages，确保论文与报告中的每一张有效图片（6 表 + 4 图 + 15 证据图 = 25/25）均设置题目。
+V11: 报告全部 16 张文献原文高亮佐证图读图挖空卷（共 16 题）。
+将 manuscript_report.pdf 内嵌的全部 16 张本地文献原文高亮裁切图（ev_*.png，含 4 张术语依据高亮图）
+逐一直接嵌入题干 stemImages，确保论文与报告中的每一张有效图片（6 表 + 4 图 + 16 证据图 = 26/26）均设置题目。
 """
 
 import hashlib
@@ -13,10 +13,10 @@ EVIDENCE_FIGURE_PAPERS = [
         "code": "V11",
         "group": "manuscript",
         "track": "术语证据图挖空",
-        "title": "报告全部 15 张文献原文高亮佐证图读图挖空卷",
-        "subtitle": "每题题干直接内嵌报告版全部 15 张本地文献黄色高亮原图，逐一核对正文术语与原典依据",
+        "title": "报告全部 16 张文献原文高亮佐证图读图挖空卷",
+        "subtitle": "每题题干直接内嵌报告版全部 16 张本地文献黄色高亮原图，逐一核对正文术语与原典依据",
         "authors": "新版高亮佐证报告 24 页 · 10 篇核心文献",
-        "venue": "15 张文献高亮原图 · 15 题全覆盖",
+        "venue": "16 张文献高亮原图 · 16 题全覆盖",
         "docCode": "M_REPORT",
         "themeTag": "术语溯源与原图判读",
     }
@@ -202,6 +202,18 @@ V11_SPECS = [
         "新增的 `ev_neal2022_comp.png` 高亮 `connected component` 与 `modularity (Q = 0.47)`，为正文第 1.3、2.2 与 4.1 节同时使用“连通分支 / 最大连通子图”和“模块度 Q”提供直接原典依据。",
         ["all the Senators are connected in a single", "modularity (Q = 0.47)"],
         "all the Senators are connected in a single component. Moreover, this connected component clearly illustrates the known partisan polarization of the US Senate, which is confirmed by the network's high modularity (Q = 0.47).",
+        None,
+    ),
+    (
+        "ev_neal2022_mtc.png", "R10", 19,
+        "读佐证图 ev_neal2022_mtc：多重比较校正如何控制反复检验的错误膨胀",
+        "术语佐证 · R10", "核心",
+        "阅读题干所附文献 [8] Neal (2022) 第 19 页新增术语高亮截图 `ev_neal2022_mtc.png`，作者指出在同时检验多条连边或多项条件时，必须对计算得到的 p 值执行 【 ______ 】（MTC），以控制多次统计检验引发的假阳性错误膨胀。",
+        "多重比较校正（Multiple Test Correction）",
+        ["主成分降维（Principal Component Analysis）", "层次聚类（Hierarchical Clustering）", "缺失值插补（Missing Data Imputation）"],
+        "新增的 `ev_neal2022_mtc.png` 清晰高亮 `Correcting p-values` 与 `Performing a Multiple Test Correction (MTC), which involves adjusting the computed p-values, is necessary to control for this error inflation.`，为正文第 4.2 节与图 1 注使用“多重比较校正”和“校正后”提供直接原典依据。",
+        ["Performing a Multiple Test Correction", "control for this error inflation"],
+        "Performing a Multiple Test Correction (MTC), which involves adjusting the computed p-values, is necessary to control for this error inflation.",
         None,
     ),
 ]

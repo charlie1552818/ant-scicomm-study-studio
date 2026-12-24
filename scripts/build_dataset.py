@@ -4,12 +4,12 @@ Build public/mock-exams.json and cropped amber-highlighted original PDF excerpts
 for ant-scicomm-study-studio (Revised Full-Coverage Edition).
 
 Covers:
-  - 2 updated main manuscripts (manuscript_latex.pdf 10p, manuscript_report.pdf 22p)
+  - 2 updated main manuscripts (manuscript_latex.pdf 10p, manuscript_report.pdf 24p)
   - 10 local core references (R01-R07 + NEW R08 Latour 1990, R09 Strona 2014, R10 Neal 2022)
   - 7 legal open-access textbook chapters & method papers (L01-L07)
   - 11 openable local source files (all 10 Python/R scripts + manuscript_journal.tex)
-  - 10 visual stimulus images (all 6 cropped tables + all 4 revised 600-DPI figures)
-  - 100% sentence-by-sentence cloze MCQ coverage (146/146 sentences in manuscript_content.py)
+  - 26 visual stimulus images (all 6 cropped tables + all 4 revised 600-DPI figures + all 16 evidence crops)
+  - 100% sentence-by-sentence cloze MCQ coverage (140/140 sentences in manuscript_content.py)
 """
 
 import hashlib
@@ -36,16 +36,16 @@ DOC_REGISTRY = [
         "authors": "匿名研究稿（新版）",
         "venue": "《科技管理研究》新版排版稿，10 页",
         "relPath": "docs/main/manuscript_latex.pdf",
-        "sourceNote": "新版定稿：全部保留术语均由本地 10 篇文献 15 张黄色高亮截图作证，涵盖 Curveball 1 万次零模型、分组精确重排检验、经费资助与专用设施相互替代、地区差距拆解、2026 年 12 月回查校正与载体相近度检验。",
+        "sourceNote": "新版定稿：全部保留术语均由本地 10 篇文献 16 张黄色高亮截图作证，涵盖 Curveball 1 万次零模型、23436 种载体分组枚举、3 次与 55 种多重比较校正、地区差距拆解、2026 年 12 月回查校正与载体相近度检验。",
     },
     {
         "docCode": "M_REPORT",
         "group": "manuscript",
         "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版高亮佐证报告）",
         "authors": "匿名研究报告（新版）",
-        "venue": "带 10 篇原件 15 张高亮佐证研究报告，24 页",
+        "venue": "带 10 篇原件 16 张高亮佐证研究报告，24 页",
         "relPath": "docs/main/manuscript_report.pdf",
-        "sourceNote": "新版同源佐证报告，嵌入全部 10 篇本地核心文献的 15 张原文黄色高亮截图（含 3 张新增术语依据图）与 4 幅 600-DPI 高清分析图。",
+        "sourceNote": "新版同源佐证报告，嵌入全部 10 篇本地核心文献的 16 张原文黄色高亮截图（含多重比较校正等 4 张术语依据图）与 4 幅 600-DPI 高清分析图。",
     },
     {
         "docCode": "R01",
@@ -499,7 +499,7 @@ def main():
     pids = [p["id"] for p in all_papers_spec]
     assert pids == list(range(1, len(all_papers_spec) + 1)), f"Non-contiguous paper IDs: {pids}"
 
-    # Assert 100% revised manuscript sentence coverage (146/146)
+    # Assert 100% revised manuscript sentence coverage (140/140)
     covered_sids = {q["sentenceId"] for q in all_questions_spec if q.get("sentenceId")}
     assert covered_sids == set(SENT_BY_ID.keys()), (
         f"Sentence coverage gap! {len(covered_sids)}/{len(SENT_BY_ID)}; missing={sorted(set(SENT_BY_ID) - covered_sids)}"
@@ -786,7 +786,7 @@ def main():
     out_json.write_text(json.dumps(dataset, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"BUILT mock-exams.json: {len(built_papers)} papers, {len(built_questions)} questions "
-        f"(146/146 revised sentences!), {len(documents)} PDFs, {len(source_files)} source files, "
+        f"({len(covered_sids)}/{len(SENT_BY_ID)} revised sentences!), {len(documents)} PDFs, {len(source_files)} source files, "
         f"{len(stim_files)} stimuli, {unique_crops} unique amber crops. Match stats: {status_counts}"
     )
 

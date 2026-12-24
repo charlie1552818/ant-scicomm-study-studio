@@ -46,6 +46,7 @@
     "澳门天主教学校联会": ["澳门科技大学", "澳门大学"]
   },
   "partner_two_jur": 0,
+  "partner_rep": [9, 5],
   "uni_pairs": 55,
   "pairs_human": 9,
   "pairs_shared": 3,
@@ -53,6 +54,13 @@
   "pairs_cohost_cross": 5,
   "pairs_shared_cross": 0,
   "cohost_projects": ["P05", "P23", "P35", "P36"],
+  "cohost_contact": {
+    "n": 10,
+    "two_region": 7,
+    "projects": ["P05", "P23", "P35", "P36"]
+  },
+  "cohost_cross_projects": ["P05", "P23", "P35"],
+  "cohost_cross_multi": "P23",
   "any_partner": {
     "k1": 21,
     "n1": 31,
@@ -497,6 +505,23 @@
       "p": 0.15578442
     }
   },
+  "blind": {
+    "n": 23436,
+    "z": -4.86788986,
+    "rank": 1,
+    "p": 0.01449855,
+    "best": {
+      "row": ["N01", "N03", "N04"],
+      "col": ["N05", "N06", "N07", "N09"]
+    }
+  },
+  "both_same_type": {
+    "obs": 3,
+    "mean": 9.0448,
+    "lo": 6,
+    "hi": 12,
+    "p": 0.00039996
+  },
   "both_ids": ["P32", "P43", "P45"],
   "none_ids": ["P22", "P27", "P41"],
   "kit_unf": [5, 15],
@@ -536,21 +561,21 @@
   "cp": {
     "fund": {
       "actor": "经费资助关系",
-      "side": "经费锚",
+      "side": "经费资助",
       "n": 13,
-      "pairs": 1,
-      "pairs_pct": 1.81818182,
+      "unis": 6,
+      "unis_pct": 54.54545455,
       "p1": 0.84615385,
       "p0": 0.54545455,
       "diff": 30.06993007,
       "strat": 0.63555556
     },
     "site": {
-      "actor": "设施场景合计",
-      "side": "设施锚",
+      "actor": "设施类合计",
+      "side": "设施类合计",
       "n": 22,
-      "pairs": 19,
-      "pairs_pct": 34.54545455,
+      "unis": 7,
+      "unis_pct": 63.63636364,
       "p1": 0.81818182,
       "p0": 0.45833333,
       "diff": 35.98484848,
@@ -560,8 +585,8 @@
       "actor": "样本高校共办",
       "side": "高校",
       "n": 4,
-      "pairs": 6,
-      "pairs_pct": 10.90909091,
+      "unis": 3,
+      "unis_pct": 27.27272727,
       "p1": 0.5,
       "p0": 0.64285714,
       "diff": -14.28571429,
@@ -569,10 +594,10 @@
     },
     "any": {
       "actor": "经费或设施",
-      "side": "任一锚",
+      "side": "经费或设施",
       "n": 29,
-      "pairs": 20,
-      "pairs_pct": 36.36363636,
+      "unis": 9,
+      "unis_pct": 81.81818182,
       "p1": 0.82758621,
       "p0": 0.29411765,
       "diff": 53.34685598,
@@ -582,34 +607,33 @@
   "cp_generic": [
     {
       "actor": "N02 精密分析与工程实验设备",
-      "pairs": 36,
-      "pairs_pct": 65.45454545,
+      "unis": 9,
+      "unis_pct": 81.81818182,
       "diff": -3.17460317,
       "strat": 1
     },
     {
       "actor": "N04 人工智能与数字交互媒介",
-      "pairs": 36,
-      "pairs_pct": 65.45454545,
+      "unis": 9,
+      "unis_pct": 81.81818182,
       "diff": -0.83333333,
       "strat": 0.69623377
     },
     {
       "actor": "N08 自然标本馆与专题科普展厅",
-      "pairs": 36,
-      "pairs_pct": 65.45454545,
+      "unis": 9,
+      "unis_pct": 81.81818182,
       "diff": 9.16179337,
       "strat": 0.46102694
     },
     {
       "actor": "N10 标准化STEAM课程与赛事规程",
-      "pairs": 36,
-      "pairs_pct": 65.45454545,
+      "unis": 9,
+      "unis_pct": 81.81818182,
       "diff": 9.84848485,
       "strat": 1
     }
   ],
-  "cp_ext_pairs": 3,
   "ag": {
     "none": {
       "multi": 5,
@@ -693,6 +717,12 @@
   },
   "recode_ids": ["P01", "P03", "P14", "P43", "P46"],
   "recode_n": 5,
+  "adj": {
+    "n3": 3,
+    "p3": 0.04065,
+    "n_all": 55,
+    "p_all": 0.32455
+  },
   "recode_up": [3, 4],
   "one_both": [19, 23, 5, 6],
   "ar": {

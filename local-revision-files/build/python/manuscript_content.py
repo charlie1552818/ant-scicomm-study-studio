@@ -28,7 +28,7 @@ def pv(p):
 
 
 GEN = R["cp_generic"][0]
-assert len(R["cp_generic"]) == 4 and all(g["pairs"] == GEN["pairs"] and g["strat"] > 0.05 and abs(g["diff"]) < 10 for g in R["cp_generic"])
+assert len(R["cp_generic"]) == 4 and all(g["unis"] == GEN["unis"] and g["strat"] > 0.05 and abs(g["diff"]) < 10 for g in R["cp_generic"])
 BT = list(R["btw_full"])[:3]
 assert set(BT) == set(list(R["constraint_low"])[:3])
 assert set(list(R["btw_human"])[:3]) == {"中山大学", "香港科技大学", "香港大学"}
@@ -45,6 +45,15 @@ assert abs(R["before"]["p1"] - R["anchor"]["p1"]) < 1e-9
 SENS_P = [v for k, v in R["sens_strat"].items() if k != "base"]
 assert R["triple_projects"] == "P23" or R["triple_projects"] == ["P23"]
 assert R["p23"]["rest_multi"] == 0
+assert R["partner_rep"][0] - R["partner_rep"][1] == len(R["shared_partners"]) == 4 and R["pairs_shared_cross"] == 0
+CT = R["cohost_contact"]
+CROSS = R["cohost_cross_projects"]
+with open(_S34 / "similarity_pairs.csv", encoding="utf-8-sig") as _f:
+    TIES = sum(int(r["tie"]) for r in csv.DictReader(_f))
+assert TIES == R["pairs_shared"] + R["pairs_cohost"]
+assert len(CROSS) == 3 and R["cohost_cross_multi"] in ("P23", ["P23"])
+assert R["blind"]["rank"] <= 2 and R["blind"]["p"] < 0.05 and R["both_same_type"]["p"] < 0.05
+assert R["unf_strat"] > 0.05 and R["adj"]["p3"] < 0.05 < R["adj"]["p_all"]
 DROP_GEN = 100 * (1 - SC["完整网络移除N10、N08、N02"]["effw"] / SC["完整人—物网络"]["effw"])
 DROP_P23 = 100 * (1 - SC["人网移除P23一个项目"]["effw"] / SC["去除非人行动者"]["effw"])
 
@@ -56,19 +65,18 @@ METADATA = {
     "author_en": "",
     "affil_en": "",
     "abstract_cn": (
-        "粤港澳大湾区高校科普项目需要多类组织与科研设施共同支撑，为观察区域协同提供了重要场景。"
-        "基于行动者网络理论，选取三地高校的公开科技传播项目，运用加权网络分析与随机矩阵置换对照，考察其转译机制与协同特征。"
-        "结果显示，关系转译多停留在单所高校的专属伙伴之间，单一合作角色难以解释项目能否延续；知识转译分化为工程套件与设施场景两类组合，两者很少混用。"
-        "整合网络中，通用载体连通各校，具备经费资助或专用设施任一依托的项目更常延续，跨地区联系集中于少数共办项目。连通与持续由此分属不同行动者。"
+        "基于行动者网络理论，选取粤港澳大湾区高校的公开科技传播项目，运用加权网络分析与随机矩阵对照，考察各类组织与设施如何进入项目并形成协同。"
+        "结果显示，在关系转译中，校外机构大多只参与一个项目，很少在多所高校重复出现；单看某一类合作方是否参与，与项目是否跨年度开展均无显著关系。"
+        "在知识转译中，对于机器人、数字媒介等器材与科考船、卫星等专用设施，多数项目只用其一，很少兼用。"
+        "在协同特征上，多数高校使用同类实验设备、展厅与课程，相互共办却很少；获得经费或依托专用设施的项目更常跨年度开展，有待更大样本检验。"
     ),
     "keywords_cn": "行动者网络理论；粤港澳大湾区；高校科技传播；关系转译；知识转译；异质协同网络",
     "abstract_en": (
-        "Science communication projects run by universities in the Guangdong-Hong Kong-Macao Greater Bay Area draw on diverse organizations and research facilities, offering a setting for observing regional collaboration. "
-        "Based on actor-network theory, this study applies weighted network analysis and random matrix permutation comparisons to publicly documented projects in the three places to examine their translation mechanisms and collaborative characteristics. "
-        "Relational translation relies mainly on partners exclusive to a single university, and no single partner role explains whether a project continues. "
-        "Knowledge translation splits into engineering kits and facility-based settings, which are rarely combined. "
-        "In the integrated network, generic carriers connect universities, projects supported by either funding or dedicated facilities continue more often, and cross-regional ties concentrate in a few co-hosted projects. "
-        "Connection and continuity are therefore carried by different actors."
+        "Based on actor-network theory, this study applies weighted network analysis and random matrix permutation comparisons to publicly documented science communication projects of universities in the Guangdong-Hong Kong-Macao Greater Bay Area to examine how organizations and facilities enter these projects and form a collaborative network. "
+        "In relational translation, most outside organizations take part in only one project and seldom reappear in projects led by different universities, and the presence of any single type of partner is not significantly related to whether a project runs in more than one year. "
+        "In knowledge translation, most projects use only one of two resources, portable equipment such as robots and digital media or dedicated facilities such as research ships and satellites, and few combine them. "
+        "As for collaborative characteristics, most universities use the same kinds of laboratory equipment, exhibition halls, and courses but seldom co-host projects. "
+        "Projects with funding or dedicated facilities more often run in more than one year, a pattern that needs a larger sample to confirm."
     ),
     "keywords_en": "actor-network theory; Guangdong-Hong Kong-Macao Greater Bay Area; university science communication; relational translation; knowledge translation; heterogeneous collaborative network",
     "clc": "G315; G644",
@@ -256,7 +264,7 @@ BLOCKS = [
     {
         "type": "para",
         "text": (
-            "第三，设计行动者移除对比与定向敏感性检验。"
+            "第三，设计行动者移除对比与子网结构比较。"
             "以完整人—物异质加权网络作为参照，第一步去除全部10个非人行动者节点及关联连边，得到仅含59个人类节点的纯人类行动者网络；"
             "第二步去除全部59个人类行动者节点及关联连边，得到仅含10个非人节点的纯非人行动者网络。"
             "通过横向比较三种网络在最大连通子图占比、连通分支数、网络密度、节点间平均通达水平与分组模块度Q上的系统变化[@neal2022;@strona2014]，"
@@ -275,88 +283,91 @@ BLOCKS = [
     {
         "type": "para",
         "text": (
-            "转译把分散的行动者征召到同一项目之中[@callon1986]。这一节沿人类与非人两侧分别考察征召的范围与结果，并为各项发现设置随机参照。"
-            "载体共现由项目与载体的二部关系投影得到，连边多少受项目与载体出现次数影响[@neal2022]，因此采用固定行列总数的Curveball算法生成1万个随机二值矩阵作为对照[@strona2014]；"
-            "项目组之间的比例差异采用按地区与高校学科类型分组后的精确随机重排检验，以控制地区和学科构成的影响。"
+            "转译把分散的行动者征召到同一项目之中[@callon1986]。这一节沿人类与非人两侧，分别考察哪些行动者进入项目，以及项目能否跨年开展。"
+            f"跨年开展指同一项目至少在两个年度或学年实施，46项中有{R['n_multi']}项符合。"
+            "两类载体出现在同一项目中记为一次共现，共现多少受项目所用载体数与载体出现次数影响[@neal2022]，因此采用固定行列总数的Curveball算法生成1万个随机矩阵作为对照[@strona2014]；"
+            "项目组之间的比例差异采用分组检验，只在地区与高校学科类型都相同的项目之间作精确随机重排，以控制两者的影响。"
         ),
     },
     {"type": "subsection", "num": "3.1", "title": "关系转译"},
     {
         "type": "para",
         "text": (
-            f"第一，校外征召大多止步于单所高校。{R['any_partner']['n1']}项有校外伙伴的项目共动员{R['partner_n']}家独立机构，其中{R['partner_one_uni']}家只与一所高校合作，{R['partner_one_prj']}家只出现在一个项目中。"
-            f"由两校共享的机构仅有中国银行香港、深圳市科学技术协会、澳门中华教育会和澳门天主教学校联会{len(R['shared_partners'])}家，各自服务于同一地区内的两所高校，没有一家同时联结两个地区的样本高校。"
-            f"11所高校可构成{R['uni_pairs']}个校际配对，借助共享机构相连的有{R['pairs_shared']}对，均处于同一地区；经由项目共办相连的有{R['pairs_cohost']}对，其中{R['pairs_cohost_cross']}对跨越粤港澳地区。"
-            "跨地区的关系转译由高校之间直接完成，社团、场馆与政府部门的动员范围仍限于本地，图1a中以高校为中心的放射状结构即由此形成。"
+            f"第一，校外机构大多只参与一个项目。{R['any_partner']['n1']}项有校外伙伴的项目共涉及{R['partner_n']}家机构，其中{R['partner_one_prj']}家只出现在一个项目中，图1a因此呈现以高校为中心的放射状结构。"
+            f"参加过两个及以上项目的{R['partner_rep'][0]}家中，{R['partner_rep'][1]}家的项目始终由同一所高校牵头，另外{len(R['shared_partners'])}家参加了两所高校牵头的项目，即中国银行香港、深圳市科学技术协会、澳门中华教育会和澳门天主教学校联会，各自合作的两所高校均在同一地区。"
+            f"11所高校可构成{R['uni_pairs']}个校际配对，通过这{len(R['shared_partners'])}家机构相连的有{R['pairs_shared']}对；经由项目共办相连的有{R['pairs_cohost']}对，其中{R['pairs_cohost_cross']}对跨越粤港澳地区。"
+            f"另有{CT['n']}家机构参加了高校共办的{'、'.join(CT['projects'][:-1])}与{CT['projects'][-1]}，与不止一所样本高校同处一个项目，其中{CT['two_region']}家涉及不同地区的高校。"
+            "样本高校之间的跨地区联系因此全部来自高校共办的项目。"
         ),
     },
     {
         "type": "para",
         "text": (
-            f"第二，{len(ROLES)}类合作角色都难以单独解释项目的延续。获得经费资助的{R['fund']['n1']}项中有{R['fund']['k1']}项跨年开展，占{pc(R['fund']['p1'])}，其余{R['fund']['n0']}项为{pc(R['fund']['p0'])}；按地区与学科类型分组检验，这一差距未达到显著水平，{pv(R['fund']['strat'])}。"
-            f"受资助项目有{R['fund_hk'][1]}项集中在香港，当地未获资助的项目同样有{pc(R['fund_hk'][2] / R['fund_hk'][3])}跨年开展。政府、科研院所、社团、场馆、企业与样本高校的参与也未显示显著差异，见图1b。"
-            f"伙伴数量同样缺乏解释力，{R['npartner_n']}项合作项目的伙伴数与持续年数按数值位次计算的相关系数为{R['npartner_rho']:.2f}，{pv(R['npartner_p'])}。仅凭出资与合作名单，尚不足以判断项目能否延续。"
-            f"资助来源存在明显的地区差异：香港{R['fund_region']['香港'][1]}项中有{R['fund_region']['香港'][0]}项、澳门{R['fund_region']['澳门'][1]}项中有{R['fund_region']['澳门'][0]}项获得资助，出资方以慈善信托、银行和特区基金为主；"
+            f"第二，逐类来看，合作方是否参与都与项目能否跨年开展没有显著关系。合作方按机构性质分为政府、科研院所、社团、场馆、企业与样本高校{len(ROLES) - 1}类，提供资金者另计为经费资助方；每次比较有无其中一类的项目，见图1b。"
+            f"获得经费资助的{R['fund']['n1']}项中有{R['fund']['k1']}项跨年开展，占{pc(R['fund']['p1'])}，其余{R['fund']['n0']}项为{pc(R['fund']['p0'])}；分组检验显示，这一差距未达到显著水平，{pv(R['fund']['strat'])}。"
+            f"受资助项目有{R['fund_hk'][1]}项集中在香港，当地未获资助的项目同样有{pc(R['fund_hk'][2] / R['fund_hk'][3])}跨年开展。其余{len(ROLES) - 1}类的差距更小，也不显著。"
+            f"按数值位次比较，{R['npartner_n']}项合作项目的伙伴数量与持续年数之间未见显著关联，{pv(R['npartner_p'])}。样本较小，这些结果不能排除较弱的影响。"
+            f"资助来源因地区而异：香港{R['fund_region']['香港'][1]}项中有{R['fund_region']['香港'][0]}项、澳门{R['fund_region']['澳门'][1]}项中有{R['fund_region']['澳门'][0]}项获得资助，出资方以慈善信托、银行和特区基金为主；"
             f"广东{R['fund_region']['广东'][1]}项中仅有“中山大学”号科考船研学P23一项，经费来自教育部内地与港澳师生交流计划。"
-            f"中国银行在港澳的两家机构共资助{len(R['boc_projects'])}个青少年科创项目，但两家机构之间没有共同项目，同一出资体系尚未带动跨地区联系。"
+            f"中国银行在港澳的两家机构共资助{len(R['boc_projects'])}个青少年科创项目，但两家机构之间没有共同项目。"
         ),
     },
     {
         "type": "para",
         "text": (
-            f"第三，人际连通系于个别项目。{R['human']['n']}个人类行动者构成的网络中，最大连通子图占{R['human']['lcc_pct']:.1f}%。逐一移除46个项目后可见，{R['loo_zero']}个项目的退出对该比例没有影响，"
-            f"P23退出则使其降至{R['loo']['P23']['lcc_pct']:.1f}%，分支由{R['human']['comp']}个增至{R['loo']['P23']['comp']}个，见图1c。P23也是样本中唯一同时具备经费资助、设施场景和跨地区共办的项目，在人类网络加权最短路径中经过次数居前三位的中山大学、香港科技大学与香港大学均处在P23或P35的共办联系上。"
-            f"归档资料显示香港科技大学仅在2024年参加P23，若不计这一年度联系，最大连通子图占比即降至{R['p23_one_year']['lcc_pct']:.1f}%。大湾区高校之间的人际连通因此表现出高度的项目依赖。"
+            f"第三，人类网络的连通依赖个别项目。由{R['human']['n']}个人类行动者构成的人类网络中，最大连通子图，即彼此可达的最大一组行动者，占{R['human']['lcc_pct']:.1f}%。逐一移除46个项目后可见，{R['loo_zero']}个项目的退出对该比例没有影响，"
+            f"P23退出则使其降至{R['loo']['P23']['lcc_pct']:.1f}%，分支由{R['human']['comp']}个增至{R['loo']['P23']['comp']}个，见图1c。在人类网络加权最短路径中经过次数居前三位的中山大学、香港科技大学与香港大学，均处在P23或P35的共办联系上。"
+            f"归档资料显示香港科技大学仅在2024年参加P23，若不计这一年度联系，最大连通子图占比即降至{R['p23_one_year']['lcc_pct']:.1f}%。"
         ),
     },
     {
         "type": "figure",
         "file": "fig1_relational_translation.png",
         "word_move": -2,
-        "caption": "人类行动者网络、合作角色与关键项目",
-        "note": "注：a为59个人类行动者的共动员网络，连线粗细表示持续年数权重，红线为科考船研学项目P23形成的联系，高校以通用简称标注；b比较有无某类合作角色的项目跨年开展占比，p值来自按地区与高校学科类型分组后的精确随机重排检验，未作多重比较校正；c为逐一移除单个项目后的最大连通子图占比，列出影响最大的8项。",
+        "caption": "人类行动者网络、合作方类型与关键项目",
+        "note": "注：a为59个人类行动者因共同参加项目形成的网络，连线粗细表示持续年数权重，红线为科考船研学项目P23形成的联系，菱形为参加过两所高校牵头项目的机构，高校以通用简称标注；b比较有无某类合作方的项目跨年开展占比，同一项目可计入多类，仅涉及1项的样本外合作高校未列入，右侧为有该类合作方的项目数与分组检验的p值，未作多重比较校正；c为逐一移除单个项目后的最大连通子图占比，列出影响最大的8项。",
         "width_tex": r"\textwidth",
     },
     {"type": "subsection", "num": "3.2", "title": "知识转译"},
     {
         "type": "para",
         "text": (
-            "第一，非人载体分化为两种很少混用的组合。转译是行动者的表征与关联发生转换的过程[@aka2025]，知识转译借助载体把专业知识转化为可感知、可操作的内容。按对专用设施与场所的依赖程度，10类载体可归为三组："
-            "N01、N03、N04为便于携带和复制的工程套件，N05、N06、N07、N09为依托专用平台或自然场所的设施场景，N02、N08、N10为各校普遍使用的通用载体。"
-            f"在同一项目中，工程套件与设施场景共现{R['cross']['obs']}次，随机期望为{R['cross']['mean']:.1f}次；工程套件内部共现{R['within_kit']['obs']}次，约为随机期望{R['within_kit']['mean']:.1f}次的两倍，两项偏离均达到{pv(max(R['cross']['p'], R['within_kit']['p']))}，见图2a。"
-            f"落实到项目，{R['family']['kit']['obs']}项只用工程套件，{R['family']['site']['obs']}项只用设施场景，两组兼用的仅{R['family']['both']['obs']}项，远低于随机期望的{R['family']['both']['mean']:.1f}项，见图2c。"
-            f"这一分化与学科类型大体对应，理工科特色高校{R['kit_types'][1]}项中有{R['kit_types'][0]}项使用工程套件，综合性高校{R['site_types'][3]}项中有{R['site_types'][2]}项使用设施场景。"
+            "第一，多数项目只使用便携器材或专用设施中的一类。转译是行动者的表征与关联发生转换的过程[@aka2025]，知识转译借助载体把专业知识转化为可感知、可操作的内容。"
+            "研究按使用条件把10类载体归为三组：N01、N03、N04为机器人、创客装备与数字交互媒介，便于携带和复制，称为器材类；"
+            "N05、N06、N07、N09为航天、海洋、生物医学与野外考察载体，需要专用平台或场地，称为设施类；N02、N08、N10为实验设备、展厅与课程，不限于某一学科，称为通用类。"
+            f"不计通用类，{R['family']['kit']['obs']}项只用器材类，{R['family']['site']['obs']}项只用设施类，两类兼用的仅{R['family']['both']['obs']}项，随机期望为{R['family']['both']['mean']:.1f}项，见图2c；两类载体在同一项目中共现{R['cross']['obs']}次，随机期望为{R['cross']['mean']:.1f}次，见图2a。"
+            f"这一分组在查看资料后提出，可能带有挑选成分，因此进一步比较从10类载体中任取两组、每组至少两类的全部{R['blind']['n']}种方案，该分组兼用偏少的程度居前两位；在随机矩阵中重复这一挑选，有{100 * R['blind']['p']:.1f}%能找到同等强度的分组，即{pv(R['blind']['p'])}。"
+            f"两类载体的使用也与学科类型有关，理工科特色高校{R['kit_types'][1]}项中有{R['kit_types'][0]}项使用器材类，综合性高校{R['site_types'][3]}项中有{R['site_types'][2]}项使用设施类；只在同类高校内部随机重排时，兼用项目的期望仍有{R['both_same_type']['mean']:.1f}项，{pv(R['both_same_type']['p'])}。"
         ),
     },
     {
         "type": "figure",
         "file": "fig2_knowledge_translation.png",
-        "caption": "非人载体的共现结构与两类载体组合",
-        "note": "注：a方格内数字为两类载体在同一项目中的共现次数，颜色为相对1万个随机矩阵均值的偏离倍数；b为使用该载体的项目数，按高校学科类型划分；c中灰带为随机结果的95%区间，工程套件与设施场景的构成见a。",
+        "word_move": 2,
+        "caption": "非人载体的共现结构与器材类、设施类的使用",
+        "note": "注：a方格内数字为两类载体在同一项目中的共现次数，颜色为该次数与1万个随机矩阵均值相差的标准差个数；b为使用该载体的项目数，按高校学科类型划分；c不计通用类载体，灰带为随机结果的95%区间，器材类与设施类的构成见a。",
         "width_tex": r"\textwidth",
     },
     {
         "type": "para",
         "text": (
-            "第二，同时使用两类载体的项目出现在较高的组织层级。兼用两组载体的P32、P43与P45分别由香港大学理学院、澳门大学科技实践基地与澳门大学科技学院统筹，涵盖多个学科的实验室和课程。"
-            "由单一系所或实验中心承担的项目没有出现这种组合，现有资料中跨学科整合两类载体的知识转译案例均出自学院级以上的统筹平台。"
+            f"第二，兼用两类载体的项目只有{R['family']['both']['obs']}项，均由涵盖多个学科的单位统筹，即香港大学理学院的P32、澳门大学科技实践基地的P43与澳门大学科技学院的P45，其中P43的设施类载体为流动科普车。"
+            "案例较少，能否推广有待更多资料。"
         ),
     },
     {
         "type": "para",
         "text": (
-            f"第三，高网络密度容易遮蔽真实结构，不能直接等同于载体兼容[@neal2022]。纯非人网络的密度为{R['nonhuman']['dens']:.3f}，容易被理解为各类载体可以自由拼装。随机矩阵参照显示，10类载体仅凭各自的出现次数就会形成约{R['linked_pairs']['mean']:.0f}条连边，95%区间为{R['linked_pairs']['lo']:.0f}至{R['linked_pairs']['hi']:.0f}条，"
-            f"实际的{R['linked_pairs']['obs']}条处于区间下限。高密度源于载体分类较粗、出现频繁，载体之间的真实偏好需要从共现偏离随机期望的方向中识别[@strona2014]。"
+            f"第三，高网络密度容易遮蔽真实结构[@neal2022]，不能说明各类载体可以自由组合。由10类载体构成的非人网络密度为{R['nonhuman']['dens']:.3f}，即45对载体中有{R['linked_pairs']['obs']}对曾出现在同一项目中，看似普遍相互搭配。随机矩阵参照显示，仅凭各自的出现次数就会有约{R['linked_pairs']['mean']:.0f}对共现，95%区间为{R['linked_pairs']['lo']:.0f}至{R['linked_pairs']['hi']:.0f}对，"
+            f"实际的{R['linked_pairs']['obs']}对处于区间下限。载体分类较粗、出现频繁时，密度自然偏高，载体如何搭配需要由共现次数与随机期望的差距来判断[@strona2014]。"
         ),
     },
     {
         "type": "para",
         "text": (
-            f"第四，两组载体的时间属性不同。未获资助的项目中，只用设施场景的{R['site_unf'][1]}项有{R['site_unf'][0]}项跨年开展，只用工程套件的{R['kit_unf'][1]}项仅有{R['kit_unf'][0]}项。"
-            "科考船、激光测距台站、海岸保护区等设施需要常年运维，科普随设施运转而延续。"
-            f"设施内部也有差别，海洋设施N06的{N06['n']}项全部跨年，航天设施N05的{N05['n']}项仅有{N05['k']}项，占比与其他项目相当。"
-            f"套件便于快速启动活动，获得资助的{R['kit_fund'][1]}项套件项目中也有{R['kit_fund'][0]}项跨年，经费可能弥补了常设依托的不足。"
-            f"载体差异与高校学科类型高度重叠，分组检验{pv(R['unf_strat'])}，有待更大样本区分两者的作用。"
+            f"第四，设施类项目跨年开展的比例更高，但证据仍有限。未获资助的项目中，只用设施类的{R['site_unf'][1]}项有{R['site_unf'][0]}项跨年开展，只用器材类的{R['kit_unf'][1]}项有{R['kit_unf'][0]}项，分组检验未达到显著水平，{pv(R['unf_strat'])}。"
+            f"科考船、激光测距台站、海岸保护区等设施常年运维，可能为科普提供了固定场地；只用器材类而获得资助的{R['kit_fund'][1]}项有{R['kit_fund'][0]}项跨年开展，经费或许弥补了场地的不足，两种解释都需要访谈等资料验证。"
+            f"设施类内部也有差别，海洋设施N06的{N06['n']}项全部跨年，航天设施N05的{N05['n']}项有{N05['k']}项，占比与其他项目相当。载体类别与高校学科类型高度重叠，两者的作用还需更大样本区分。"
         ),
     },
 
@@ -367,112 +378,111 @@ BLOCKS = [
     {
         "type": "para",
         "text": (
-            "两类转译各有侧重范围：关系转译以单所高校为动员单位，知识转译按载体性质形成组合。"
-            f"将两侧行动者纳入同一加权网络，得到由{R['full']['n']}个节点、{R['full']['m']}条连边组成的人—物协同网络，见图3a。接下来考察两侧特征叠加之后，网络如何连通、项目因何持续，以及协同关系的薄弱环节。"
+            "前文表明，校外机构大多只参与一个项目，器材类与设施类载体很少兼用。"
+            f"将两侧行动者纳入同一加权网络，得到由{R['full']['n']}个节点、{R['full']['m']}条连边组成的人—物协同网络，简称完整网络，见图3a。以下考察高校之间通过什么相连、哪些项目更常跨年开展，以及校际合作的薄弱环节。"
         ),
     },
-    {"type": "subsection", "num": "4.1", "title": "连通与持续的行动者分工"},
+    {"type": "subsection", "num": "4.1", "title": "网络连通的来源与项目持续"},
     {
         "type": "para",
         "text": (
-            f"整合网络保持完全连通，去除非人行动者后最大连通子图占比降至{R['human']['lcc_pct']:.1f}%，平均通达水平由{R['full']['effw']:.3f}降至{R['human']['effw']:.3f}，见表4[@neal2022]。连通的来源需要进一步辨析。"
-            f"载体节点按类别编码，两校使用同类载体即产生联系，因此将载体组合随机分配给各项目{R['rewire']['n']}次，网络每次都完全连通；单独加入{'、'.join(R['rejoin_one'])}中的任意一类，也足以联结全部分支。"
-            f"若按持有高校拆分载体节点，网络重新回到{R['own']['comp']}个分支，最大连通子图占{R['own']['lcc_pct']:.1f}%。跨校连通反映的是资源类型相通，设施层面的共用尚未形成。"
-            f"高于随机水平的是连接强度，实际平均通达水平比随机均值{R['rewire']['eff']['mean']:.3f}高{100 * R['rewire']['gain']:.1f}%，{pv(R['rewire']['eff']['p'])}，表明合作团队与载体组合之间存在非随机的搭配。"
+            f"完整网络的全部节点彼此连通，去除非人行动者后最大连通子图占比降至{R['human']['lcc_pct']:.1f}%，平均通达水平由{R['full']['effw']:.3f}降至{R['human']['effw']:.3f}，见表4[@neal2022]。这种连通主要来自编码方式："
+            f"载体节点按类别编码，两校使用同类载体即产生联系。将载体组合随机分配给各项目{R['rewire']['n']}次，网络每次都完全连通；单独加入{'、'.join(R['rejoin_one'])}中的任意一类，也足以联结全部分支；"
+            f"若按使用高校拆分载体节点，网络重新回到{R['own']['comp']}个分支，最大连通子图占{R['own']['lcc_pct']:.1f}%。加入载体后的连通因此只说明各校使用的资源类型相同，是否存在实际合作还要看共办联系。"
+            f"实际平均通达水平比随机均值{R['rewire']['eff']['mean']:.3f}高{100 * R['rewire']['gain']:.1f}%，{pv(R['rewire']['eff']['p'])}，说明各项目使用哪些载体与其主办高校、合作方或持续年数有关。"
         ),
     },
     {"type": "table", "key": "T4"},
     {
         "type": "figure",
         "file": "fig3_synergy_network.png",
-        "caption": "人—物协同网络及各类行动者的连通与持续作用",
-        "note": "注：a中内环为10类载体，中环为11所样本高校，外环为48家校外机构，彩色连线为高校与载体的联系，黑色连线为高校共办，N01至N10的名称见图2；b中横轴为该类行动者所联结的校际配对占全部55对的比例，纵轴为采用与未采用该行动者的项目跨年开展占比之差，设施场景合计指N05、N06、N07、N09，经费或设施指具备任一依托的项目，N02、N04、N08、N10横坐标相同，图中左右错开。",
+        "word_move": 3,
+        "caption": "人—物协同网络及各类行动者的使用范围",
+        "note": "注：a中内环为10类载体，中环为11所样本高校，外环为48家校外机构，红色菱形为提供资金的机构，含政府部门与企业；彩色连线为高校与载体的联系，黑色连线为高校共办，灰色连线为其余联系，N01至N10的名称见图2；b中横轴为牵头项目中使用过该类行动者的高校数，共11所，纵轴为有与没有该类行动者的项目跨年开展占比之差，经费或设施指两者至少有其一的项目，横坐标相同且相互重叠的标记左右错开。",
         "width_tex": r"\textwidth",
     },
     {
         "type": "para",
-        "word_move": -2,
+        "word_move": -1,
         "text": (
-            "连通与持续由不同行动者承担，是整合网络最突出的特征。图3b以各类行动者所联结的校际配对衡量连通作用，以采用与未采用该行动者的项目在跨年占比上的差异衡量持续关联。"
-            f"N02、N04、N08、N10四类载体各联结{GEN['pairs']}个配对，占{GEN['pairs_pct']:.1f}%，对应的跨年占比差异均在10个百分点以内，且不显著；{BT[0]}、{BT[1]}与{BT[2]}在全网加权最短路径中经过次数居前三位，对外联系的集中约束程度也最低，主要承担跨校联结作用。"
-            f"经费资助只联结{R['cp']['fund']['pairs']}个配对，占{R['cp']['fund']['pairs_pct']:.1f}%，跨年占比高出{R['cp']['fund']['diff']:.1f}个百分点；设施场景联结{R['cp']['site']['pairs']}个配对，高出{R['cp']['site']['diff']:.1f}个百分点；"
-            f"两者合并考察后，具备经费资助或专用设施任一依托的项目比两者皆无的项目高出{R['cp']['any']['diff']:.1f}个百分点，{pv(R['cp']['any']['strat'])}。"
-            "共享程度高的行动者与持续关系微弱，与持续相关的行动者大多只服务于单所高校。大湾区高校科技传播由此呈现连通依靠通用载体、持续依靠经费或设施依托的分工格局。"
+            "使用范围广的载体与项目能否跨年开展未见明显关系。图3b的横轴为使用过某类行动者的高校数，纵轴为有与没有该类行动者的项目在跨年占比上的差异。"
+            f"N02、N04、N08、N10四类载体各有{GEN['unis']}所高校使用，对应的差异均在10个百分点以内，且不显著；其中{BT[0]}、{BT[1]}与{BT[2]}在完整网络加权最短路径中经过次数居前三位，对外联系的集中约束程度也最低。"
+            f"经费资助涉及{R['cp']['fund']['unis']}所高校，跨年占比高出{R['cp']['fund']['diff']:.1f}个百分点；设施类载体涉及{R['cp']['site']['unis']}所，高出{R['cp']['site']['diff']:.1f}个百分点；"
+            f"有经费或专用设施的项目涉及{R['cp']['any']['unis']}所，比两者皆无的项目高出{R['cp']['any']['diff']:.1f}个百分点，{pv(R['cp']['any']['strat'])}。"
+            "使用高校多、网络位置关键的行动者，未必出现在持续更久的项目中，两者需要分开考察。"
         ),
     },
-    {"type": "subsection", "num": "4.2", "title": "经费资助与专用设施的相互替代作用"},
+    {"type": "subsection", "num": "4.2", "title": "经费资助、专用设施与项目持续"},
     {
         "type": "para",
         "text": (
-            f"将经费资助与设施场景视为两类持续依托条件，据此把项目分为四组，见图4a。两者皆无的{R['ag']['none']['n']}项仅有{R['ag']['none']['multi']}项跨年开展，占{R['ag']['none']['pct']:.1f}%；仅有经费资助的{R['ag']['fund']['n']}项有{R['ag']['fund']['multi']}项跨年，"
-            f"仅有设施场景的{R['ag']['site']['n']}项有{R['ag']['site']['multi']}项跨年，两者兼有的{R['ag']['both']['n']}项有{R['ag']['both']['multi']}项跨年。"
-            f"只具备一类依托条件时跨年占比为{pc(R['one_both'][0] / R['one_both'][1])}，两者兼有时为{pc(R['one_both'][2] / R['one_both'][3])}，几乎相同，提示经费资助与专用设施可以相互替代。"
-            f"单独检验时，经费资助与设施场景的差异均未达到显著水平，p值为{R['fund']['strat']:.3f}与{R['cp']['site']['strat']:.3f}；合并考察后，有依托的{R['anchor']['n1']}项中有{R['anchor']['k1']}项跨年，占{pc(R['anchor']['p1'])}，分组检验{pv(R['anchor']['strat'])}，见图4c。"
-            "只观察人类一侧或非人一侧时，由另一侧条件支撑的项目会混入对照组，两类依托的作用因此被掩盖，两侧行动者纳入同一网络后才得以显现。"
-            f"这一关系仍较敏感：逐一剔除单所高校后方向不变，p值在{R['anchor_loo']['p'][0]:.3f}至{R['anchor_loo']['p'][1]:.3f}之间；改变设施范围定义后，p值在{min(SENS_P):.3f}至{max(SENS_P):.3f}之间。"
-            "拉图尔提出，非人行动者使社会得以作为持久的整体维系[@latour1990]。归档项目资料与这一判断方向一致，并提示资金承诺在缺少专用设施时可以起到相近作用。"
+            f"将经费资助与专用设施视为两类依托条件，专用设施指使用设施类载体，据此把项目分为四组，见图4a。两者皆无的{R['ag']['none']['n']}项仅有{R['ag']['none']['multi']}项跨年开展，占{R['ag']['none']['pct']:.1f}%；仅有经费资助的{R['ag']['fund']['n']}项有{R['ag']['fund']['multi']}项，"
+            f"仅有专用设施的{R['ag']['site']['n']}项有{R['ag']['site']['multi']}项，两者兼有的{R['ag']['both']['n']}项有{R['ag']['both']['multi']}项。"
+            f"单独检验时，经费资助与专用设施的差异均未达到显著水平，p值为{R['fund']['strat']:.3f}与{R['cp']['site']['strat']:.3f}；合并考察后，两类条件至少具备其一的{R['anchor']['n1']}项，以下称有依托项目，有{R['anchor']['k1']}项跨年开展，占{pc(R['anchor']['p1'])}，分组检验{pv(R['anchor']['strat'])}，见图4c。"
+            "单看一类条件时，具备另一类条件的项目会进入对照组，缩小两组差距，这一关系因此要把两侧行动者放在一起才能看到。"
+            f"这一结果仍属于探索性发现：按上述{'三' if R['adj']['n3'] == 3 else R['adj']['n3']}次检验作多重比较校正后[@neal2022]{pv(R['adj']['p3'])}，若把{len(ROLES)}类合作方与3组载体的单项及两两组合共{R['adj']['n_all']}种都计入，校正后{pv(R['adj']['p_all'])}；"
+            f"逐一剔除单所高校后方向不变，p值在{R['anchor_loo']['p'][0]:.3f}至{R['anchor_loo']['p'][1]:.3f}之间；改变设施范围定义后，p值在{min(SENS_P):.3f}至{max(SENS_P):.3f}之间。"
+            f"两者兼有的仅{R['one_both'][3]}项，跨年占比与只具备一类条件的项目接近，尚不能判断两类条件能否相互替代。"
+            "拉图尔提出，非人行动者使社会得以作为持久的整体维系[@latour1990]，上述结果与这一判断方向一致。"
         ),
     },
     {
         "type": "figure",
         "file": "fig4_double_anchor.png",
-        "caption": "经费资助、专用设施与项目持续性的关系",
-        "note": "注：有依托指具备经费资助或设施场景任一条件。a中横线为比例的95%估计区间，数字为跨年项目数与项目总数之比；b为各地区项目构成；c由上至下依次为单侧检验、两侧合并与敏感性检验，有依托与无依托按该行条件划分，p值来自按地区与高校学科类型分组后的精确随机重排检验。",
+        "caption": "经费资助、专用设施与项目跨年开展的关系",
+        "note": "注：有依托指具备经费资助或专用设施任一条件。a中横线为比例的95%估计区间，数字为跨年项目数与项目总数之比；b为各地区项目构成；c由上至下依次为单看一类条件、两类条件合并与更换定义后的比较，末行采用年份校正前的编码，有依托与无依托按该行条件划分，p值来自分组检验。",
         "width_tex": r"\textwidth",
     },
     {
         "type": "para",
         "text": (
-            f"经费与设施依托的分布与地区差距大体对应。香港项目的跨年占比较广东高{100 * R['kitagawa']['gap']:.1f}个百分点，将这一差距拆分为有依托项目占比差异与同组内跨年比例差异两部分后，其中{100 * R['kitagawa']['comp']:.1f}个百分点来自有依托项目占比的差别："
-            f"香港{R['ar']['hk_a']['n_region']}项中有{R['ar']['hk_a']['n']}项有依托，广东{R['ar']['gd_a']['n_region']}项中仅有{R['ar']['gd_a']['n']}项有依托，见图4b。"
-            f"广东有依托的{R['ar']['gd_a']['n']}项全部跨年，无依托的{R['ar']['gd_n']['n']}项仅{R['ar']['gd_n']['multi']}项跨年。广东高校缺少的是经费或设施依托的供给，项目具备依托条件后，持续水平不低于香港。"
+            f"地区差距与有依托项目的多少相对应。香港项目的跨年占比较广东高{100 * R['kitagawa']['gap']:.1f}个百分点，将这一差距拆分为有依托项目占比差异与同组内跨年比例差异两部分后，前者对应{100 * R['kitagawa']['comp']:.1f}个百分点："
+            f"香港{R['ar']['hk_a']['n_region']}项中有{R['ar']['hk_a']['n']}项有依托，广东{R['ar']['gd_a']['n_region']}项中仅有{R['ar']['gd_a']['n']}项，见图4b。"
+            f"广东有依托的{R['ar']['gd_a']['n']}项全部跨年开展，无依托的{R['ar']['gd_n']['n']}项仅{R['ar']['gd_n']['multi']}项。这一拆分只描述差距的构成，不能说明补充经费或设施的效果。"
         ),
     },
     {
         "type": "para",
         "text": (
-            f"没有固定名称的活动在单篇网页报道中容易被当作一次性活动。研究于2026年12月回查主办单位官网，据此校正了{R['recode_n']}个项目的年份编码。广东工业大学工程训练中心的中学生体验营在2024年至2026年连续三年于寒假前后举办，三次报道的名称各不相同；"
+            f"公开记录的完整程度也会影响上述差距。研究于2026年12月回查主办单位官网，据此校正了{R['recode_n']}个项目的年份编码。广东工业大学工程训练中心的中学生体验营在2024年至2026年连续三年于寒假前后举办，三次报道的名称各不相同，单看一篇报道会当作一次性活动；"
             "香港林大辉中学工作坊2024年7月首次举办、2026年3月续办，官网2026年的报道却把首期记在上一年7月。"
-            f"由单年改为跨年的{R['recode_up'][1]}个项目中有{R['recode_up'][0]}个没有经费或设施依托，无依托项目的跨年占比由{pc(R['before']['p0'])}升至{pc(R['anchor']['p0'])}，有依托项目保持{pc(R['anchor']['p1'])}。"
-            "经费资助或专用设施的作用可能部分在于赋予活动可识别的名称与届次，使重复发生的活动得以累积。"
-            f"在可核对的{R['fu']['checked']}项中，有依托项目{R['fu']['a'][1]}项有{R['fu']['a'][0]}项查到2026年续办记录，无依托项目{R['fu']['n'][1]}项有{R['fu']['n'][0]}项，方向一致但未达到显著水平，{pv(R['fu']['fisher'])}。"
+            f"由单年改为跨年的{R['recode_up'][1]}个项目中有{R['recode_up'][0]}个属于无依托项目，无依托项目的跨年占比由{pc(R['before']['p0'])}升至{pc(R['anchor']['p0'])}，有依托项目保持{pc(R['anchor']['p1'])}，检验的p值由{R['before']['strat']:.3f}升至{R['anchor']['strat']:.3f}。"
+            "有依托的项目可能留下更完整的记录，两组差距或有一部分来自记录方式。"
+            f"中山大学网站回查时无法访问，其余{R['fu']['checked']}项中，有依托项目{R['fu']['a'][1]}项有{R['fu']['a'][0]}项查到2026年续办记录，无依托项目{R['fu']['n'][1]}项有{R['fu']['n'][0]}项，方向一致但未达到显著水平，{pv(R['fu']['fisher'])}。"
         ),
     },
-    {"type": "subsection", "num": "4.3", "title": "协同网络的跨校合作缺口与薄弱环节"},
+    {"type": "subsection", "num": "4.3", "title": "校际合作的分布与薄弱环节"},
     {
         "type": "para",
         "text": (
-            f"载体条件相近的高校之间大多没有合作。按各校使用10类载体的频次向量夹角计算载体结构相近程度，相近程度居前四分之一的{R['sim_top']['n']}个配对中只有{R['sim_top']['tied']}对存在合作，相近程度与合作关系的相关系数为{R['qap']['r']:.2f}，对校际矩阵作1万次行列同步随机重排检验结果为{pv(R['qap']['p'])}。"
-            f"广东工业大学与华南理工大学同处广州，使用的载体类别完全一致，资料中未见共办；香港中文大学与澳门大学的载体结构相近程度达{R['sim_cuhk_um']['cosine']:.2f}，也没有直接联系。"
-            f"香港科技大学与中山大学的载体结构相近程度仅为{R['sim_hkust_sysu']['cosine']:.2f}，却因科考船项目相连。"
-            f"在载体结构最相近而尚无合作的{R['sim_top']['untied']}个配对中，{R['sim_top']['untied_cross']}对跨越粤港澳地区，其中{R['sim_top']['lead_n']}对涉及{R['sim_top']['lead_uni']}。跨地区共建共享的资源条件已经具备，缺少的是把相近资源联结起来的共办项目。"
-        ),
-    },
-    {
-        "type": "para",
-        "text": (
-            f"网络的薄弱环节集中于单个项目，类别层面的替代性较强，见表4。移除三类通用载体后，完整网络的平均通达水平下降{DROP_GEN:.1f}%，仍保持连通；移除6家金融与公益机构后，人类网络的分支由{R['human']['comp']}个增至{SC['人网移除6家金融与公益机构']['comp']}个；"
-            f"移除P23后增至{SC['人网移除P23一个项目']['comp']}个，平均通达水平下降{DROP_P23:.1f}%，损失超过移除表中任何一类机构。两项直观判断在随机参照下不能成立："
-            f"跨年项目子网的最大连通子图占比高于单年项目，两者为{R['split']['multi']:.1f}%与{R['split']['single']:.1f}%，随机拆分样本时也常出现同等差距，{pv(R['split']['p'])}；"
-            f"跨地区连边占条数的{R['crossw']['pct_edges']:.1f}%、占持续边权的{R['crossw']['pct_weight']:.1f}%，差异处于随机波动范围，{pv(R['crossw']['p'])}。跨地区合作的短板在于数量少、集中于个别项目，持续时间与本地合作无可辨识差别。"
+            f"载体相近的高校之间大多未见合作。这里把共办项目或共有校外机构都计为合作，共{TIES}对。按各校使用10类载体的频次向量夹角计算相近程度，居前四分之一的{R['sim_top']['n']}个配对中只有{R['sim_top']['tied']}对存在合作，相近程度与合作关系的相关系数为{R['qap']['r']:.2f}，对校际矩阵作1万次行列同步随机重排检验结果为{pv(R['qap']['p'])}。"
+            f"广东工业大学与华南理工大学同处广州，使用的载体类别完全一致，资料中未见共办；香港中文大学与澳门大学的相近程度达{R['sim_cuhk_um']['cosine']:.2f}，也未见合作。"
+            f"香港科技大学与中山大学的相近程度仅为{R['sim_hkust_sysu']['cosine']:.2f}，却因科考船项目相连。"
+            f"在载体最相近而尚无合作的{R['sim_top']['untied']}个配对中，{R['sim_top']['untied_cross']}对跨越粤港澳地区，其中{R['sim_top']['lead_n']}对涉及{R['sim_top']['lead_uni']}。载体相近只说明活动形式相似，这些配对可作为寻找共办对象的线索。"
         ),
     },
     {
         "type": "para",
         "text": (
-            "综合来看，协同网络的长处与短板出自同一组转译机制。关系转译以单校专属伙伴为主，高校之间缺少共享机构；知识转译中的通用载体带来跨校连通，设施层面却仍由各校自有自用。"
-            "出资方与专用设施分属两类转译，对项目延续起到相近的支撑作用。"
-            "由此形成连通容易、持续不均、跨地区联系依赖少数项目的协同格局。"
-            f"样本中仅P23在同一项目内结合了两类转译：专项经费、科考船设施与跨地区共办同时具备，项目持续{R['p23']['years']}年，"
-            f"跨地区的{R['pairs_cohost_cross']}对高校合作中有{R['p23']['cross_pairs']}对由其形成，其余{R['p23']['rest']}对均出自单年项目。连通与持续可以兼得，目前仍系于单个项目。"
+            f"网络的薄弱之处在于依赖P23一个项目，见表4。移除通用类载体后，完整网络的平均通达水平下降{DROP_GEN:.1f}%，仍保持连通；移除银行与慈善基金等6家金融与公益机构后，人类网络的分支由{R['human']['comp']}个增至{SC['人网移除6家金融与公益机构']['comp']}个；"
+            f"移除P23后增至{SC['人网移除P23一个项目']['comp']}个，平均通达水平下降{DROP_P23:.1f}%，损失超过移除表中任何一类机构。跨年项目组成的网络更连通、跨地区合作持续更短，这两种看似成立的判断则缺乏统计支持："
+            f"前者的最大连通子图占比为{R['split']['multi']:.1f}%，高于单年项目的{R['split']['single']:.1f}%，但随机拆分样本时也常出现同等差距，{pv(R['split']['p'])}；"
+            f"跨地区连边占条数的{R['crossw']['pct_edges']:.1f}%、占持续边权的{R['crossw']['pct_weight']:.1f}%，差异处于随机波动范围，{pv(R['crossw']['p'])}。"
         ),
     },
     {
         "type": "para",
         "text": (
-            "上述结果来自46项同一时期公开资料的横向比较，样本量有限。"
-            f"年份编码取决于公开报道的完整程度，校正{R['recode_n']}个项目后，经费与设施依托检验的p值即由{R['before']['strat']:.3f}升至{R['anchor']['strat']:.3f}。"
-            "经费设施依托与项目持续可能互为因果，依托条件划分也在探索资料后提出，有待新样本检验。"
+            f"综合来看，样本高校之间的实际联系不多。校外机构大多只参与一个项目，很少把不同高校联系起来；多数高校使用同类载体，完整网络因此连通，经由共办相连的高校却只有{R['pairs_cohost']}对。"
+            f"样本高校之间的跨地区共办只有{'、'.join(CROSS[:-1])}与{CROSS[-1]}三项，P23是其中唯一跨年开展的项目，也是样本中唯一同时具备经费资助、专用设施与跨地区共办的项目。它已持续{R['p23']['years']}年，"
+            f"跨地区的{R['pairs_cohost_cross']}对高校合作中有{R['p23']['cross_pairs']}对由其形成，其余{R['p23']['rest']}对均出自单年项目。样本高校跨地区共办而又跨年开展的项目，目前只有这一例。"
+        ),
+    },
+    {
+        "type": "para",
+        "text": (
+            "上述结果来自46项同一时期公开资料的横向比较，样本量有限，年份编码取决于公开报道的完整程度。"
+            "载体分组与依托条件均在查看资料后提出，经费、设施与项目持续也可能互为因果，有待新样本检验。"
         ),
     },
 

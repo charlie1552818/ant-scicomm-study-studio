@@ -38,6 +38,12 @@ EVIDENCE_SPEC = [
      [{"page": 11, "clip": (0.315, 0.8010, 0.948, 0.9030),
        "rows": [(0.6141, 0.9345, 0.8530, 0.8646), (0.3257, 0.3609, 0.8694, 0.8810), (0.4360, 0.6099, 0.8694, 0.8810)],
        "phrases": ["modularity (Q = 0.47)"]}], 11),
+    ("ev_neal2022_mtc", "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf",
+     [{"page": 19, "clip": (0.315, 0.184, 0.948, 0.409), "phrases": [
+         "Correcting p-values",
+         "Performing a Multiple Test Correction",
+         "(MTC), which involves adjusting the computed p-values, is necessary to control for this error",
+         "inflation."]}], 19),
     ("ev_strona2014", "core/16_STRONA_Fast_unbiased_procedure_randomize_binary_matrices_Nature_Communications_2014.pdf",
      [{"page": 1, "clip": (0.055, 0.385, 0.705, 0.585), "phrases": [
          "how to recombine presence-absence matrices without altering row and column totals",
