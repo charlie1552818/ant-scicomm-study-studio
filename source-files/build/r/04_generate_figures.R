@@ -42,7 +42,7 @@ pf <- function(p) ifelse(p < .001, "p<0.001", sprintf("p=%.3f", p))
 # ------------------------------------------------------------------ 网络数据
 codes <- sprintf("N%02d", 1:10)
 KIT <- c("N01", "N03", "N04"); SITE <- c("N05", "N06", "N07", "N09"); GEN <- c("N02", "N08", "N10")
-FAMN <- c(setNames(rep("工程套件", 3), KIT), setNames(rep("设施场景", 4), SITE), setNames(rep("通用载体", 3), GEN))
+FAMN <- c(setNames(rep("器材类", 3), KIT), setNames(rep("设施类", 4), SITE), setNames(rep("通用类", 3), GEN))
 unis <- unique(P$university); ext <- unique(H$actor[H$actor_category != "样本高校"])
 M <- t(sapply(strsplit(P$nonhuman_codes, ";"), function(x) as.integer(codes %in% x))); dimnames(M) <- list(P$id, codes)
 A <- matrix(0L, 46, 59, dimnames = list(P$id, c(unis, ext)))
@@ -82,7 +82,7 @@ Wh <- wm(A, P$w); gh <- graph_from_adjacency_matrix(Wh, "undirected", weighted =
 W23 <- wm(A["P23", , drop = FALSE], 1); el <- as_edgelist(gh)
 E(gh)$p23 <- W23[el] > 0
 V(gh)$region <- c(reg_u, reg_e)[V(gh)$name]
-V(gh)$kind <- ifelse(V(gh)$name %in% unis, "样本高校", ifelse(V(gh)$name %in% shared, "两校共享机构", "单校专属机构"))
+V(gh)$kind <- ifelse(V(gh)$name %in% unis, "样本高校", ifelse(V(gh)$name %in% shared, "参加两校牵头项目", "其他校外机构"))
 set.seed(11); lay <- create_layout(gh, layout = "stress", bbox = 14)
 ld <- data.frame(name = lay$name, x = lay$x, y = lay$y, prio = 1 + (lay$name %in% unis), rad = ifelse(lay$name %in% unis, .35, 0))
 ld$lab <- ifelse(ld$name %in% unis, US[ld$name], ifelse(ld$name %in% shared, ld$name, "")); SH <- c("深圳市科学技术协会" = "深圳市科协", "中国银行香港" = "中银香港", "澳门中华教育会" = "中华教育会", "澳门天主教学校联会" = "天主教学校联会"); stopifnot(setequal(names(SH), shared))
@@ -95,9 +95,9 @@ fig1a <- ggraph(lay) +
   geom_edge_link(aes(filter = p23, edge_width = weight), colour = ACC, alpha = .9) +
   scale_edge_width(range = c(.25, 1.15), guide = "none") +
   geom_node_point(aes(fill = region, shape = kind, size = kind), colour = "white", stroke = .35) +
-  geom_node_point(aes(filter = kind == "两校共享机构", shape = kind, size = kind, fill = region), colour = INK, stroke = .7, show.legend = FALSE) +
-  scale_shape_manual(values = c("样本高校" = 21, "两校共享机构" = 23, "单校专属机构" = 21), breaks = c("样本高校", "两校共享机构", "单校专属机构"), name = NULL) +
-  scale_size_manual(values = c("样本高校" = 5.2, "两校共享机构" = 3, "单校专属机构" = 2), breaks = c("样本高校", "两校共享机构", "单校专属机构"), name = NULL) +
+  geom_node_point(aes(filter = kind == "参加两校牵头项目", shape = kind, size = kind, fill = region), colour = INK, stroke = .7, show.legend = FALSE) +
+  scale_shape_manual(values = c("样本高校" = 21, "参加两校牵头项目" = 23, "其他校外机构" = 21), breaks = c("样本高校", "参加两校牵头项目", "其他校外机构"), name = NULL) +
+  scale_size_manual(values = c("样本高校" = 5.2, "参加两校牵头项目" = 3, "其他校外机构" = 2), breaks = c("样本高校", "参加两校牵头项目", "其他校外机构"), name = NULL) +
   scale_fill_manual(values = REG, breaks = names(REG), name = NULL) +
   geom_text_repel(data = lb, aes(x = lx, y = ly, label = lab, fontface = ifelse(prio == 2, "bold", "plain"), colour = prio == 2), family = FAM, size = PT(7.2), bg.color = "white", bg.r = .13, force = 0, box.padding = 0, point.size = NA, seed = 1, max.overlaps = Inf) +
   scale_colour_manual(values = c("TRUE" = INK, "FALSE" = "#5A5A5A"), guide = "none") +
@@ -108,13 +108,13 @@ fig1a <- ggraph(lay) +
 ro <- rs("role_continuity.csv")
 ro <- ro[!ro$role %in% c("合作高校", "金融与公益资助机构", "任一校外伙伴"), ]
 ro$role <- sub("经费资助关系", "经费资助", ro$role); ro <- ro[order(ro$diff), ]; ro$role <- factor(ro$role, ro$role); ro$hit <- ro$strat < .05
-rl <- rbind(data.frame(role = ro$role, x = 100 * ro$p1, g = "有该角色", hit = ro$hit), data.frame(role = ro$role, x = 100 * ro$p0, g = "无该角色", hit = ro$hit))
+rl <- rbind(data.frame(role = ro$role, x = 100 * ro$p1, g = "有该类合作方", hit = ro$hit), data.frame(role = ro$role, x = 100 * ro$p0, g = "无该类合作方", hit = ro$hit))
 fig1b <- ggplot(ro, aes(y = role)) +
   geom_segment(aes(x = 100 * p0, xend = 100 * p1, yend = role, colour = hit), linewidth = .7) +
   geom_point(data = rl, aes(x = x, shape = g, colour = hit), size = 1.9, fill = "white", stroke = .7) +
   geom_text(aes(x = 104, label = sprintf("%d项  %s", n1, pf(strat)), colour = hit), hjust = 0, size = PT(7), family = FAM) +
   scale_colour_manual(values = c("TRUE" = ACC, "FALSE" = "#5C5C5C"), guide = "none") +
-  scale_shape_manual(values = c("有该角色" = 19, "无该角色" = 21), breaks = c("有该角色", "无该角色"), name = NULL) +
+  scale_shape_manual(values = c("有该类合作方" = 19, "无该类合作方" = 21), breaks = c("有该类合作方", "无该类合作方"), name = NULL) +
   scale_x_continuous(limits = c(35, 138), breaks = c(40, 60, 80, 100), expand = c(0, 0)) + labs(x = "跨年开展的项目占比/%", y = NULL) + th +
   theme(legend.position = "top", legend.justification = "left", panel.grid.major.y = element_blank())
 
@@ -134,13 +134,13 @@ save_fig(fig1, "fig1_relational_translation.png", 96)
 # ------------------------------------------------------------------ 图2 知识转译
 cp <- rs("carrier_pairs.csv"); cf <- rs("carrier_profile.csv"); ord <- c(KIT, SITE, GEN)
 cp$i <- match(cp$a, ord); cp$j <- match(cp$b, ord); cp$r <- ord[pmax(cp$i, cp$j)]; cp$c <- ord[pmin(cp$i, cp$j)]
-fl <- c("工程套件", "设施场景", "通用载体")
+fl <- c("器材类", "设施类", "通用类")
 cp$fr <- factor(FAMN[cp$r], fl); cp$fc <- factor(FAMN[cp$c], fl); cp$r <- factor(cp$r, rev(ord)); cp$c <- factor(cp$c, ord)
 full_lab <- setNames(paste(cf$code, cf$name), cf$code)
 fig2a <- ggplot(cp, aes(c, r)) + geom_tile(aes(fill = z), colour = "white", linewidth = .5) +
   geom_text(aes(label = obs, colour = abs(z) > 2.6), size = PT(7), family = FAM) +
   scale_colour_manual(values = c("TRUE" = "white", "FALSE" = INK), guide = "none") +
-  scale_fill_gradient2(low = "#2F6DB3", mid = "#F7F7F7", high = "#C2502C", midpoint = 0, limits = c(-4, 4), breaks = c(-4, -2, 0, 2, 4), name = "相对随机期望的偏离倍数") +
+  scale_fill_gradient2(low = "#2F6DB3", mid = "#F7F7F7", high = "#C2502C", midpoint = 0, limits = c(-4, 4), breaks = c(-4, -2, 0, 2, 4), name = "与随机均值相差的标准差个数") +
   scale_x_discrete(position = "bottom", drop = TRUE) + scale_y_discrete(labels = full_lab, drop = TRUE) +
   facet_grid(fr ~ fc, scales = "free", space = "free") + labs(x = NULL, y = NULL) + th +
   theme(panel.grid.major = element_blank(), panel.spacing = unit(1.1, "mm"), strip.text.x = element_text(size = 7, margin = margin(b = 1)), strip.text.y = element_blank(),
@@ -153,7 +153,7 @@ fig2b <- ggplot(cb, aes(n, code, fill = t)) + geom_col(width = .68, colour = "wh
   scale_fill_manual(values = c("理工科特色高校" = "#4A4A4A", "综合性高校" = "#BFBFBF"), breaks = c("理工科特色高校", "综合性高校"), name = NULL) +
   facet_grid(f ~ ., scales = "free_y", space = "free_y") + scale_x_continuous(expand = expansion(c(0, .04)), breaks = c(0, 10, 20)) + labs(x = "项目数", y = NULL) + th +
   theme(panel.grid.major.y = element_blank(), panel.spacing = unit(1.1, "mm"), strip.text.y = element_blank(), legend.position = "bottom", legend.direction = "vertical", legend.spacing.y = unit(0, "mm"), legend.key.spacing.y = unit(.3, "mm"))
-fm <- rs("family_counts.csv"); fm$group <- factor(fm$group, rev(fm$group)); fm$hit <- fm$group == "两组兼用"
+fm <- rs("family_counts.csv"); fm$group <- factor(fm$group, rev(fm$group)); fm$hit <- fm$group == "两类兼用"
 fig2c <- ggplot(fm, aes(y = group)) + geom_linerange(aes(xmin = lo, xmax = hi), linewidth = 2.6, colour = "#D9D9D9") +
   geom_point(aes(x = mean, shape = "随机期望与95%区间"), size = 2, colour = MID, fill = "white", stroke = .6) +
   geom_point(aes(x = obs, colour = hit, shape = "实际项目数"), size = 2.4) +
@@ -166,13 +166,13 @@ fig2c <- ggplot(fm, aes(y = group)) + geom_linerange(aes(xmin = lo, xmax = hi), 
 fig2 <- fig2a + fig2b + fig2c + plot_layout(widths = c(2.35, .62, 1.05)) + plot_annotation(tag_levels = "a")
 save_fig(fig2, "fig2_knowledge_translation.png", 78)
 
-# ------------------------------------------------------------------ 图3 人—物协同网络与连通、持续的分工
+# ------------------------------------------------------------------ 图3 人—物协同网络与各类行动者的使用范围
 B <- cbind(A, M); Wf <- wm(B, P$w); nm <- colnames(B)
-CARC <- c("工程套件" = "#8E7CC3", "设施场景" = "#E08B7F", "通用载体" = "#5E6B73")
+CARC <- c("器材类" = "#8E7CC3", "设施类" = "#E08B7F", "通用类" = "#5E6B73")
 uo <- c("华南理工大学", "南方科技大学", "深圳大学", "广东工业大学", "中山大学", "香港科技大学", "香港理工大学", "香港大学", "香港中文大学", "澳门大学", "澳门科技大学")
 stopifnot(setequal(uo, unis))
 eu <- lapply(split(H$university[H$actor_category != "样本高校"], H$actor[H$actor_category != "样本高校"]), unique)
-slot <- data.frame(); pos <- 0                              # 外环：各校专属机构居于该校方位，共享机构居于两校之间
+slot <- data.frame(); pos <- 0                              # 外环：机构居于牵头高校方位，参加两校牵头项目的机构居于两校之间
 for (k in seq_along(uo)) {
   u <- uo[k]; own_e <- names(eu)[sapply(eu, function(z) length(z) == 1 && z == u)]
   own_e <- own_e[order(own_e %in% fund_act, own_e)]; m <- max(length(own_e), 1)
@@ -186,7 +186,7 @@ xy <- rbind(data.frame(name = slot$name[!is.na(slot$name)], t = ang(slot$p[!is.n
             data.frame(name = uo, t = ang(tapply(slot$p, factor(slot$uni, uo), mean)), r = 2.12),
             data.frame(name = c(KIT, "N02", SITE, "N08", "N10"), t = pi / 2 + .5 - 2 * pi * (0:9) / 10, r = 1.02))
 xy$x <- xy$r * cos(xy$t); xy$y <- xy$r * sin(xy$t); stopifnot(nrow(xy) == 69, setequal(xy$name, nm))
-xy$kind <- ifelse(xy$name %in% unis, paste0(reg_u[xy$name], "高校"), ifelse(xy$name %in% codes, FAMN[xy$name], ifelse(xy$name %in% fund_act, "资助机构", "其他校外机构")))
+xy$kind <- ifelse(xy$name %in% unis, paste0(reg_u[xy$name], "高校"), ifelse(xy$name %in% codes, paste0(FAMN[xy$name], "载体"), ifelse(xy$name %in% fund_act, "资助机构", "其他校外机构")))
 eg <- which(Wf > 0 & upper.tri(Wf), arr.ind = TRUE); eg <- data.frame(a = nm[eg[, 1]], b = nm[eg[, 2]], w = Wf[eg]); stopifnot(nrow(eg) == 365)
 ia <- match(eg$a, xy$name); ib <- match(eg$b, xy$name); eg <- cbind(eg, x = xy$x[ia], y = xy$y[ia], xe = xy$x[ib], ye = xy$y[ib])
 ty <- function(n) ifelse(n %in% unis, "u", ifelse(n %in% codes, "c", "e")); eg$t <- paste0(ty(eg$a), ty(eg$b)); eg$fam <- FAMN[eg$b]
@@ -194,7 +194,7 @@ fs <- c("教育部港澳台事务办公室" = "教育部", "澳门科学技术�
         "香港创新科技署" = "创新科技署", "太古集团慈善信托基金" = "太古基金", "香港赛马会慈善信托基金" = "赛马会基金", "环境及自然保育基金" = "环保基金", "TUYF慈善信托基金" = "TUYF基金")
 stopifnot(setequal(names(fs), fund_act))
 fx <- xy[xy$name %in% fund_act, ]; fx$lab <- fs[fx$name]; ux <- xy[xy$name %in% unis, ]; cx <- xy[xy$name %in% codes, ]
-KL <- c("广东高校", "香港高校", "澳门高校", "资助机构", "工程套件", "设施场景", "通用载体", "其他校外机构")
+KL <- c("广东高校", "香港高校", "澳门高校", "资助机构", "器材类载体", "设施类载体", "通用类载体", "其他校外机构")
 KF <- setNames(c(REG, ACC, CARC, "#BDBDBD"), KL); KS <- setNames(c(21, 21, 21, 23, 22, 22, 22, 21), KL); KZ <- setNames(c(4.2, 4.2, 4.2, 2.6, 7.6, 7.6, 7.6, 1.7), KL)
 xy$kind <- factor(xy$kind, KL); stopifnot(!anyNA(xy$kind))
 fig3a <- ggplot() + coord_equal(xlim = c(-4.45, 4.45), ylim = c(-3.42, 3.42), clip = "off") +
@@ -212,34 +212,32 @@ fig3a <- ggplot() + coord_equal(xlim = c(-4.45, 4.45), ylim = c(-3.42, 3.42), cl
   geom_text(data = fx, aes(x = 3.3 * cos(t), y = 3.3 * sin(t), label = lab, hjust = ifelse(cos(t) > .25, 0, ifelse(cos(t) < -.25, 1, .5)), vjust = ifelse(abs(cos(t)) <= .25, ifelse(sin(t) > 0, 0, 1), .5)), family = FAM, size = PT(7), colour = ACC) +
   guides(fill = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(size = c(3, 3, 3, 2.6, 3, 3, 3, 2)))) + tv + theme(legend.position = "bottom", legend.box.spacing = unit(2.2, "mm"))
 cc <- rs("connect_persist.csv")
-cc$cls <- ifelse(cc$side %in% c("经费锚", "设施锚", "任一锚"), "经费与设施", ifelse(cc$actor == "N04 人工智能与数字交互媒介" | cc$side == "工程套件", "工程套件", ifelse(cc$side == "设施场景", "单类设施场景", ifelse(cc$side == "通用载体", "通用载体", "人类行动者"))))
-cc$txt <- sub("^(N\\d\\d) .*", "\\1", cc$actor); cc$txt <- sub("经费资助关系", "经费资助", cc$txt); cc$txt <- sub("与公共部门|与教育社团|与协同平台|与公共文化机构|与行业企业", "", cc$txt)
-cc$txt[cc$actor == "行业与教育社团"] <- "行业社团"; cc$txt[cc$actor == "科技与行业企业"] <- "企业"
-CF <- c("经费与设施" = ACC, "单类设施场景" = "#E08B7F", "通用载体" = "#5E6B73", "工程套件" = "#8E7CC3", "人类行动者" = "#B0B0B0")
-CS <- c("经费与设施" = 23, "单类设施场景" = 22, "通用载体" = 22, "工程套件" = 22, "人类行动者" = 21)
-dx <- c(N02 = -2.7, N04 = 2.7, N08 = 2.7, N10 = -2.7)[sub(" .*", "", cc$actor)]; cc$px <- cc$pairs_pct + ifelse(is.na(dx), 0, dx)      # 四类载体横坐标相同，左右错开以便辨认
-hc <- cc[cc$side == "校外机构", ]; hc <- hc[order(-hc$diff), ]; hc$ly <- hc$diff          # 校外机构标签排在左侧，以引线对应
-for (k in 2:nrow(hc)) hc$ly[k] <- min(hc$ly[k], hc$ly[k - 1] - 6); hc$ly <- hc$ly + mean(hc$diff - hc$ly)
-co <- cc[cc$side != "校外机构", ]
-lc <- place_labels(data.frame(name = co$actor, x = co$px, y = co$diff, lab = co$txt, prio = 1 + (co$cls == "经费与设施"), rad = ifelse(co$cls == "经费与设施", .8, .35)),
-                   data.frame(x = 0, y = 0, xend = 70, yend = 0), 41, 57.8, gap = 2.2)
-lc[lc$name == "样本高校共办", c("lx", "ly")] <- c(5, -19.4); n10 <- grepl("^N10", co$actor); stopifnot(sum(n10) == 1)
-lc[grepl("^N10", lc$name), c("lx", "ly")] <- c(co$px[n10] - 7, co$diff[n10])
-fig3b <- ggplot(cc, aes(px, diff)) + annotate("segment", x = -4, xend = 74, y = 0, yend = 0, linewidth = .4, colour = MID) +
-  geom_point(aes(fill = cls, shape = cls, size = cls == "经费与设施"), colour = "white", stroke = .3) +
-  geom_segment(data = hc, aes(x = -4.6, xend = pairs_pct - .6, y = ly, yend = diff), linewidth = .25, colour = "#9A9A9A") +
-  geom_text(data = hc, aes(x = -5.4, y = ly, label = txt), hjust = 1, size = PT(7), family = FAM, colour = INK) +
-  geom_text(data = lc, aes(x = lx, y = ly, label = lab, colour = prio == 2, fontface = ifelse(prio == 2, "bold", "plain")), size = PT(7), family = FAM) +
+cc$cls <- ifelse(cc$side %in% c("经费资助", "设施类合计", "经费或设施"), "经费与专用设施", ifelse(cc$side %in% fl, paste0(cc$side, "载体"), "其他合作方"))
+cc$key <- ifelse(grepl("^N\\d\\d ", cc$actor), substr(cc$actor, 1, 3), cc$actor)
+CF <- c("经费与专用设施" = ACC, "器材类载体" = "#8E7CC3", "设施类载体" = "#E08B7F", "通用类载体" = "#5E6B73", "其他合作方" = "#B0B0B0")
+CS <- c("经费与专用设施" = 23, "器材类载体" = 22, "设施类载体" = 22, "通用类载体" = 22, "其他合作方" = 21); stopifnot(all(cc$cls %in% names(CF)))
+# 标签位置：键、显示文字、标记左右错开量、标签水平与垂直偏移、水平对齐（0 右侧，1 左侧，.5 居中）
+lp <- data.frame(
+  key = c("N01", "N02", "N03", "N04", "N05", "N06", "N07", "N08", "N09", "N10", "政府与公共部门", "行业与教育社团", "科研院所与协同平台", "科普场馆与公共文化机构", "科技与行业企业", "经费资助关系", "设施类合计", "经费或设施", "样本高校共办"),
+  txt = c("N01", "N02", "N03", "N04", "N05", "N06", "N07", "N08", "N09", "N10", "政府", "社团", "科研院所", "场馆", "企业", "经费资助", "设施类合计", "经费或设施", "样本高校共办"),
+  ox = c(0, -.2, 0, .2, 0, 0, .22, .2, 0, -.2, 0, 0, 0, 0, 0, -.22, 0, 0, 0),
+  dx = c(-.24, 0, .24, .24, .24, .24, .24, .24, .24, -.24, .24, -.24, -.24, .24, .24, -.3, .3, -.3, .9),
+  dy = c(0, -5.8, 0, 4.2, 4.2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -8.8),
+  hj = c(1, .5, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, .5), stringsAsFactors = FALSE)
+stopifnot(setequal(lp$key, cc$key)); cc <- merge(cc, lp, by = "key"); cc$px <- cc$unis + cc$ox; cc$top <- cc$cls == "经费与专用设施"
+fig3b <- ggplot(cc, aes(px, diff)) + annotate("segment", x = 2.2, xend = 11, y = 0, yend = 0, linewidth = .4, colour = MID) +
+  geom_point(aes(fill = cls, shape = cls, size = top), colour = "white", stroke = .3) +
+  geom_text(aes(x = px + dx, y = diff + dy, label = txt, colour = top, fontface = ifelse(top, "bold", "plain"), hjust = hj), size = PT(7), family = FAM) +
   scale_size_manual(values = c("TRUE" = 3.6, "FALSE" = 2.6), guide = "none") + scale_colour_manual(values = c("TRUE" = ACC, "FALSE" = INK), guide = "none") +
   scale_fill_manual(values = CF, breaks = names(CF), name = NULL) + scale_shape_manual(values = CS, breaks = names(CS), name = NULL) +
-  scale_x_continuous(limits = c(-26, 74), breaks = seq(0, 60, 20), expand = c(.01, 0)) + scale_y_continuous(limits = c(-30, 62), breaks = seq(-20, 60, 20)) +
-  labs(x = "所联结的校际配对占55对的比例/%", y = "跨年开展比例之差/个百分点") + guides(fill = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(size = 2.6))) + th + theme(legend.position = "bottom")
+  scale_x_continuous(limits = c(2.2, 11), breaks = seq(3, 11, 2), expand = c(.01, 0)) + scale_y_continuous(limits = c(-28, 60), breaks = seq(-20, 60, 20)) +
+  labs(x = "使用过该类行动者的高校数/所", y = "跨年开展比例之差/个百分点") + guides(fill = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(size = 2.6))) + th + theme(legend.position = "bottom")
 fig3 <- fig3a + fig3b + plot_layout(widths = c(1.62, 1)) + plot_annotation(tag_levels = "a")
 save_fig(fig3, "fig3_synergy_network.png", 95)
 
-# ------------------------------------------------------------------ 图4 经费资助与专用设施的相互替代作用
-ag <- rs("anchor_groups.csv"); lbl <- c("无锚" = "经费与设施皆无", "仅经费" = "仅有经费资助", "仅设施" = "仅有设施场景", "双锚" = "经费与设施兼有")
-ag$lab <- factor(lbl[ag$group], rev(lbl[ag$group])); ag$hit <- ag$group != "无锚"
+# ------------------------------------------------------------------ 图4 经费资助、专用设施与项目跨年开展
+ag <- rs("anchor_groups.csv"); lbl <- c("两者皆无" = "经费与设施皆无", "仅经费" = "仅有经费资助", "仅设施" = "仅有专用设施", "两者兼有" = "经费与设施兼有")
+ag$lab <- factor(lbl[ag$group], rev(lbl[ag$group])); ag$hit <- ag$group != "两者皆无"
 fig4a <- ggplot(ag, aes(y = lab, colour = hit)) + geom_linerange(aes(xmin = lo, xmax = hi), linewidth = .7) + geom_point(aes(x = pct), size = 2.2) +
   geom_text(aes(x = 109, label = sprintf("%d/%d", multi, n)), hjust = 0, size = PT(7), family = FAM) + scale_colour_manual(values = c("TRUE" = ACC, "FALSE" = "#5C5C5C"), guide = "none") +
   scale_x_continuous(limits = c(0, 140), breaks = seq(0, 100, 25), expand = c(.01, 0)) + labs(x = "跨年开展的项目占比/%", y = NULL) + th + theme(panel.grid.major.y = element_blank())
@@ -250,9 +248,9 @@ fig4b <- ggplot(subset(al, n > 0), aes(n, region, fill = k)) + geom_col(width = 
   geom_text(aes(label = n, colour = k), position = position_stack(vjust = .5), size = PT(7), family = FAM, show.legend = FALSE) +
   scale_fill_manual(values = c("有依托跨年" = ACC, "有依托单年" = "#EBB5AE", "无依托跨年" = "#5C5C5C", "无依托单年" = "#D5D5D5"), breaks = lv, name = NULL) +
   scale_colour_manual(values = c("有依托跨年" = "white", "有依托单年" = INK, "无依托跨年" = "white", "无依托单年" = INK)) +
-  scale_x_continuous(expand = expansion(c(0, .03)), breaks = seq(0, 20, 5)) + labs(x = "项目数", y = NULL) + th + theme(panel.grid.major.y = element_blank(), legend.position = "top", legend.justification = "left") + guides(fill = guide_legend(nrow = 2, byrow = TRUE))
+  scale_x_continuous(expand = expansion(c(0, .03)), breaks = seq(0, 20, 5)) + labs(x = "项目数", y = NULL) + th + theme(panel.grid.major.y = element_blank(), legend.position = "top", legend.justification = "left", legend.key.spacing.x = unit(.6, "mm"), legend.key.size = unit(2.8, "mm")) + guides(fill = guide_legend(nrow = 2, byrow = TRUE))
 se <- rs("anchor_sensitivity.csv"); stopifnot(nrow(se) == 7)
-se$lab <- c("仅看经费资助", "仅看设施场景", "经费或设施", "设施仅取N05、N06", "设施仅取N05至N07", "设施另计N08", "校正前编码"); se$lab <- factor(se$lab, rev(se$lab)); se$grp <- c(1, 1, 2, 3, 3, 3, 3)
+se$lab <- c("仅看经费资助", "仅看专用设施", "经费或设施", "设施仅取N05、N06", "设施仅取N05至N07", "设施另计N08", "校正前编码"); se$lab <- factor(se$lab, rev(se$lab)); se$grp <- c(1, 1, 2, 3, 3, 3, 3)
 sl <- rbind(data.frame(lab = se$lab, x = 100 * se$k1 / se$n1, g = "有依托", grp = se$grp), data.frame(lab = se$lab, x = 100 * se$k0 / se$n0, g = "无依托", grp = se$grp))
 fig4c <- ggplot(se, aes(y = lab)) + geom_segment(aes(x = 100 * k0 / n0, xend = 100 * k1 / n1, yend = lab), linewidth = .5, colour = PALE) +
   geom_point(data = sl, aes(x = x, colour = g, shape = g), size = 2, fill = "white", stroke = .7) + geom_text(aes(x = 94, label = pf(strat), fontface = ifelse(grp == 2, "bold", "plain")), hjust = 0, size = PT(7), family = FAM) +

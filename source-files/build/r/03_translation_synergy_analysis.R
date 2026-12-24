@@ -44,9 +44,9 @@ codes <- sprintf("N%02d", 1:10)
 M <- t(sapply(strsplit(P$nonhuman_codes, ";"), function(x) as.integer(codes %in% x)))
 dimnames(M) <- list(P$id, codes)
 
-KIT <- c("N01", "N03", "N04")                 # 工程套件组：机器人、数字制造、人工智能与数字交互
-SITE <- c("N05", "N06", "N07", "N09")         # 设施场景组：航天、海洋、生命医学、流动载具与野外考场
-GEN <- c("N02", "N08", "N10")                 # 通用组：分析与实验设备、标本馆与展厅、课程与赛事规程
+KIT <- c("N01", "N03", "N04")                 # 器材类：机器人、数字制造、人工智能与数字交互
+SITE <- c("N05", "N06", "N07", "N09")         # 设施类：航天、海洋、生命医学、流动载具与野外考场
+GEN <- c("N02", "N08", "N10")                 # 通用类：分析与实验设备、标本馆与展厅、课程与赛事规程
 FUND_RULE <- "经费|资助|资金|基金"
 fund_ids <- unique(H$id[grepl(FUND_RULE, H$resource_type)])
 P$fund <- as.integer(P$id %in% fund_ids)
@@ -86,12 +86,13 @@ met <- function(g, q = TRUE) {
        Q = if (q) qmax(g) else NA_real_)
 }
 # 分层精确置换检验：层内固定暴露项目数与多年项目数，统计量为暴露组多年项目数，零分布为超几何分布的卷积
-strat_exact <- function(x, y, g) {
+strat_exact <- function(x, y, g, tab = FALSE) {
   pr <- 1; for (k in unique(g)) {
     i <- g == k; N <- sum(i); K <- sum(y[i]); m <- sum(x[i])
     d <- dhyper(0:m, K, N - K, m); pr <- convolve(pr, rev(d), type = "open")
   }
   s <- 0:(length(pr) - 1); pr <- pmax(pr, 0) / sum(pmax(pr, 0)); e <- sum(s * pr); t0 <- sum(x * y)
+  if (tab) return(sapply(s, function(v) sum(pr[abs(s - e) >= abs(v - e) - 1e-9])))     # 各种可能计数对应的p值
   sum(pr[abs(s - e) >= abs(t0 - e) - 1e-9])
 }
 wilson <- function(k, n, z = qnorm(.975)) {
@@ -121,6 +122,7 @@ reg_of <- setNames(P$region[match(unis, P$university)], unis)
 shared <- act_uni[lengths(act_uni) > 1]
 R$shared_partners <- lapply(shared, as.vector)
 R$partner_two_jur <- sum(sapply(act_uni, function(u) length(unique(reg_of[u])) > 1))
+R$partner_rep <- c(sum(act_prj > 1), sum(act_prj > 1 & lengths(act_uni)[names(act_prj)] == 1))     # 参加两个以上项目的机构数，其中项目始终由同一所高校牵头的机构数
 key <- function(a, b) paste(pmin(match(a, unis), match(b, unis)), pmax(match(a, unis), match(b, unis)))
 pair_of_sets <- function(s) unique(unlist(lapply(s, function(u) if (length(u) > 1) { cb <- t(combn(u, 2)); key(cb[, 1], cb[, 2]) })))
 Hu <- H[H$actor_category == UNI_CAT, ]
@@ -131,6 +133,13 @@ R$uni_pairs <- npair
 R$pairs_human <- length(union(p_shared, p_cohost)); R$pairs_shared <- length(p_shared); R$pairs_cohost <- length(p_cohost)
 R$pairs_cohost_cross <- sum(crossp(p_cohost)); R$pairs_shared_cross <- sum(crossp(p_shared))
 R$cohost_projects <- unique(Hu$id)
+coh <- split(Hu$actor, Hu$id)                   # 计入共办高校后，各机构接触到的全部样本高校
+act_all <- lapply(split(Hx, Hx$actor), function(d) unique(c(d$university, unlist(coh[unique(d$id)]))))
+extra <- names(act_all)[lengths(act_all) > 1 & lengths(act_uni)[names(act_all)] == 1]
+R$cohost_contact <- list(n = length(extra), two_region = sum(sapply(act_all[extra], function(u) length(unique(reg_of[u])) > 1)),
+                         projects = sort(unique(Hx$id[Hx$actor %in% extra & Hx$id %in% names(coh)])))
+R$cohost_cross_projects <- sort(names(coh)[sapply(names(coh), function(i) length(unique(reg_of[c(Hu$university[Hu$id == i], coh[[i]])])) > 1)])
+R$cohost_cross_multi <- P$id[P$id %in% R$cohost_cross_projects & P$multi == 1]
 
 role_lab <- c("经费资助关系" = "FUND", setNames(ext_cat, ext_cat), "样本高校共办" = UNI_CAT)
 roles <- do.call(rbind, lapply(names(role_lab), function(nm) {
@@ -195,10 +204,25 @@ blk <- function(A, B) { q <- matrix(FALSE, 10, 10, dimnames = dimnames(obs)); q[
 R$cross <- qf(colSums(simco[blk(KIT, SITE), ]), sum(obs[blk(KIT, SITE)]))
 R$within_kit <- qf(colSums(simco[blk(KIT, KIT), ]), sum(obs[blk(KIT, KIT)]))
 fam <- function(m) { k <- rowSums(m[, KIT]) > 0; s <- rowSums(m[, SITE]) > 0; c(sum(k & !s), sum(!k & s), sum(k & s), sum(!k & !s)) }
-fo <- fam(M); fs <- apply(sim, 3, fam); fam_lab <- c("仅工程套件", "仅设施场景", "两组兼用", "两组皆无")
+fo <- fam(M); fs <- apply(sim, 3, fam); fam_lab <- c("仅器材类", "仅设施类", "两类兼用", "两类皆无")
 ft <- do.call(rbind, lapply(1:4, function(i) { z <- qf(fs[i, ], fo[i]); data.frame(group = fam_lab[i], obs = z$obs, mean = z$mean, lo = z$lo, hi = z$hi, p = z$p) }))
 wr(ft, "family_counts.csv"); R$family <- setNames(lapply(1:4, function(i) as.list(ft[i, -1])), c("kit", "site", "both", "none"))
 wr(data.frame(both = fs[3, ], cross = colSums(simco[blk(KIT, SITE), ])), "null_family_draws.csv")
+# 枚举从10类载体中任取两组（每组至少两类）的全部方案，以“两组兼用项目数”的标准化偏差排序，并与随机矩阵中的最强分组比较
+bits <- sapply(0:9, function(b) bitwAnd(bitwShiftR(0:1023, b), 1L)); sz <- rowSums(bits)
+users <- function(m) colSums((m %*% t(bits)) > 0)               # 使用过某一子集中任意一类载体的项目数
+Us <- t(apply(sim, 3, users)); Uo <- users(M); sid <- function(cs) sum(2^(match(cs, codes) - 1)) + 1
+pr2 <- which(outer(0:1023, 0:1023, function(a, b) bitwAnd(a, b) == 0 & a < b) & outer(sz >= 2, sz >= 2), arr.ind = TRUE)
+zmin <- rep(Inf, NSIM); zo <- rep(NA_real_, nrow(pr2))
+for (i in seq_len(nrow(pr2))) { a <- pr2[i, 1]; b <- pr2[i, 2]; ab <- bitwOr(a - 1L, b - 1L) + 1L
+  v <- Us[, a] + Us[, b] - Us[, ab]; mv <- mean(v); sv <- sd(v); if (sv < 1e-6) next
+  zo[i] <- (Uo[a] + Uo[b] - Uo[ab] - mv) / sv; zmin <- pmin(zmin, (v - mv) / sv) }
+me <- which(pr2[, 1] == min(sid(KIT), sid(SITE)) & pr2[, 2] == max(sid(KIT), sid(SITE)))
+R$blind <- list(n = sum(!is.na(zo)), z = zo[me], rank = sum(zo < zo[me] - 1e-9, na.rm = TRUE) + 1, p = (sum(zmin <= zo[me] + 1e-9) + 1) / (NSIM + 1),
+                best = lapply(pr2[which.min(zo), ], function(k) codes[bits[k, ] == 1]))
+both_in <- function(s) { m <- M[s, ]; m <- m[, colSums(m) > 0]; sm <- simulate(nullmodel(m, "curveball"), nsim = NSIM, burnin = 20000, thin = 200)
+  apply(sm, 3, function(x) sum(rowSums(x[, colnames(m) %in% KIT, drop = FALSE]) > 0 & rowSums(x[, colnames(m) %in% SITE, drop = FALSE]) > 0)) }
+set.seed(SEED); R$both_same_type <- qf(both_in(P$utype == "理工") + both_in(P$utype == "综合"), fo[3])      # 只在同类高校内部随机
 R$both_ids <- P$id[P$kit == 1 & P$site == 1]; R$none_ids <- P$id[P$kit == 0 & P$site == 0]
 tot <- function(s) c(sum(P$multi[s]), sum(s))
 R$kit_unf <- tot(P$kit == 1 & P$site == 0 & P$fund == 0); R$kit_fund <- tot(P$kit == 1 & P$site == 0 & P$fund == 1)
@@ -210,7 +234,7 @@ cv$multi_pct <- sapply(codes, function(cc) 100 * mean(P$multi[M[, cc] == 1])); w
 R$carriers_per_project <- mean(rowSums(M)); R$kit_types <- c(sum(P$kit[P$utype == "理工"]), sum(P$utype == "理工"), sum(P$kit[P$utype == "综合"]), sum(P$utype == "综合"))
 R$site_types <- c(sum(P$site[P$utype == "理工"]), sum(P$utype == "理工"), sum(P$site[P$utype == "综合"]), sum(P$utype == "综合"))
 
-# ---------------------------------------------------------------- 6 协同特征（4.1）：连通与持续的分工
+# ---------------------------------------------------------------- 6 协同特征（4.1）：连通的来源与各类行动者的使用范围
 NPERM <- 2000; set.seed(SEED)
 nullfull <- t(replicate(NPERM, { g <- gmat(wmat(cbind(A_h, M[sample(46), ]), P$w)); c(max(components(g)$csize) / 69, effg(g, E(g)$weight)) }))
 R$rewire <- list(n = NPERM, all_connected = sum(nullfull[, 1] == 1), eff = qf(nullfull[, 2], R$full$effw))
@@ -220,26 +244,22 @@ R$rejoin_one <- codes[rejoin == 1]
 own <- do.call(cbind, lapply(codes, function(cc) { z <- sapply(unis, function(u) as.integer(M[, cc] == 1 & P$university == u)); colnames(z) <- paste(cc, unis); z }))
 own <- own[, colSums(own) > 0]                  # 将载体类别节点拆分为各牵头高校自有载体
 R$own <- c(met(gmat(wmat(cbind(A_h, own), P$w))), list(carrier_nodes = ncol(own)))
-cp_rows <- function(nm, side, x, prs, note = "") { z <- cmp(x); data.frame(actor = nm, side = side, n = sum(x), pairs = length(prs), pairs_pct = 100 * length(prs) / npair,
-  p1 = z$p1, p0 = z$p0, diff = 100 * z$diff, strat = z$strat) }
-uset <- function(cc) list(unique(P$university[M[, cc] == 1]))
+cp_rows <- function(nm, side, x) { z <- cmp(x); nu <- length(unique(P$university[x == 1])); data.frame(actor = nm, side = side, n = sum(x), unis = nu, unis_pct = 100 * nu / length(unis),
+  p1 = z$p1, p0 = z$p0, diff = 100 * z$diff, strat = z$strat) }          # 使用范围：牵头项目中使用过该类行动者的高校数，对载体与机构采用同一口径
+has <- function(k) as.integer(P$id %in% H$id[H$actor_category == k])
+EXTC <- c("政府与公共部门", "行业与教育社团", "科研院所与协同平台", "科普场馆与公共文化机构", "科技与行业企业")
 cps <- do.call(rbind, c(
-  lapply(codes, function(cc) cp_rows(paste0(cc, " ", cv$name[cv$code == cc]), ifelse(cc %in% KIT, "工程套件", ifelse(cc %in% SITE, "设施场景", "通用载体")), M[, cc], pair_of_sets(uset(cc)))),
-  lapply(c("政府与公共部门", "行业与教育社团", "科研院所与协同平台", "科普场馆与公共文化机构", "科技与行业企业"), function(k)
-    cp_rows(k, "校外机构", as.integer(P$id %in% Hx$id[Hx$actor_category == k]), pair_of_sets(lapply(split(Hx$university[Hx$actor_category == k], Hx$actor[Hx$actor_category == k]), unique)))),
-  list(cp_rows("经费资助关系", "经费锚", P$fund, pair_of_sets(lapply(split(H$university[grepl(FUND_RULE, H$resource_type)], H$actor[grepl(FUND_RULE, H$resource_type)]), unique))),
-       cp_rows("设施场景合计", "设施锚", P$site, pair_of_sets(lapply(SITE, function(cc) uset(cc)[[1]]))),
-       cp_rows("经费或设施", "任一锚", P$anchor, union(pair_of_sets(lapply(split(H$university[grepl(FUND_RULE, H$resource_type)], H$actor[grepl(FUND_RULE, H$resource_type)]), unique)), pair_of_sets(lapply(SITE, function(cc) uset(cc)[[1]])))),
-       cp_rows("样本高校共办", "高校", as.integer(P$id %in% Hu$id), p_cohost))))
+  lapply(codes, function(cc) cp_rows(paste0(cc, " ", cv$name[cv$code == cc]), ifelse(cc %in% KIT, "器材类", ifelse(cc %in% SITE, "设施类", "通用类")), M[, cc])),
+  lapply(EXTC, function(k) cp_rows(k, "校外机构", has(k))),
+  list(cp_rows("经费资助关系", "经费资助", P$fund), cp_rows("设施类合计", "设施类合计", P$site), cp_rows("经费或设施", "经费或设施", P$anchor), cp_rows("样本高校共办", "高校", has(UNI_CAT)))))
 wr(cps, "connect_persist.csv")
 gx <- function(a) as.list(cps[cps$actor == a, ])
-R$cp <- list(fund = gx("经费资助关系"), site = gx("设施场景合计"), cohost = gx("样本高校共办"), any = gx("经费或设施"))
-R$cp_generic <- cps[grepl("^N(02|04|08|10)", cps$actor), c("actor", "pairs", "pairs_pct", "diff", "strat")]
-R$cp_ext_pairs <- length(p_shared)
+R$cp <- list(fund = gx("经费资助关系"), site = gx("设施类合计"), cohost = gx("样本高校共办"), any = gx("经费或设施"))
+R$cp_generic <- cps[grepl("^N(02|04|08|10)", cps$actor), c("actor", "unis", "unis_pct", "diff", "strat")]
 
-# ---------------------------------------------------------------- 7 协同特征（4.2）：经费与设施双重锚定
-grp <- ifelse(P$fund == 0 & P$site == 0, "无锚", ifelse(P$fund == 1 & P$site == 0, "仅经费", ifelse(P$fund == 0, "仅设施", "双锚")))
-ag <- do.call(rbind, lapply(c("无锚", "仅经费", "仅设施", "双锚"), function(k) { s <- grp == k; ci <- wilson(sum(P$multi[s]), sum(s))
+# ---------------------------------------------------------------- 7 协同特征（4.2）：经费资助、专用设施与项目持续
+grp <- ifelse(P$fund == 0 & P$site == 0, "两者皆无", ifelse(P$fund == 1 & P$site == 0, "仅经费", ifelse(P$fund == 0, "仅设施", "两者兼有")))
+ag <- do.call(rbind, lapply(c("两者皆无", "仅经费", "仅设施", "两者兼有"), function(k) { s <- grp == k; ci <- wilson(sum(P$multi[s]), sum(s))
   data.frame(group = k, multi = sum(P$multi[s]), n = sum(s), pct = 100 * mean(P$multi[s]), lo = 100 * ci[1], hi = 100 * ci[2], mean_years = mean(P$w[s])) }))
 wr(ag, "anchor_groups.csv"); R$ag <- setNames(lapply(1:4, function(i) as.list(ag[i, -1])), c("none", "fund", "site", "both"))
 R$anchor <- cmp(P$anchor); R$anchor_type <- cmp(P$anchor, g = P$utype)
@@ -247,14 +267,21 @@ R$anchor_uni <- strat_exact(P$anchor, P$multi, P$university)
 cur <- unis; lo <- sapply(cur, function(u) { s <- P$university != u; c(mean(P$multi[s & P$anchor == 1]), mean(P$multi[s & P$anchor == 0]), strat_exact(P$anchor[s], P$multi[s], P$stratum[s])) })
 R$anchor_loo <- list(a = range(lo[1, ]), n = range(lo[2, ]), p = range(lo[3, ]), over = sum(lo[3, ] > .05), all_pos = all(lo[1, ] > lo[2, ]))
 defs <- list("N05、N06、N07、N09" = SITE, "N05、N06" = c("N05", "N06"), "N05、N06、N07" = c("N05", "N06", "N07"), "N05、N06、N07、N09与N08" = c(SITE, "N08"))
-ds <- do.call(rbind, lapply(names(defs), function(k) { z <- cmp(as.integer(P$fund == 1 | rowSums(M[, defs[[k]], drop = FALSE]) > 0)); data.frame(check = paste("设施锚定义", k), k1 = z$k1, n1 = z$n1, k0 = z$k0, n0 = z$n0, fisher = z$fisher, strat = z$strat) }))
+ds <- do.call(rbind, lapply(names(defs), function(k) { z <- cmp(as.integer(P$fund == 1 | rowSums(M[, defs[[k]], drop = FALSE]) > 0)); data.frame(check = paste("设施范围", k), k1 = z$k1, n1 = z$n1, k0 = z$k0, n0 = z$n0, fisher = z$fisher, strat = z$strat) }))
 side <- function(k, x) { z <- cmp(x); data.frame(check = k, k1 = z$k1, n1 = z$n1, k0 = z$k0, n0 = z$n0, fisher = z$fisher, strat = z$strat) }
-sd1 <- rbind(side("仅看经费资助", P$fund), side("仅看设施场景", P$site))
+sd1 <- rbind(side("仅看经费资助", P$fund), side("仅看专用设施", P$site))
 mb <- FU$multi_before; stopifnot(length(mb) == 46, all(FU$multi_after == P$multi), all(FU$duration_after == P$w))
 z <- cmp(P$anchor, y = mb); rs <- data.frame(check = "校正前编码", k1 = z$k1, n1 = z$n1, k0 = z$k0, n0 = z$n0, fisher = z$fisher, strat = z$strat)
 sens <- rbind(sd1, ds, rs); wr(sens, "anchor_sensitivity.csv")
 R$sens_strat <- setNames(as.list(ds$strat), c("base", "n0506", "n0507", "plus08")); R$before <- cmp(P$anchor, y = mb); R$recode_ids <- P$id[mb != P$multi]; R$recode_n <- length(R$recode_ids)
-R$recode_up <- c(sum(mb == 0 & P$multi == 1 & P$anchor == 0), sum(mb == 0 & P$multi == 1))        # 校正为跨年的项目中无锚项目数
+# 多重比较：在层内随机重排跨年标记，比较最小p值，分别对正文的三次检验与“7类合作方、3类载体的单项及两两组合”校正
+cond <- cbind(P$fund, sapply(c(EXTC, UNI_CAT), has), P$kit, P$site, as.integer(rowSums(M[, GEN]) > 0)); stopifnot(ncol(cond) == 10)
+Xall <- cbind(cond, apply(combn(10, 2), 2, function(j) as.integer(rowSums(cond[, j]) > 0))); X3 <- cbind(P$fund, P$site, P$anchor)
+set.seed(SEED); Yp <- replicate(20000, { y <- P$multi; for (k in unique(P$stratum)) { i <- which(P$stratum == k); y[i] <- y[i][sample.int(length(i))] }; y })
+minp <- function(X) { S <- t(X) %*% Yp; do.call(pmin, lapply(seq_len(ncol(X)), function(j) strat_exact(X[, j], P$multi, P$stratum, tab = TRUE)[S[j, ] + 1])) }
+pall <- apply(Xall, 2, strat_exact, y = P$multi, g = P$stratum); stopifnot(abs(min(pall) - R$anchor$strat) < 1e-9)
+R$adj <- list(n3 = ncol(X3), p3 = mean(minp(X3) <= R$anchor$strat + 1e-9), n_all = ncol(Xall), p_all = mean(minp(Xall) <= R$anchor$strat + 1e-9))
+R$recode_up <- c(sum(mb == 0 & P$multi == 1 & P$anchor == 0), sum(mb == 0 & P$multi == 1))        # 校正为跨年的项目中两者皆无的项目数
 one <- P$anchor == 1 & P$fund + P$site == 1; R$one_both <- c(tot(one), tot(P$fund + P$site == 2))
 ar <- do.call(rbind, lapply(c("广东", "香港", "澳门"), function(k) do.call(rbind, lapply(1:0, function(a) { s <- P$region == k & P$anchor == a
   data.frame(region = k, anchor = a, n = sum(s), multi = sum(P$multi[s]), n_region = sum(P$region == k)) })))); wr(ar, "anchor_region.csv")
@@ -267,7 +294,7 @@ found <- FU$status_2026 == "found"; chk <- FU$status_2026 != "not_accessible"
 R$fu <- list(found = sum(found), checked = sum(chk), a = c(sum(found & P$anchor == 1), sum(chk & P$anchor == 1)), n = c(sum(found & P$anchor == 0), sum(chk & P$anchor == 0)))
 R$fu$fisher <- fisher.test(matrix(c(R$fu$a[1], R$fu$a[2] - R$fu$a[1], R$fu$n[1], R$fu$n[2] - R$fu$n[1]), 2))$p.value
 
-# ---------------------------------------------------------------- 8 协同特征（4.3）：错配与脆弱环节
+# ---------------------------------------------------------------- 8 协同特征（4.3）：校际合作的分布与薄弱环节
 prof <- sapply(codes, function(cc) tapply(M[, cc], factor(P$university, unis), sum)); cosm <- { u <- prof / sqrt(rowSums(prof^2)); u %*% t(u) }
 jac <- outer(1:11, 1:11, Vectorize(function(i, j) sum(prof[i, ] > 0 & prof[j, ] > 0) / sum(prof[i, ] > 0 | prof[j, ] > 0))); dimnames(jac) <- dimnames(cosm)
 tie <- matrix(0, 11, 11, dimnames = list(unis, unis)); for (k in union(p_shared, p_cohost)) { z <- as.integer(strsplit(k, " ")[[1]]); tie[z[1], z[2]] <- tie[z[2], z[1]] <- 1 }
