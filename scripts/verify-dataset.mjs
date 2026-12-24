@@ -16,6 +16,8 @@ let missingImages = 0;
 let missingPdfs = 0;
 let missingSources = 0;
 let missingStimuli = 0;
+let unreferencedStimuli = 0;
+const usedStimulusNames = new Set();
 let missingProvenance = 0;
 let missingQuotes = 0;
 let badCodeLineRanges = 0;
@@ -95,6 +97,8 @@ for (const q of dataset.questions) {
     if (!rel || !fs.existsSync(full) || fs.statSync(full).size < 1000) {
       missingStimuli++;
       console.error('MISSING STIMULUS IMAGE:', q.id, full);
+    } else {
+      usedStimulusNames.add(path.basename(full));
     }
   }
 
@@ -124,6 +128,16 @@ for (const q of dataset.questions) {
   }
 }
 
+const stimDir = path.join(root, 'public', 'stimuli');
+if (fs.existsSync(stimDir)) {
+  for (const fn of fs.readdirSync(stimDir).filter((f) => f.endsWith('.png'))) {
+    if (!usedStimulusNames.has(fn)) {
+      unreferencedStimuli++;
+      console.error('UNREFERENCED STIMULUS IMAGE:', fn);
+    }
+  }
+}
+
 const sentenceCov = dataset.summary?.revisedSentenceCoverage || 0;
 if (sentenceCov !== 146) {
   console.error(`EXPECTED 146/146 revised sentence coverage, got ${sentenceCov}`);
@@ -133,6 +147,7 @@ if (sentenceCov !== 146) {
 console.log(
   `Verified ${dataset.papers.length} papers, ${dataset.questions.length} questions (${sentenceCov}/146 sentences), ` +
     `${(dataset.documents || []).length} PDFs, ${(dataset.sourceFiles || []).length} source files, ` +
+    `${usedStimulusNames.size} stimuli (unreferenced=${unreferencedStimuli}), ` +
     `${formulas} KaTeX formulas (${katexErrors} errors), missingProvenance=${missingProvenance}, ` +
     `missingQuotes=${missingQuotes}, missingImages=${missingImages}, missingStimuli=${missingStimuli}, ` +
     `missingPdfs=${missingPdfs}, missingSources=${missingSources}, badCodeLineRanges=${badCodeLineRanges}.`,
@@ -142,6 +157,7 @@ if (
   katexErrors > 0 ||
   missingImages > 0 ||
   missingStimuli > 0 ||
+  unreferencedStimuli > 0 ||
   missingProvenance > 0 ||
   missingQuotes > 0 ||
   missingPdfs > 0 ||

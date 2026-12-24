@@ -30,14 +30,33 @@ EVIDENCE_SPEC = [
      [{"page": 7, "clip": (0.315, 0.6535, 0.952, 0.905), "phrases": [
          "if two authors each wrote many papers, it is likely they would have co-authored a few just by chance",
          "if a paper has many authors, then observing that two people are both on the author list is not particularly noteworthy"]}], 7),
+    ("ev_neal2022_density", "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf",
+     [{"page": 6, "clip": (0.315, 0.3414, 0.948, 0.4563), "phrases": [
+         "The weighted original network",
+         "network’s high density obscures any particular structure"]}], 6),
+    ("ev_neal2022_comp", "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf",
+     [{"page": 11, "clip": (0.315, 0.8010, 0.948, 0.9030),
+       "rows": [(0.6141, 0.9345, 0.8530, 0.8646), (0.3257, 0.3609, 0.8694, 0.8810), (0.4360, 0.6099, 0.8694, 0.8810)],
+       "phrases": ["modularity (Q = 0.47)"]}], 11),
     ("ev_strona2014", "core/16_STRONA_Fast_unbiased_procedure_randomize_binary_matrices_Nature_Communications_2014.pdf",
      [{"page": 1, "clip": (0.055, 0.385, 0.705, 0.585), "phrases": [
          "how to recombine presence-absence matrices without altering row and column totals",
          "Here we introduce the", "Curveball algorithm", "sample uniformly the set of all possible matrix"]}], 1),
+    ("ev_strona2014_mod", "core/16_STRONA_Fast_unbiased_procedure_randomize_binary_matrices_Nature_Communications_2014.pdf",
+     [{"page": 2, "clip": (0.060, 0.056, 0.502, 0.2775), "phrases": [
+         "presence-absence (1-0) matrices",
+         "Species co-occurrence, nestedness and modularity",
+         "non-random occurrence of densely connected, non-overlapping", "species subsets)",
+         "randomly generated matrices (null models)"]}], 2),
     ("ev_aka2025_tr", "core/10_AKA_Actor_network_theory_sustainability_systematic_review_CPL_2025.pdf",
-     [{"page": 2, "clip": (0.050, 0.3695, 0.502, 0.5140), "phrases": [
-         "It is a process of transformation of the representations",
-         "representations (e.g., preferences, interests, attributes, identities) and displacement (e.g., associations, dissociations) of actants who negotiate and adjust during the construction of reality over time"]}], 2),
+     [{"page": 2, "clip": (0.050, 0.4088, 0.502, 0.5270), "phrases": [
+         "Translation is a four-stage adaptation process",
+         "that consists of", "problematization, interessement, enrollment, and",
+         "mobilization",
+         "It is a process of transformation of the",
+         "representations (e.g., preferences, interests, attributes, identities) and",
+         "displacement (e.g., associations, dissociations) of actants who negotiate",
+         "and adjust during the construction of reality over time"]}], 2),
     # 扫描件无文字层：给出页码、裁切范围与高亮行范围，坐标为页面宽高的比例
     ("ev_callon1986_tr", "core/14_CALLON_Sociology_of_an_actor_network_electric_vehicle_1986.pdf",
      [{"scan_page": 7, "clip": (0.155, 0.2665, 0.535, 0.580), "rows": [
@@ -61,15 +80,15 @@ def merge_same_line_rects(rects, y_tol=4.0):
     return merged
 
 
-def apply_pil_yellow_highlights(img_rgb, clip_rect, hl_rects, scale):
+def apply_pil_yellow_highlights(img_rgb, clip_rect, hl_rects, scale, pad_y=2.0):
     base = img_rgb.convert("RGBA")
     overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
     for rc in merge_same_line_rects(hl_rects):
         px0 = max(0, int((rc.x0 - clip_rect.x0 - 2) * scale))
-        py0 = max(0, int((rc.y0 - clip_rect.y0 - 2) * scale))
+        py0 = max(0, int((rc.y0 - clip_rect.y0 - pad_y) * scale))
         px1 = min(base.width, int((rc.x1 - clip_rect.x0 + 2) * scale))
-        py1 = min(base.height, int((rc.y1 - clip_rect.y0 + 2) * scale))
+        py1 = min(base.height, int((rc.y1 - clip_rect.y0 + pad_y) * scale))
         if px1 > px0 and py1 > py0:
             draw.rectangle([px0, py0, px1, py1], fill=(255, 236, 40, 115), outline=(215, 165, 0, 180), width=1)
     return Image.alpha_composite(base, overlay).convert("RGB")
@@ -159,7 +178,8 @@ def crop_highlighted(pdf_path, anchors, out_png, page_hint=None):
         zoom = scale * 1.6
         pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), clip=clip, alpha=False)
         img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-        img = apply_pil_yellow_highlights(img, clip, hl_rects, zoom)
+        img = apply_pil_yellow_highlights(img, clip, hl_rects, zoom, pad_y=(-0.6 if sp.get("phrases") else 1.5))
+        img = ImageOps.expand(img, border=(0, 4, 0, 8), fill="#FFFFFF")
         img = ImageOps.expand(img, border=2, fill="#9AA5B1")
         img.save(out_png)
         doc.close()

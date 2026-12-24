@@ -290,10 +290,101 @@
   box-shadow: 0 4px 0 var(--sc-pastel-mint-shade);
 }
 
+:root[data-theme^='suncoast'] .option-card--correct .option-card__bubble {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-on-accent);
+}
+
 :root[data-theme^='suncoast'] .option-card--wrong {
   border-color: var(--color-error);
   background: var(--color-error-soft);
   box-shadow: 0 4px 0 var(--sc-pastel-pink-shade);
+}
+
+:root[data-theme^='suncoast'] .option-card--wrong .option-card__bubble {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--color-on-accent);
+}
+
+:root[data-theme^='suncoast'] .option-lock-bar,
+:root[data-theme^='suncoast'] .rich-math__quote,
+:root[data-theme^='suncoast'] .rich-code-block,
+:root[data-theme^='suncoast'] .stem-stimulus-card,
+:root[data-theme^='suncoast'] .code-jump-card,
+:root[data-theme^='suncoast'] .wrong-redo-banner {
+  border-radius: 14px;
+  border-width: 2px;
+}
+
+:root[data-theme^='suncoast'] .cloze-blank {
+  border-radius: 6px;
+}
+
+/* Snapshot Card Parity with Suncoast Live Layout */
+:root[data-theme^='suncoast'] .q-shot-card {
+  border-radius: var(--radius-card);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+:root[data-theme^='suncoast'] .q-shot-card__stem-box {
+  border-radius: 18px;
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-surface-paper);
+}
+
+:root[data-theme^='suncoast'] .q-shot-opt {
+  border-radius: 16px;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: 0 4px 0 var(--sc-shade);
+}
+
+:root[data-theme^='suncoast'] .q-shot-opt__bubble {
+  border-radius: 10px;
+  border: 2px solid var(--color-border-strong);
+  background: var(--sc-cream);
+  color: var(--color-text);
+}
+
+:root[data-theme^='suncoast'] .q-shot-opt--picked {
+  border-color: #1f2340;
+  background: var(--sc-butter);
+  box-shadow: 0 4px 0 var(--sc-yellow-shade);
+}
+
+:root[data-theme^='suncoast'] .q-shot-opt--picked .q-shot-opt__bubble {
+  background: #1f2340;
+  border-color: #1f2340;
+  color: #ffd84d;
+}
+
+:root[data-theme^='suncoast'] .q-shot-opt__tag {
+  border-radius: 9999px;
+  border: 2px solid #1f2340;
+  background: var(--sc-yellow);
+  color: #1f2340;
+}
+
+:root[data-theme^='suncoast'] .q-shot-card__answer {
+  border-radius: 14px;
+  border: 2px solid var(--color-gold-border);
+  background: var(--color-gold-soft);
+}
+
+:root[data-theme^='suncoast'] .q-shot-stimulus {
+  border-radius: 14px;
+  border: 2px solid var(--color-border-strong);
+}
+
+:root[data-theme^='suncoast'] .q-shot-card__loc {
+  border-radius: 9999px;
+  border: 2px solid var(--color-gold-border);
+  background: var(--color-gold-soft);
+  color: var(--color-gold-ink);
 }
 
 :root[data-theme^='suncoast'] .sheet-cell {
@@ -425,6 +516,24 @@
 :root[data-theme='suncoast-dark'] .option-card--selected .option-card__bubble {
   background: var(--sc-yellow);
   border-color: var(--sc-yellow);
+  color: #141629;
+}
+
+:root[data-theme='suncoast-dark'] .q-shot-opt--picked {
+  border-color: var(--sc-yellow);
+  background: var(--sc-butter);
+  box-shadow: 0 4px 0 var(--sc-yellow-shade);
+}
+
+:root[data-theme='suncoast-dark'] .q-shot-opt--picked .q-shot-opt__bubble {
+  background: var(--sc-yellow);
+  border-color: var(--sc-yellow);
+  color: #141629;
+}
+
+:root[data-theme='suncoast-dark'] .q-shot-opt__tag {
+  border-color: var(--sc-yellow);
+  background: var(--sc-yellow);
   color: #141629;
 }
 

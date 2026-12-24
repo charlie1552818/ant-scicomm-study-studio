@@ -36,16 +36,16 @@ DOC_REGISTRY = [
         "authors": "匿名研究稿（新版）",
         "venue": "《科技管理研究》新版排版稿，10 页",
         "relPath": "docs/main/manuscript_latex.pdf",
-        "sourceNote": "新版重构稿：引入 Curveball 1 万次零模型、分层精确置换检验、经费—设施替代性双锚定、Kitagawa 分解、2026 年 12 月回查校正、QAP 错配检验与随机证伪。",
+        "sourceNote": "新版定稿：全部保留术语均由本地 10 篇文献 15 张黄色高亮截图作证，涵盖 Curveball 1 万次零模型、分组精确重排检验、经费资助与专用设施相互替代、地区差距拆解、2026 年 12 月回查校正与载体相近度检验。",
     },
     {
         "docCode": "M_REPORT",
         "group": "manuscript",
         "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版高亮佐证报告）",
         "authors": "匿名研究报告（新版）",
-        "venue": "带 10 篇原件高亮佐证研究报告，22 页",
+        "venue": "带 10 篇原件 15 张高亮佐证研究报告，24 页",
         "relPath": "docs/main/manuscript_report.pdf",
-        "sourceNote": "新版同源佐证报告，含全部 10 篇本地核心文献（含新增 Latour 1990、Strona 2014、Neal 2022）逐段高亮截图与高清四图。",
+        "sourceNote": "新版同源佐证报告，嵌入全部 10 篇本地核心文献的 15 张原文黄色高亮截图（含 3 张新增术语依据图）与 4 幅 600-DPI 高清分析图。",
     },
     {
         "docCode": "R01",
@@ -203,16 +203,16 @@ DOC_REGISTRY = [
 ]
 
 SOURCE_FILES_META = [
-    ("build/r/02_network_analysis.R", "r", "R (igraph) 基础网络独立复核脚本", [11]),
-    ("build/r/03_translation_synergy_analysis.R", "r", "第 3–4 节统计检验、Curveball 零模型与协同网络唯一计算脚本", [11]),
-    ("build/r/04_generate_figures.R", "r", "图 1 至图 4 高清 600-DPI 绘图脚本", [12]),
-    ("build/python/06_verify_section34.py", "python", "零图库纯 NumPy/SciPy 跨平台独立复核脚本", [12]),
-    ("build/python/01_build_and_analyze_ant_data.py", "python", "46 项编码主表、五维文本分析与主网络构建脚本", [13]),
-    ("build/python/manuscript_content.py", "python", "三稿同源正文信源与启动断言模块（零手工录入）", [13]),
-    ("build/python/manuscript_refs_and_tables.py", "python", "10 篇本地文献注册表与全部三线表动态生成模块", [13]),
-    ("build/python/04_build_latex_and_word.py", "python", "期刊 LaTeX 与单栏 Word 同源排版及规范守门脚本", [13]),
-    ("build/python/05_build_highlighted_report.py", "python", "高亮佐证研究报告自动分节组装脚本", [13]),
-    ("build/python/05a_crop_evidence_and_terms.py", "python", "本地文献 PDF 原文黄色高亮防断字裁切引擎", [13]),
+    ("build/r/02_network_analysis.R", "r", "R (igraph) 基础网络独立复核脚本", [12]),
+    ("build/r/03_translation_synergy_analysis.R", "r", "第 3–4 节统计检验、Curveball 零模型与协同网络唯一计算脚本", [12]),
+    ("build/r/04_generate_figures.R", "r", "图 1 至图 4 高清 600-DPI 绘图脚本", [13]),
+    ("build/python/06_verify_section34.py", "python", "独立纯 NumPy/SciPy 跨平台复核脚本", [13]),
+    ("build/python/01_build_and_analyze_ant_data.py", "python", "46 项编码主表、五维文本分析与主网络构建脚本", [14]),
+    ("build/python/manuscript_content.py", "python", "三稿同源正文信源与启动断言模块", [14]),
+    ("build/python/manuscript_refs_and_tables.py", "python", "10 篇本地文献注册表与全部三线表动态生成模块", [14]),
+    ("build/python/04_build_latex_and_word.py", "python", "期刊 LaTeX 与单栏 Word 同源排版及规范检查脚本", [14]),
+    ("build/python/05_build_highlighted_report.py", "python", "高亮佐证研究报告自动分节组装脚本", [14]),
+    ("build/python/05a_crop_evidence_and_terms.py", "python", "本地文献 PDF 原文黄色高亮防断字裁切引擎", [14]),
     ("build/latex/journal/manuscript_journal.tex", "latex", "新版《科技管理研究》XeLaTeX 完整源文件", [1, 2, 3, 4, 5, 6, 7]),
 ]
 
@@ -462,35 +462,40 @@ def main():
     from q_revised_part1 import REVISED_PAPERS_PART1, REVISED_QUESTIONS_PART1, SENT_BY_ID
     from q_revised_part2 import REVISED_PAPERS_PART2, REVISED_QUESTIONS_PART2
     from q_tables_figures import TABLE_FIGURE_PAPERS, TABLE_FIGURE_QUESTIONS, REVISED_PROOF_CHAINS
+    from q_evidence_figures import EVIDENCE_FIGURE_PAPERS, EVIDENCE_FIGURE_QUESTIONS
     from q_source_code import CODE_PAPERS, CODE_QUESTIONS
     from q_references import REFERENCE_PAPERS, REFERENCE_QUESTIONS
     from q_new_references import NEW_REFERENCE_PAPERS, NEW_REFERENCE_QUESTIONS
     from q_lectures import LECTURE_PAPERS, LECTURE_QUESTIONS
 
-    # Remap existing R01-R07 (8..14 -> 14..20) and L01-L03 (15..17 -> 24..26) cleanly
-    ref_old_papers, ref_old_qs = remap_paper_ids(REFERENCE_PAPERS, REFERENCE_QUESTIONS, +6)
-    lec_papers, lec_qs = remap_paper_ids(LECTURE_PAPERS, LECTURE_QUESTIONS, +9)
+    # Remap C01-C03 (11..13 -> 12..14), R01-R07 (8..14 -> 15..21), R08-R10 (21..23 -> 22..24), L01-L03 (15..17 -> 25..27)
+    code_papers, code_qs = remap_paper_ids(CODE_PAPERS, CODE_QUESTIONS, +1)
+    ref_old_papers, ref_old_qs = remap_paper_ids(REFERENCE_PAPERS, REFERENCE_QUESTIONS, +7)
+    ref_new_papers, ref_new_qs = remap_paper_ids(NEW_REFERENCE_PAPERS, NEW_REFERENCE_QUESTIONS, +1)
+    lec_papers, lec_qs = remap_paper_ids(LECTURE_PAPERS, LECTURE_QUESTIONS, +10)
 
     all_papers_spec = (
         REVISED_PAPERS_PART1
         + REVISED_PAPERS_PART2
         + TABLE_FIGURE_PAPERS
-        + CODE_PAPERS
+        + EVIDENCE_FIGURE_PAPERS
+        + code_papers
         + ref_old_papers
-        + NEW_REFERENCE_PAPERS
+        + ref_new_papers
         + lec_papers
     )
     all_questions_spec = (
         REVISED_QUESTIONS_PART1
         + REVISED_QUESTIONS_PART2
         + TABLE_FIGURE_QUESTIONS
-        + CODE_QUESTIONS
+        + EVIDENCE_FIGURE_QUESTIONS
+        + code_qs
         + ref_old_qs
-        + NEW_REFERENCE_QUESTIONS
+        + ref_new_qs
         + lec_qs
     )
 
-    # Assert contiguous unique paper IDs 1..26
+    # Assert contiguous unique paper IDs 1..27
     pids = [p["id"] for p in all_papers_spec]
     assert pids == list(range(1, len(all_papers_spec) + 1)), f"Non-contiguous paper IDs: {pids}"
 
@@ -745,6 +750,14 @@ def main():
         type_counts[q["type"]] = type_counts.get(q["type"], 0) + 1
 
     stim_files = list(STIMULI_DIR.glob("*.png"))
+    used_stim_names = {
+        pathlib.Path(simg["imageUrl"]).name
+        for q in built_questions
+        for simg in q.get("stemImages", [])
+    }
+    missing_from_questions = sorted({f.name for f in stim_files} - used_stim_names)
+    assert not missing_from_questions, f"Stimulus PNGs not assigned to any question: {missing_from_questions}"
+
     dataset = {
         "summary": {
             "sourceTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径",

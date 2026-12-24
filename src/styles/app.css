@@ -3204,25 +3204,26 @@ html.theme-switching *::after {
   position: fixed;
   left: -10000px;
   top: 0;
-  width: 760px;
+  width: 860px;
   pointer-events: none;
   z-index: -1;
 }
 
 .q-shot-sheet {
-  width: 760px;
+  width: 860px;
   padding: var(--space-5);
   background: var(--color-canvas);
   color: var(--color-text);
-  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.65;
 }
 
 .q-shot-card {
   background: var(--color-surface);
   color: var(--color-text);
-  border: 2px solid var(--color-border-strong);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-card);
+  box-shadow: var(--frame-shadow-sm);
   padding: var(--space-5);
   display: flex;
   flex-direction: column;
@@ -3271,12 +3272,20 @@ html.theme-switching *::after {
   background: var(--color-canvas);
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-chip);
+  border-radius: 0px;
+}
+
+.q-shot-card__stem-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
 }
 
 .q-shot-card__title {
   margin: 0;
-  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: var(--text-16);
   font-weight: 700;
   line-height: 1.45;
@@ -3286,6 +3295,26 @@ html.theme-switching *::after {
 .q-shot-card__stem {
   font-size: var(--text-14);
   color: var(--color-text);
+}
+
+.q-shot-card__loc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--color-border);
+}
+
+.q-shot-card__loc {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-3);
+  border: 1px solid var(--color-gold-border);
+  background: var(--color-gold-soft);
+  color: var(--color-gold-ink);
+  font-size: var(--text-12);
+  font-weight: 700;
 }
 
 .q-shot-card__options {
@@ -3300,7 +3329,7 @@ html.theme-switching *::after {
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-chip);
+  border-radius: 0px;
   background: var(--color-surface);
   color: var(--color-text);
 }
@@ -3320,7 +3349,7 @@ html.theme-switching *::after {
   height: 26px;
   flex-shrink: 0;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-chip);
+  border-radius: 0px;
   background: var(--color-canvas);
   color: var(--color-text);
   font-size: var(--text-12);
@@ -3344,7 +3373,7 @@ html.theme-switching *::after {
   flex-shrink: 0;
   padding: 2px var(--space-2);
   border: 1px solid var(--color-accent);
-  border-radius: var(--radius-chip);
+  border-radius: 0px;
   background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-12);
@@ -3356,10 +3385,53 @@ html.theme-switching *::after {
   background: var(--color-gold-soft);
   color: var(--color-text);
   border: 1px solid var(--color-gold-border);
-  border-radius: var(--radius-chip);
+  border-radius: 0px;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+.wrong-redo-banner {
+  padding: var(--space-4);
+  border: 1px solid var(--color-error-border);
+  background: var(--color-error-soft);
+  color: var(--color-text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.wrong-redo-banner__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.wrong-redo-banner__title {
+  margin: 0;
+  font-size: var(--text-15);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.wrong-redo-banner__sub {
+  margin: 0;
+  font-size: var(--text-13);
+  color: var(--color-text-2);
+}
+
+.wrong-redo-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.kpi-card__action {
+  margin-top: var(--space-1);
+  align-self: flex-start;
 }
 
 .q-shot-card__answer-head {

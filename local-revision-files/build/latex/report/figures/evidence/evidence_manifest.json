@@ -39,9 +39,24 @@
     "page": 7,
     "pdf": "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf"
   },
+  "ev_neal2022_density": {
+    "png": "ev_neal2022_density.png",
+    "page": 6,
+    "pdf": "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf"
+  },
+  "ev_neal2022_comp": {
+    "png": "ev_neal2022_comp.png",
+    "page": 11,
+    "pdf": "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf"
+  },
   "ev_strona2014": {
     "png": "ev_strona2014.png",
     "page": 1,
+    "pdf": "core/16_STRONA_Fast_unbiased_procedure_randomize_binary_matrices_Nature_Communications_2014.pdf"
+  },
+  "ev_strona2014_mod": {
+    "png": "ev_strona2014_mod.png",
+    "page": 2,
     "pdf": "core/16_STRONA_Fast_unbiased_procedure_randomize_binary_matrices_Nature_Communications_2014.pdf"
   },
   "ev_aka2025_tr": {

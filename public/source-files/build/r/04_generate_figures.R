@@ -140,7 +140,7 @@ full_lab <- setNames(paste(cf$code, cf$name), cf$code)
 fig2a <- ggplot(cp, aes(c, r)) + geom_tile(aes(fill = z), colour = "white", linewidth = .5) +
   geom_text(aes(label = obs, colour = abs(z) > 2.6), size = PT(7), family = FAM) +
   scale_colour_manual(values = c("TRUE" = "white", "FALSE" = INK), guide = "none") +
-  scale_fill_gradient2(low = "#2F6DB3", mid = "#F7F7F7", high = "#C2502C", midpoint = 0, limits = c(-4, 4), breaks = c(-4, -2, 0, 2, 4), name = "相对随机期望的标准化偏差") +
+  scale_fill_gradient2(low = "#2F6DB3", mid = "#F7F7F7", high = "#C2502C", midpoint = 0, limits = c(-4, 4), breaks = c(-4, -2, 0, 2, 4), name = "相对随机期望的偏离倍数") +
   scale_x_discrete(position = "bottom", drop = TRUE) + scale_y_discrete(labels = full_lab, drop = TRUE) +
   facet_grid(fr ~ fc, scales = "free", space = "free") + labs(x = NULL, y = NULL) + th +
   theme(panel.grid.major = element_blank(), panel.spacing = unit(1.1, "mm"), strip.text.x = element_text(size = 7, margin = margin(b = 1)), strip.text.y = element_blank(),
@@ -237,27 +237,27 @@ fig3b <- ggplot(cc, aes(px, diff)) + annotate("segment", x = -4, xend = 74, y = 
 fig3 <- fig3a + fig3b + plot_layout(widths = c(1.62, 1)) + plot_annotation(tag_levels = "a")
 save_fig(fig3, "fig3_synergy_network.png", 95)
 
-# ------------------------------------------------------------------ 图4 经费与设施的替代性锚定
+# ------------------------------------------------------------------ 图4 经费资助与专用设施的相互替代作用
 ag <- rs("anchor_groups.csv"); lbl <- c("无锚" = "经费与设施皆无", "仅经费" = "仅有经费资助", "仅设施" = "仅有设施场景", "双锚" = "经费与设施兼有")
 ag$lab <- factor(lbl[ag$group], rev(lbl[ag$group])); ag$hit <- ag$group != "无锚"
 fig4a <- ggplot(ag, aes(y = lab, colour = hit)) + geom_linerange(aes(xmin = lo, xmax = hi), linewidth = .7) + geom_point(aes(x = pct), size = 2.2) +
   geom_text(aes(x = 109, label = sprintf("%d/%d", multi, n)), hjust = 0, size = PT(7), family = FAM) + scale_colour_manual(values = c("TRUE" = ACC, "FALSE" = "#5C5C5C"), guide = "none") +
   scale_x_continuous(limits = c(0, 140), breaks = seq(0, 100, 25), expand = c(.01, 0)) + labs(x = "跨年开展的项目占比/%", y = NULL) + th + theme(panel.grid.major.y = element_blank())
 ar <- rs("anchor_region.csv")
-al <- rbind(data.frame(region = ar$region, k = ifelse(ar$anchor == 1, "有锚跨年", "无锚跨年"), n = ar$multi), data.frame(region = ar$region, k = ifelse(ar$anchor == 1, "有锚单年", "无锚单年"), n = ar$n - ar$multi))
-lv <- c("有锚跨年", "有锚单年", "无锚跨年", "无锚单年"); al$k <- factor(al$k, rev(lv)); al$region <- factor(al$region, c("澳门", "香港", "广东"))
+al <- rbind(data.frame(region = ar$region, k = ifelse(ar$anchor == 1, "有依托跨年", "无依托跨年"), n = ar$multi), data.frame(region = ar$region, k = ifelse(ar$anchor == 1, "有依托单年", "无依托单年"), n = ar$n - ar$multi))
+lv <- c("有依托跨年", "有依托单年", "无依托跨年", "无依托单年"); al$k <- factor(al$k, rev(lv)); al$region <- factor(al$region, c("澳门", "香港", "广东"))
 fig4b <- ggplot(subset(al, n > 0), aes(n, region, fill = k)) + geom_col(width = .62, colour = "white", linewidth = .3) +
   geom_text(aes(label = n, colour = k), position = position_stack(vjust = .5), size = PT(7), family = FAM, show.legend = FALSE) +
-  scale_fill_manual(values = c("有锚跨年" = ACC, "有锚单年" = "#EBB5AE", "无锚跨年" = "#5C5C5C", "无锚单年" = "#D5D5D5"), breaks = lv, name = NULL) +
-  scale_colour_manual(values = c("有锚跨年" = "white", "有锚单年" = INK, "无锚跨年" = "white", "无锚单年" = INK)) +
+  scale_fill_manual(values = c("有依托跨年" = ACC, "有依托单年" = "#EBB5AE", "无依托跨年" = "#5C5C5C", "无依托单年" = "#D5D5D5"), breaks = lv, name = NULL) +
+  scale_colour_manual(values = c("有依托跨年" = "white", "有依托单年" = INK, "无依托跨年" = "white", "无依托单年" = INK)) +
   scale_x_continuous(expand = expansion(c(0, .03)), breaks = seq(0, 20, 5)) + labs(x = "项目数", y = NULL) + th + theme(panel.grid.major.y = element_blank(), legend.position = "top", legend.justification = "left") + guides(fill = guide_legend(nrow = 2, byrow = TRUE))
 se <- rs("anchor_sensitivity.csv"); stopifnot(nrow(se) == 7)
 se$lab <- c("仅看经费资助", "仅看设施场景", "经费或设施", "设施仅取N05、N06", "设施仅取N05至N07", "设施另计N08", "校正前编码"); se$lab <- factor(se$lab, rev(se$lab)); se$grp <- c(1, 1, 2, 3, 3, 3, 3)
-sl <- rbind(data.frame(lab = se$lab, x = 100 * se$k1 / se$n1, g = "有锚", grp = se$grp), data.frame(lab = se$lab, x = 100 * se$k0 / se$n0, g = "无锚", grp = se$grp))
+sl <- rbind(data.frame(lab = se$lab, x = 100 * se$k1 / se$n1, g = "有依托", grp = se$grp), data.frame(lab = se$lab, x = 100 * se$k0 / se$n0, g = "无依托", grp = se$grp))
 fig4c <- ggplot(se, aes(y = lab)) + geom_segment(aes(x = 100 * k0 / n0, xend = 100 * k1 / n1, yend = lab), linewidth = .5, colour = PALE) +
   geom_point(data = sl, aes(x = x, colour = g, shape = g), size = 2, fill = "white", stroke = .7) + geom_text(aes(x = 94, label = pf(strat), fontface = ifelse(grp == 2, "bold", "plain")), hjust = 0, size = PT(7), family = FAM) +
   facet_grid(grp ~ ., scales = "free_y", space = "free_y") +
-  scale_colour_manual(values = c("有锚" = ACC, "无锚" = "#5C5C5C"), breaks = c("有锚", "无锚"), name = NULL) + scale_shape_manual(values = c("有锚" = 19, "无锚" = 21), breaks = c("有锚", "无锚"), name = NULL) +
+  scale_colour_manual(values = c("有依托" = ACC, "无依托" = "#5C5C5C"), breaks = c("有依托", "无依托"), name = NULL) + scale_shape_manual(values = c("有依托" = 19, "无依托" = 21), breaks = c("有依托", "无依托"), name = NULL) +
   scale_x_continuous(limits = c(-4, 142), breaks = seq(0, 75, 25), expand = c(0, 0)) + labs(x = "跨年开展的项目占比/%", y = NULL) + th + theme(panel.grid.major.y = element_blank(), legend.position = "top", legend.justification = "left", strip.text.y = element_blank(), panel.spacing = unit(1.4, "mm"))
 fig4 <- fig4a + fig4b + fig4c + plot_layout(widths = c(1, .82, 1)) + plot_annotation(tag_levels = "a")
 save_fig(fig4, "fig4_double_anchor.png", 58)

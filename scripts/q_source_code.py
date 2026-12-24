@@ -580,7 +580,7 @@ C03_SPECS = [
     ),
     # --- manuscript_content.py (4 Qs) ---
     (
-        "build/python/manuscript_content.py", 18, 24, [19, 20, 21],
+        "build/python/manuscript_content.py", 15, 22, [17, 18, 19],
         "三稿零手工录入架构：正文模块直接读取 R 计算输出 JSON 与 CSV", "数据驱动写作", "基础",
         "`manuscript_content.py` 头部声明第 3、4 节与图表中的全部数值均由 `03_translation_synergy_analysis.R` 产出，不在正文中手敲数字。空缺处加载统计主文件的代码为：",
         "R = json.loads((_S34 / \"results_section34.json\").read_text(encoding=\"utf-8\"))",
@@ -679,24 +679,24 @@ C03_SPECS = [
         "使用正后行断言 `(?<=[。；])` 保留句末标点并定位包含 `@key` 的完整子句，再清除 `[@...]` 标记形成干净引文图注。",
     ),
     (
-        "build/python/05_build_highlighted_report.py", 98, 111, [99, 100, 106],
-        "同一文献跨章节支撑不同论点时的分节截图映射表", "分节佐证映射", "核心",
-        "同一篇原典在引言与第 3 节转译机制中可能对应不同页码段落。`05_build_highlighted_report.py` 定义了字典 `EVID_BY_SECTION`，优先按 `(sec_label, k)` 查找专用高亮截图键，空缺处覆盖了哪两篇经典文献在转译机制部分的专用截图：",
-        "(\"转译机制部分\", \"callon1986\"): \"ev_callon1986_tr\"",
-        ["(\"引言\", \"li2024\"): \"ev_li2024_intro\"", "(\"协同特征部分\", \"latour1990\"): \"ev_latour1990_p14\"", "(\"研究设计与方法部分\", \"strona2014\"): \"ev_strona2014_p4\""],
-        "在转译机制部分自动把 `callon1986` 映射到第 7 页转译定义截图 `ev_callon1986_tr`、把 `aka2025` 映射到第 2 页转译机制截图 `ev_aka2025_tr`，做到论点与原页一一精准对应。",
+        "build/python/05_build_highlighted_report.py", 98, 121, [99, 108, 114],
+        "同一文献按术语与语境精确匹配不同高亮截图的解析函数", "分节佐证映射", "核心",
+        "同一篇原典在引言、方法与第 3–4 节支撑不同术语与论点（如 `neal2022` 同时支撑二部投影、高网络密度与连通分支）。`05_build_highlighted_report.py` 定义了 `resolve_evid_key()` 按段落语境自动分流对应的高亮截图，空缺处当段落出现“高网络密度”或“高密度”时返回哪张截图键：",
+        "return \"ev_neal2022_density\"",
+        ["return \"ev_neal2022\"", "return \"ev_neal2022_comp\"", "return \"ev_strona2014_mod\""],
+        "`resolve_evid_key()` 确保 10 篇本地核心文献的 15 张高亮截图精准一一嵌入报告对应段落，且脚本末尾断言全部 15 张无一遗漏。",
     ),
     # --- 05a_crop_evidence_and_terms.py (3 Qs) ---
     (
-        "build/python/05a_crop_evidence_and_terms.py", 29, 47, [29, 43, 45],
+        "build/python/05a_crop_evidence_and_terms.py", 50, 68, [56, 65],
         "多模式高亮裁切规范 `EVIDENCE_SPEC` 对文字层与纯扫描 PDF 的统一支持", "高亮裁切源码", "核心",
-        "`05a_crop_evidence_and_terms.py` 的 `EVIDENCE_SPEC` 针对三类 PDF 提供精细裁切：普通中文检索、英文文字层精确定位 `clip + phrases`（如 `ev_neal2022`、`ev_strona2014`）以及无文字层扫描件按页面比例指定的 `scan_page + rows`。空缺处采用 `scan_page + rows` 的两篇原典截图键为：",
+        "`05a_crop_evidence_and_terms.py` 的 `EVIDENCE_SPEC` 针对三类 PDF 提供精细裁切：普通中文检索、英文文字层精确定位 `clip + phrases`（覆盖 `ev_neal2022*`、`ev_strona2014*`、`ev_aka2025_tr`）以及无文字层扫描件按页面比例指定的 `scan_page + rows`。空缺处采用 `scan_page + rows` 的两篇原典截图键之一为：",
         "\"ev_latour1990\"",
         ["\"ev_strona2014\"", "\"ev_neal2022\"", "\"ev_aka2025_tr\""],
         "`ev_callon1986_tr`（扫描第 7 页）与 `ev_latour1990`（扫描第 1 页）均无内嵌文字层，因此通过页面比例坐标精确绘出多行黄色高亮带。",
     ),
     (
-        "build/python/05a_crop_evidence_and_terms.py", 64, 75, [73, 74],
+        "build/python/05a_crop_evidence_and_terms.py", 85, 97, [94, 95],
         "半透明黄色高亮叠加而不遮挡原文黑色文字的合成方式", "图像合成", "基础",
         "`apply_pil_yellow_highlights()` 在独立透明 `RGBA` 图层上为合并后的同行矩形填充半透明黄色 `(255, 236, 40, 115)`，空缺处将该高亮层与原稿页面图像安全合成的 PIL 函数为：",
         "Image.alpha_composite(base, overlay).convert(\"RGB\")",
@@ -704,7 +704,7 @@ C03_SPECS = [
         "`Image.alpha_composite` 按 alpha 通道正确混合半透明荧光笔效果，既清晰标出引句又保持原文黑色字迹 100% 锐利可读。",
     ),
     (
-        "build/python/05a_crop_evidence_and_terms.py", 100, 139, [104, 128, 134],
+        "build/python/05a_crop_evidence_and_terms.py", 120, 160, [148, 152, 156],
         "防止裁切边缘出现“半行断字”的文本行边界对齐算法", "防断字算法", "进阶",
         "`snap_clip_to_lines()` 通过 `page.get_text('dict')` 提取页面全部文本行纵坐标 `(ly0, ly1)`，并将上下裁切边界 `y0`、`y1` 自动挪至相邻两行之间的行距中点，空缺处计算上边界中点的表达式为：",
         "y0 = (prev_bot + next_top) / 2.0",

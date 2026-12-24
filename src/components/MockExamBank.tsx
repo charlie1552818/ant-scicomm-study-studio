@@ -54,6 +54,7 @@ import { computeNextSrsDue, createEmptyPracticeState } from '../utils/storage';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
 import {
   copyQuestionImageToClipboard,
+  downloadQuestionImage,
   type SnapshotOptionItem,
 } from '../utils/captureQuestionImage';
 import { RichMathMarkdown } from './RichMathMarkdown';
@@ -94,7 +95,7 @@ const QUESTION_TYPES: QuestionType[] = [
 
 const CUSTOM_BUCKETS: Array<{ id: CustomBucket; label: string; desc: string }> = [
   { id: 'v_text', label: '新版论文逐句挖空 (V01-V07 · 146句)', desc: '摘要至附录 A 全文逐句覆盖' },
-  { id: 'v_visual', label: '图表素材与第 5 章诊断 (V08-V10)', desc: '6 张表图、4 幅高清图与开放诊断' },
+  { id: 'v_visual', label: '图表、证据图与第 5 章诊断 (V08-V11)', desc: '6 张表图、4 幅高清图、15 张文献证据图与开放诊断' },
   { id: 'code', label: '全部 10 份本地源码 (C01-C03)', desc: 'R 统计绘图与 Python 复核管线' },
   { id: 'refs', label: '全部 10 篇核心文献 (R01-R10)', desc: '含 Latour、Strona 与 Neal 新增原典' },
   { id: 'lectures', label: '公开讲义与原典 (L01-L03)', desc: 'Law、Easley、Latora、Newman、Blondel' },
@@ -176,7 +177,7 @@ function downloadTextFile(filename: string, content: string, mime = 'text/markdo
 
 function questionMatchesBucket(q: StudyQuestion, bucket: CustomBucket): boolean {
   if (bucket === 'v_text') return ['V01', 'V02', 'V03', 'V04', 'V05', 'V06', 'V07'].includes(q.paperCode);
-  if (bucket === 'v_visual') return ['V08', 'V09', 'V10'].includes(q.paperCode);
+  if (bucket === 'v_visual') return ['V08', 'V09', 'V10', 'V11'].includes(q.paperCode);
   if (bucket === 'code') return q.paperCode.startsWith('C');
   if (bucket === 'refs') return q.paperCode.startsWith('R');
   return q.paperCode.startsWith('L');
@@ -423,6 +424,8 @@ export function MockExamBank({
       options: SnapshotOptionItem[],
       paperLabel?: string,
       positionLabel?: string,
+      roundLabel?: string,
+      orderLabel?: string,
     ) => {
       if (capturingId) return;
       setCapturingId(q.id);
@@ -434,6 +437,8 @@ export function MockExamBank({
           draftText: practice.selfDrafts[q.id] || '',
           paperLabel,
           positionLabel,
+          roundLabel,
+          orderLabel,
         });
         setCopiedShotId(q.id);
         if (shotFeedbackTimerRef.current) {
@@ -449,6 +454,38 @@ export function MockExamBank({
         }
       } catch {
         showToast('题图生成失败，请稍后重试');
+      } finally {
+        setCapturingId((prev) => (prev === q.id ? null : prev));
+      }
+    },
+    [capturingId, practice.selectedOptions, practice.selfDrafts, showToast],
+  );
+
+  const handleDownloadQuestionShot = useCallback(
+    async (
+      q: StudyQuestion,
+      options: SnapshotOptionItem[],
+      paperLabel?: string,
+      positionLabel?: string,
+      roundLabel?: string,
+      orderLabel?: string,
+    ) => {
+      if (capturingId) return;
+      setCapturingId(q.id);
+      try {
+        await downloadQuestionImage({
+          question: q,
+          options,
+          selectedOriginalKeys: practice.selectedOptions[q.id] || [],
+          draftText: practice.selfDrafts[q.id] || '',
+          paperLabel,
+          positionLabel,
+          roundLabel,
+          orderLabel,
+        });
+        showToast(`已保存 ${q.id} 题目与我的作答 PNG，不含解析`);
+      } catch {
+        showToast('题图下载失败，请稍后重试');
       } finally {
         setCapturingId((prev) => (prev === q.id ? null : prev));
       }
@@ -1208,14 +1245,48 @@ export function MockExamBank({
   }, [activeQuestions, currentRound, rawDeck.deckKey, timerDurationMin, onChangePractice, showToast]);
 
   const handleLaunchDrill = useCallback(
-    (ids: string[], title: string, fromBrowse = false) => {
+    (
+      ids: string[],
+      title: string,
+      fromBrowse = false,
+      opts?: { resetForRedo?: boolean; shuffleOrder?: boolean },
+    ) => {
       if (ids.length === 0) {
         showToast('目标集合暂无题目');
         return;
       }
+      const orderedIds = opts?.shuffleOrder ? shuffleArray(ids) : [...ids];
+      if (opts?.resetForRedo) {
+        onChangePractice((prev) => {
+          const nextSel = { ...prev.selectedOptions };
+          const nextSub = { ...prev.submittedKeys };
+          const nextDone = { ...prev.doneKeys };
+          const nextRating = { ...prev.selfRatings };
+          for (const id of orderedIds) {
+            delete nextSel[id];
+            delete nextSub[id];
+            delete nextDone[id];
+            delete nextRating[id];
+          }
+          return {
+            ...prev,
+            selectedOptions: nextSel,
+            submittedKeys: nextSub,
+            doneKeys: nextDone,
+            selfRatings: nextRating,
+          };
+        });
+        setRetryNonceMap((prev) => {
+          const next = { ...prev };
+          for (const id of orderedIds) {
+            next[id] = (next[id] ?? 0) + 1;
+          }
+          return next;
+        });
+      }
       const nextSid = customSessionId + 1;
       setCustomSessionId(nextSid);
-      setCustomSessionIds(ids);
+      setCustomSessionIds(orderedIds);
       setCustomSessionTitle(title);
       setTypeFilter('ALL');
       setBrowseReturnActive(fromBrowse);
@@ -1223,11 +1294,30 @@ export function MockExamBank({
       setCurIndex(0);
       setLastSubmission(null);
       setShowAnswerMap({});
+      if (opts?.resetForRedo) {
+        showToast(`已清空 ${orderedIds.length} 道错题的旧作答，开始错题重做`);
+      }
       window.setTimeout(() => {
         quizAreaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
     },
-    [customSessionId, showToast],
+    [customSessionId, onChangePractice, showToast],
+  );
+
+  const handleStartWrongRedo = useCallback(
+    (shuffleOrder = false) => {
+      if (wrongQuestions.length === 0) {
+        showToast('错题本当前为空，暂无需要重做的错题');
+        return;
+      }
+      handleLaunchDrill(
+        wrongQuestions.map((q) => q.id),
+        `${shuffleOrder ? '乱序' : ''}错题重做 (${wrongQuestions.length} 题)`,
+        false,
+        { resetForRedo: true, shuffleOrder },
+      );
+    },
+    [wrongQuestions, handleLaunchDrill, showToast],
   );
 
   const handleGenerateCustomQuiz = () => {
@@ -1589,6 +1679,20 @@ export function MockExamBank({
             <span>{mode === 'exam' ? '整卷交卷并计分' : '结算并记入历次正确率'}</span>
           </button>
 
+          {tab === 'wrong' && wrongQuestions.length > 0 && (
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm btn--full"
+              onClick={() => {
+                handleStartWrongRedo(false);
+                onSelectCell?.();
+              }}
+            >
+              <RotateCcw size={13} aria-hidden="true" />
+              <span>一键清空并重做全部错题 ({wrongQuestions.length} 题)</span>
+            </button>
+          )}
+
           {tab !== 'wrong' && deckWrongQuestions.length > 0 && (
             <button
               type="button"
@@ -1596,7 +1700,9 @@ export function MockExamBank({
               onClick={() => {
                 handleLaunchDrill(
                   deckWrongQuestions.map((q) => q.id),
-                  `错题专练 · ${rawDeck.paperCode} (${deckWrongQuestions.length} 题)`,
+                  `错题重做 · ${rawDeck.paperCode} (${deckWrongQuestions.length} 题)`,
+                  false,
+                  { resetForRedo: true },
                 );
                 onSelectCell?.();
               }}
@@ -1675,6 +1781,16 @@ export function MockExamBank({
           <span className="kpi-card__sub">
             SRS 到期 {srsDueQuestions.length} 题 / 收藏 {bookmarkedQuestions.length} 题
           </span>
+          {wrongQuestions.length > 0 && (
+            <button
+              type="button"
+              className="btn btn--secondary btn--xs kpi-card__action"
+              onClick={() => handleStartWrongRedo(false)}
+            >
+              <RotateCcw size={12} aria-hidden="true" />
+              <span>立即错题重做</span>
+            </button>
+          )}
         </div>
         <div className="kpi-card">
           <span className="kpi-card__label">可打开溯源原件与源码</span>
@@ -1821,7 +1937,9 @@ export function MockExamBank({
                                 onClick={() =>
                                   handleLaunchDrill(
                                     sub.wrongQuestionIds,
-                                    `错题回炉 · ${sub.paperCode} 第 ${sub.round || 1} 轮`,
+                                    `错题重做 · ${sub.paperCode} 第 ${sub.round || 1} 轮`,
+                                    false,
+                                    { resetForRedo: true },
                                   )
                                 }
                               >
@@ -1949,6 +2067,18 @@ export function MockExamBank({
                 继续 {practice.lastResume.paperCode} 第 {practice.lastResume.questionIdx + 1} 题
               </button>
             )}
+
+          {wrongQuestions.length > 0 && (
+            <button
+              type="button"
+              className="btn btn--primary btn--sm"
+              onClick={() => handleStartWrongRedo(false)}
+              title="清空全部错题旧作答并逐题重新作答"
+            >
+              <RotateCcw size={14} aria-hidden="true" />
+              <span>错题重做 ({wrongQuestions.length})</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -2356,13 +2486,55 @@ export function MockExamBank({
                 onClick={() =>
                   handleLaunchDrill(
                     lastSubmission.wrongQuestionIds,
-                    `消灭错题 · ${lastSubmission.paperCode} (${lastSubmission.wrongQuestionIds.length} 题)`,
+                    `错题重做 · ${lastSubmission.paperCode} (${lastSubmission.wrongQuestionIds.length} 题)`,
+                    false,
+                    { resetForRedo: true },
                   )
                 }
               >
                 重刷 {lastSubmission.wrongQuestionIds.length} 道错题
               </button>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* Mode C: Dedicated Wrong-Question Redo Bar */}
+      {tab === 'wrong' && wrongQuestions.length > 0 && (
+        <section className="panel wrong-redo-banner" aria-label="错题重做控制栏">
+          <div className="wrong-redo-banner__info">
+            <h3 className="wrong-redo-banner__title">
+              错题本重做模式 · 当前共 {wrongQuestions.length} 道错题
+            </h3>
+            <p className="wrong-redo-banner__sub">
+              下方错题默认保留上次判分状态供复查；点击右侧按钮可一键清空旧作答进入逐题重做，答对后自动移出错题本。
+            </p>
+          </div>
+          <div className="wrong-redo-banner__actions">
+            <button
+              type="button"
+              className="btn btn--primary btn--sm"
+              onClick={() => handleStartWrongRedo(false)}
+            >
+              <RotateCcw size={14} aria-hidden="true" />
+              <span>一键清空并重做全部 ({wrongQuestions.length} 题)</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              onClick={() => handleStartWrongRedo(true)}
+            >
+              <Shuffle size={14} aria-hidden="true" />
+              <span>乱序重做错题</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              onClick={handleExportWrongBook}
+            >
+              <FileDown size={14} aria-hidden="true" />
+              <span>导出错题本</span>
+            </button>
           </div>
         </section>
       )}
@@ -2483,6 +2655,12 @@ export function MockExamBank({
                                   })),
                               rawDeck.title,
                               `第 ${safeIndex + 1} / ${activeQuestions.length} 题`,
+                              `第 ${currentRound} 轮`,
+                              currentShuffled
+                                ? currentShuffled.isShuffled
+                                  ? '选项已乱序'
+                                  : '原题顺序'
+                                : undefined,
                             )
                           }
                         >
@@ -2498,6 +2676,39 @@ export function MockExamBank({
                                 ? '已复制题图'
                                 : '复制题图'}
                           </span>
+                        </button>
+                        <button
+                          type="button"
+                          className="icon-btn icon-btn--sm"
+                          disabled={capturingId !== null}
+                          aria-label="下载题图 PNG"
+                          title="将题目、选项与我的作答导出为 PNG 文件（不含解析）"
+                          onClick={() =>
+                            void handleDownloadQuestionShot(
+                              currentQ,
+                              currentShuffled
+                                ? currentShuffled.entries.map((e) => ({
+                                    displayKey: e.displayKey,
+                                    originalKey: e.originalKey,
+                                    text: e.item.text,
+                                  }))
+                                : currentQ.options.map((o) => ({
+                                    displayKey: o.key,
+                                    originalKey: o.key,
+                                    text: o.text,
+                                  })),
+                              rawDeck.title,
+                              `第 ${safeIndex + 1} / ${activeQuestions.length} 题`,
+                              `第 ${currentRound} 轮`,
+                              currentShuffled
+                                ? currentShuffled.isShuffled
+                                  ? '选项已乱序'
+                                  : '原题顺序'
+                                : undefined,
+                            )
+                          }
+                        >
+                          <Download size={14} aria-hidden="true" />
                         </button>
                         <button
                           type="button"

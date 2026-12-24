@@ -16,9 +16,11 @@ export interface QuestionSnapshotPayload {
   draftText: string;
   paperLabel?: string;
   positionLabel?: string;
+  roundLabel?: string;
+  orderLabel?: string;
 }
 
-let cachedKatexCssPromise: Promise<string> | null = null;
+let cachedPageFontsCssPromise: Promise<string> | null = null;
 
 async function fetchAsDataUrl(url: string): Promise<string | null> {
   try {
@@ -42,15 +44,16 @@ async function fetchAsDataUrl(url: string): Promise<string | null> {
   }
 }
 
-function getCachedKatexFontCss(): Promise<string> {
-  if (cachedKatexCssPromise) return cachedKatexCssPromise;
-  cachedKatexCssPromise = (async () => {
+function getCachedPageFontCss(): Promise<string> {
+  if (cachedPageFontsCssPromise) return cachedPageFontsCssPromise;
+  cachedPageFontsCssPromise = (async () => {
     const rules: Array<{
       family: string;
       weight: string;
       style: string;
       url: string;
       format: string;
+      unicodeRange: string;
     }> = [];
     const seen = new Set<string>();
 
@@ -66,13 +69,28 @@ function getCachedKatexFontCss(): Promise<string> {
         if (rule.type !== CSSRule.FONT_FACE_RULE) continue;
         const ff = rule as CSSFontFaceRule;
         const family = ff.style.getPropertyValue('font-family').trim();
-        if (!/KaTeX_/i.test(family)) continue;
+        if (!/(KaTeX_|JetBrains Mono|PingFang Web)/i.test(family)) continue;
         const weight = ff.style.getPropertyValue('font-weight').trim() || '400';
         const style = ff.style.getPropertyValue('font-style').trim() || 'normal';
-        const key = `${family}|${weight}|${style}`;
-        if (seen.has(key)) continue;
-
+        const unicodeRange = ff.style.getPropertyValue('unicode-range').trim();
         const src = ff.style.getPropertyValue('src');
+
+        const dataMatch = src.match(/url\(["']?(data:font\/[^"')]+)["']?\)/i);
+        if (dataMatch) {
+          const key = `${family}|${weight}|${style}|${unicodeRange}|data`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          rules.push({
+            family,
+            weight,
+            style,
+            url: dataMatch[1],
+            format: /woff2/i.test(dataMatch[1]) ? 'woff2' : 'woff',
+            unicodeRange,
+          });
+          continue;
+        }
+
         const woff2Match = src.match(/url\(["']?([^"')]+?\.woff2[^"')]*?)["']?\)/i);
         const woffMatch = src.match(/url\(["']?([^"')]+?\.woff(?!2)[^"')]*?)["']?\)/i);
         const ttfMatch = src.match(/url\(["']?([^"')]+?\.ttf[^"')]*?)["']?\)/i);
@@ -85,6 +103,8 @@ function getCachedKatexFontCss(): Promise<string> {
         } catch {
           continue;
         }
+        const key = `${family}|${weight}|${style}|${unicodeRange}|${absUrl}`;
+        if (seen.has(key)) continue;
         seen.add(key);
         rules.push({
           family,
@@ -92,20 +112,22 @@ function getCachedKatexFontCss(): Promise<string> {
           style,
           url: absUrl,
           format: woff2Match ? 'woff2' : woffMatch ? 'woff' : 'truetype',
+          unicodeRange,
         });
       }
     }
 
     const built = await Promise.all(
       rules.map(async (r) => {
-        const dataUrl = await fetchAsDataUrl(r.url);
+        const dataUrl = r.url.startsWith('data:') ? r.url : await fetchAsDataUrl(r.url);
         if (!dataUrl) return '';
-        return `@font-face { font-family: ${r.family}; font-style: ${r.style}; font-weight: ${r.weight}; src: url("${dataUrl}") format("${r.format}"); }`;
+        const ur = r.unicodeRange ? ` unicode-range: ${r.unicodeRange};` : '';
+        return `@font-face { font-family: ${r.family}; font-style: ${r.style}; font-weight: ${r.weight};${ur} src: url("${dataUrl}") format("${r.format}"); }`;
       }),
     );
     return built.filter(Boolean).join('\n');
   })();
-  return cachedKatexCssPromise;
+  return cachedPageFontsCssPromise;
 }
 
 function QuestionSnapshotCard({
@@ -115,6 +137,8 @@ function QuestionSnapshotCard({
   draftText,
   paperLabel,
   positionLabel,
+  roundLabel,
+  orderLabel,
 }: QuestionSnapshotPayload) {
   const isObj = options.length > 0;
   const pickedDisplayKeys = options
@@ -135,7 +159,6 @@ function QuestionSnapshotCard({
             <span className={`type-badge type-badge--${question.type}`}>
               {question.type}
             </span>
-            {positionLabel && <span className="meta-chip mono">{positionLabel}</span>}
             <span className="meta-chip">{question.moduleTag}</span>
             <span className="meta-chip mono">{question.sectionTag}</span>
             <span className={`diff-badge diff-badge--${question.difficulty}`}>
@@ -145,10 +168,21 @@ function QuestionSnapshotCard({
         </header>
 
         <div className="q-shot-card__stem-box">
+          {(positionLabel || roundLabel || orderLabel) && (
+            <div className="q-shot-card__stem-meta">
+              <div className="q-card__badges">
+                {positionLabel && <span className="stem-pill mono">{positionLabel}</span>}
+                {roundLabel && <span className="meta-chip mono">{roundLabel}</span>}
+                {orderLabel && <span className="meta-chip">{orderLabel}</span>}
+              </div>
+            </div>
+          )}
+
           <div className="q-shot-card__title">{question.title}</div>
           <div className="q-shot-card__stem">
             <RichMathMarkdown content={question.stemMarkdown} />
           </div>
+
           {question.stemImages && question.stemImages.length > 0 && (
             <div className="q-shot-card__stimuli">
               {question.stemImages.map((simg, idx) => (
@@ -161,6 +195,17 @@ function QuestionSnapshotCard({
                   <figcaption className="q-shot-stimulus__cap">{simg.caption}</figcaption>
                 </figure>
               ))}
+            </div>
+          )}
+
+          {(question.jumpBack || question.sentenceId) && (
+            <div className="q-shot-card__loc-row">
+              {question.jumpBack && (
+                <span className="q-shot-card__loc">{question.jumpBack.label}</span>
+              )}
+              {question.sentenceId && (
+                <span className="meta-chip mono">逐句定位 {question.sentenceId}</span>
+              )}
             </div>
           )}
         </div>
@@ -257,15 +302,14 @@ export async function renderQuestionToPngBlob(
     await waitForImages(sheet);
     await nextFrame();
 
-    const hasMath = Boolean(sheet.querySelector('.katex'));
-    const katexCss = hasMath ? await getCachedKatexFontCss() : '';
+    const pageFontCss = await getCachedPageFontCss();
     const bgColor = window.getComputedStyle(sheet).backgroundColor || '#FAF6EC';
 
     const blob = await domToBlob(sheet, {
       scale: 2,
       type: 'image/png',
       backgroundColor: bgColor,
-      font: katexCss ? { cssText: katexCss } : false,
+      font: pageFontCss ? { cssText: pageFontCss } : false,
       timeout: 15000,
     });
 
@@ -323,4 +367,11 @@ export async function copyQuestionImageToClipboard(
   const blob = await blobPromise;
   triggerPngDownload(payload.question.id, blob);
   return 'downloaded';
+}
+
+export async function downloadQuestionImage(
+  payload: QuestionSnapshotPayload,
+): Promise<void> {
+  const blob = await renderQuestionToPngBlob(payload);
+  triggerPngDownload(payload.question.id, blob);
 }
