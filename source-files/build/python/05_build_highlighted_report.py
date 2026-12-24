@@ -94,18 +94,36 @@ def make_report_table(tbl, label_key):
     return "\n".join(lines)
 
 
-# 同一文献在不同章节支撑不同论点时，按章节指定对应的原文段落
-EVID_BY_SECTION = {
-    ("转译机制部分", "callon1986"): "ev_callon1986_tr",
-    ("转译机制部分", "aka2025"): "ev_aka2025_tr",
-}
+# 同一文献在不同章节或语境支撑不同术语与论点时，精确映射对应的原文高亮截图
+def resolve_evid_key(sec_label, raw_para_text, key):
+    if key == "aka2025":
+        if any(w in raw_para_text for w in ("问题呈现", "表征", "四个阶段", "利益赋予")):
+            return "ev_aka2025_tr"
+        return "ev_aka2025"
+    if key == "callon1986":
+        if sec_label in ("文献与理论部分", "转译机制部分"):
+            return "ev_callon1986_tr"
+        return "ev_callon1986_ev"
+    if key == "neal2022":
+        if "高网络密度" in raw_para_text or "高密度" in raw_para_text:
+            return "ev_neal2022_density"
+        if "最大连通子图" in raw_para_text or "连通分支" in raw_para_text:
+            return "ev_neal2022_comp"
+        return "ev_neal2022"
+    if key == "strona2014":
+        if "Curveball" in raw_para_text:
+            return "ev_strona2014"
+        return "ev_strona2014_mod"
+    return REF_DB[key].get("evid_key")
 
 
-def make_evidence_block(raw_para_text, cite_keys, evid_manifest, group_title, evid_label, sec_label=""):
+def make_evidence_block(raw_para_text, cite_keys, evid_manifest, group_title, evid_label, sec_label="", used_evids=None):
     present = []
     for k in cite_keys:
-        ek = EVID_BY_SECTION.get((sec_label, k), REF_DB[k].get("evid_key"))
-        assert ek and ek in evid_manifest, f"Missing evidence crop for: {k}"
+        ek = resolve_evid_key(sec_label, raw_para_text, k)
+        assert ek and ek in evid_manifest, f"Missing evidence crop for: {k} -> {ek}"
+        if used_evids is not None:
+            used_evids.add(ek)
         quote = extract_body_quote_for_key(raw_para_text, k)
         present.append((k, evid_manifest[ek], quote))
 
@@ -182,6 +200,7 @@ def main():
     evid_seq = 0
     fig_seq = 0
     shown_evid_keys = set()
+    used_evid_crops = set()
 
     def render_bucket(blks, sec_label_cn, is_intro=False):
         nonlocal evid_seq, fig_seq
@@ -217,7 +236,7 @@ def main():
                     grp_title = f"{sec_label_cn}第{para_idx}段引用文献原文高亮佐证"
                     lines.append(make_evidence_block(
                         blk["text"], p_keys, evid_manifest,
-                        grp_title, f"evid:grp{evid_seq}", sec_label_cn
+                        grp_title, f"evid:grp{evid_seq}", sec_label_cn, used_evids=used_evid_crops
                     ))
                     lines.append("")
             elif tp == "table":
@@ -244,6 +263,8 @@ def main():
 
     missing_evid = [k for k in cite_order if k not in shown_evid_keys]
     assert not missing_evid, f"Cited refs without body evidence figure: {missing_evid}"
+    unused_crops = sorted(set(evid_manifest.keys()) - used_evid_crops)
+    assert not unused_crops, f"Evidence crops not embedded in report: {unused_crops}"
 
     # 3. References (strictly verified original local PDFs, clean black styling)
     ref_lines = [r"\sectionsep", r"\begin{thebibliography}{" + str(len(cite_order)) + "}"]

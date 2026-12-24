@@ -173,7 +173,7 @@ ps, pch = pairs(shared.values()), pairs(cohost)
 cross = lambda q: ureg[q[0]] != ureg[q[1]]
 has_partner = np.array([int(any(h["id"] == i for h in H)) for i in ids])
 claims += [f"{has_partner.sum()}项有校外伙伴的项目共动员{len(ext)}家独立机构，其中{one_uni}家只与一所高校合作，{one_prj}家只出现在一个项目中",
-           f"{len(unis)}所高校可构成{math.comb(len(unis), 2)}个校际配对，借助共享机构相连的有{len(ps)}对，均处于同一法域；经由项目共办相连的有{len(pch)}对，其中{sum(map(cross, pch))}对跨越法域"]
+           f"{len(unis)}所高校可构成{math.comb(len(unis), 2)}个校际配对，借助共享机构相连的有{len(ps)}对，均处于同一地区；经由项目共办相连的有{len(pch)}对，其中{sum(map(cross, pch))}对跨越粤港澳地区"]
 same("共享机构配对均在同一法域", sum(map(cross, ps)), 0)
 f1, f0 = S(multi, fund) / fund.sum(), S(multi, 1 - fund) / (46 - fund.sum())
 pf = strat_p(fund, multi, strata)
@@ -187,9 +187,9 @@ same("广东唯一受资助项目", [i for i, r, f in zip(ids, region, fund) if 
 boc = sorted({h["id"] for h in H if h["actor"] in ("中国银行香港", "中国银行澳门分行")})
 hkf = (region == "香港") & (fund == 1)
 hku = (region == "香港") & (fund == 0)
-claims += [f"{len(roles) + 1}类合作角色都难以单独解释项目的延续。获得经费资助的{fund.sum()}项中有{S(multi, fund)}项跨年开展，占{pc(f1)}，其余{46 - fund.sum()}项为{pc(f0)}；按地区与学科类型分层检验，这一差距未达到显著水平，{pv(pf)}",
+claims += [f"{len(roles) + 1}类合作角色都难以单独解释项目的延续。获得经费资助的{fund.sum()}项中有{S(multi, fund)}项跨年开展，占{pc(f1)}，其余{46 - fund.sum()}项为{pc(f0)}；按地区与学科类型分组检验，这一差距未达到显著水平，{pv(pf)}",
            f"受资助项目有{hkf.sum()}项集中在香港，当地未获资助的项目同样有{pc(multi[hku].mean())}跨年开展",
-           f"{(np_ > 0).sum()}项合作项目的伙伴数与持续年数的秩相关系数为{rho[0]:.2f}，{pv(rho[1])}",
+           f"{(np_ > 0).sum()}项合作项目的伙伴数与持续年数按数值位次计算的相关系数为{rho[0]:.2f}，{pv(rho[1])}",
            f"香港{fr['香港'][1]}项中有{fr['香港'][0]}项、澳门{fr['澳门'][1]}项中有{fr['澳门'][0]}项获得资助", f"广东{fr['广东'][1]}项中仅有", f"共资助{len(boc)}个青少年科创项目"]
 loo = {}
 for i in range(46):
@@ -211,7 +211,7 @@ claims += [f"{net['human']['n']}个人类行动者构成的网络中，最大连
 p23 = pairs([cohost[ids.index("P23")]])
 rest = {q for q in pch if cross(q)} - p23
 same("P23以外的跨法域高校合作均出自单年项目", all(multi[i] == 0 for i in range(46) if pairs([cohost[i]]) & rest), True)
-claims += [f"项目持续{w[ids.index('P23')]}年，跨法域的{sum(map(cross, pch))}对高校合作中有{sum(map(cross, p23))}对由其形成，其余{len(rest)}对均出自单年项目"]
+claims += [f"项目持续{w[ids.index('P23')]}年，跨地区的{sum(map(cross, pch))}对高校合作中有{sum(map(cross, p23))}对由其形成，其余{len(rest)}对均出自单年项目"]
 
 # ------------------------------------------------------------------ 3.2 知识转译：独立实现的固定行列总数随机化
 ki, si, ut = [codes.index(c) for c in KIT], [codes.index(c) for c in SITE], np.triu_indices(10, 1)
@@ -257,7 +257,7 @@ n5, n6 = use(["N05"]), use(["N06"])
 same("N06项目全部跨年、N05项目占比与其他项目相当", bool(multi[n6 == 1].all() and abs(multi[n5 == 1].mean() - multi[n5 == 0].mean()) < .01), True)
 claims += [f"海洋设施N06的{n6.sum()}项全部跨年，航天设施N05的{n5.sum()}项仅有{S(multi, n5)}项，占比与其他项目相当"]
 uf = (fund == 0) & (kit + site == 1)
-claims += [f"载体差异与高校学科类型高度重叠，分层检验{pv(strat_p(site[uf], multi[uf], strata[uf]))}"]
+claims += [f"载体差异与高校学科类型高度重叠，分组检验{pv(strat_p(site[uf], multi[uf], strata[uf]))}"]
 
 # ------------------------------------------------------------------ 4.1 连通与持续的行动者分工
 null = np.array([eff(proj(np.hstack([A, M[rng.permutation(46)]]), w)) for _ in range(2000)])
@@ -280,11 +280,11 @@ same("完整网络中介中心性前三", {names[i] for i in np.argsort(-bf)[:3]
 same("完整网络限制度最低三个", {names[i] for i in np.argsort(cn)[:3]}, set(GEN))
 psite = strat_p(site, multi, strata)
 claims += [f"得到由{net['full']['n']}个节点、{net['full']['m']}条连边组成的人—物协同网络",
-           f"去除非人行动者后最大连通子图占比降至{net['human']['lcc']:.1f}%，加权全局效率由{net['full']['effw']:.3f}降至{net['human']['effw']:.3f}",
+           f"去除非人行动者后最大连通子图占比降至{net['human']['lcc']:.1f}%，平均通达水平由{net['full']['effw']:.3f}降至{net['human']['effw']:.3f}",
            f"单独加入{'、'.join(rejoin)}中的任意一类", f"网络重新回到{co_}个分支，最大连通子图占{100 * lo / len(Wo):.1f}%",
-           f"实际加权效率比随机均值{R['rewire']['eff']['mean']:.3f}高{100 * gain:.1f}%，{pv(R['rewire']['eff']['p'])}",
+           f"实际平均通达水平比随机均值{R['rewire']['eff']['mean']:.3f}高{100 * gain:.1f}%，{pv(R['rewire']['eff']['p'])}",
            f"N02、N04、N08、N10四类载体各联结{upair(['N10'])}个配对，占{100 * upair(['N10']) / 55:.1f}%",
-           f"经费资助只联结{fpair}个配对，占{100 * fpair / 55:.1f}%，跨年占比高出{diff(fund):.1f}个百分点；设施场景联结{upair(SITE)}个配对，高出{diff(site):.1f}个百分点；两者合并为锚点后，有锚项目比无锚项目高出{diff(anchor):.1f}个百分点，{pv(strat_p(anchor, multi, strata))}"]
+           f"经费资助只联结{fpair}个配对，占{100 * fpair / 55:.1f}%，跨年占比高出{diff(fund):.1f}个百分点；设施场景联结{upair(SITE)}个配对，高出{diff(site):.1f}个百分点；两者合并考察后，具备经费资助或专用设施任一依托的项目比两者皆无的项目高出{diff(anchor):.1f}个百分点，{pv(strat_p(anchor, multi, strata))}"]
 
 # ------------------------------------------------------------------ 4.2 经费与设施的双重锚定
 G = {"无": (1 - fund) * (1 - site), "经费": fund * (1 - site), "设施": site * (1 - fund), "双": fund * site}
@@ -305,9 +305,9 @@ check("仅看经费资助", pf, sens["仅看经费资助"])
 check("仅看设施场景", psite, sens["仅看设施场景"])
 same("后续核查表与编码表一致", [int(f["duration_after"]) for f in FU] == list(w) and [f["years_after"] for f in FU] == [p["years"] for p in P], True)
 claims += [f"两者皆无的{G['无'].sum()}项仅有{S(multi, G['无'])}项跨年开展，占{pc(S(multi, G['无']) / G['无'].sum())}；仅有经费资助的{G['经费'].sum()}项有{S(multi, G['经费'])}项跨年，仅有设施场景的{G['设施'].sum()}项有{S(multi, G['设施'])}项跨年，两者兼有的{G['双'].sum()}项有{S(multi, G['双'])}项跨年",
-           f"只有一类锚点时跨年占比为{pc(multi[one].mean())}，两者兼有时为{pc(multi[two].mean())}",
-           f"p值为{pf:.3f}与{psite:.3f}；合并考察后，有锚的{anchor.sum()}项中有{S(multi, anchor)}项跨年，占{pc(S(multi, anchor) / anchor.sum())}，分层检验{pv(pa)}",
-           f"逐一剔除单所高校后方向不变，p值在{min(loo_p):.3f}至{max(loo_p):.3f}之间；改变设施界定后，p值在{min(defs):.3f}至{max(defs):.3f}之间"]
+           f"只具备一类依托条件时跨年占比为{pc(multi[one].mean())}，两者兼有时为{pc(multi[two].mean())}",
+           f"p值为{pf:.3f}与{psite:.3f}；合并考察后，有依托的{anchor.sum()}项中有{S(multi, anchor)}项跨年，占{pc(S(multi, anchor) / anchor.sum())}，分组检验{pv(pa)}",
+           f"逐一剔除单所高校后方向不变，p值在{min(loo_p):.3f}至{max(loo_p):.3f}之间；改变设施范围定义后，p值在{min(defs):.3f}至{max(defs):.3f}之间"]
 rate = lambda g, a: multi[(region == g) & (anchor == a)].mean()
 cov = {g: anchor[region == g].mean() for g in ("广东", "香港")}
 gap = multi[region == "香港"].mean() - multi[region == "广东"].mean()
@@ -319,12 +319,12 @@ up = (before == 0) & (multi == 1)
 fd, na = np.array([f["status_2026"] == "found" for f in FU]), np.array([f["status_2026"] != "not_accessible" for f in FU])
 fa, fn = (int((fd & (anchor == 1)).sum()), int((na & (anchor == 1)).sum())), (int((fd & (anchor == 0)).sum()), int((na & (anchor == 0)).sum()))
 pfu = stats.fisher_exact([[fa[0], fa[1] - fa[0]], [fn[0], fn[1] - fn[0]]])[1]
-claims += [f"香港项目的跨年占比较广东高{100 * gap:.1f}个百分点，将差距分解为覆盖率效应与组内比例效应后，{100 * comp:.1f}个百分点来自锚点覆盖率的差别：香港{(region == '香港').sum()}项中有{cnt('香港', 1)}项有锚，广东{(region == '广东').sum()}项中仅有{cnt('广东', 1)}项有锚",
-           f"广东有锚的{cnt('广东', 1)}项全部跨年，无锚的{cnt('广东', 0)}项仅{gdn}项跨年",
+claims += [f"香港项目的跨年占比较广东高{100 * gap:.1f}个百分点，将这一差距拆分为有依托项目占比差异与同组内跨年比例差异两部分后，其中{100 * comp:.1f}个百分点来自有依托项目占比的差别：香港{(region == '香港').sum()}项中有{cnt('香港', 1)}项有依托，广东{(region == '广东').sum()}项中仅有{cnt('广东', 1)}项有依托",
+           f"广东有依托的{cnt('广东', 1)}项全部跨年，无依托的{cnt('广东', 0)}项仅{gdn}项跨年",
            f"据此校正了{(before != multi).sum()}个项目的年份编码",
-           f"校正{(before != multi).sum()}个项目后，锚点检验的p值即由{strat_p(anchor, before, strata):.3f}升至{pa:.3f}",
-           f"由单年改为跨年的{up.sum()}个项目中有{(up & (anchor == 0)).sum()}个没有锚点，无锚项目的跨年占比由{pc(before[anchor == 0].mean())}升至{pc(multi[anchor == 0].mean())}，有锚项目保持{pc(multi[anchor == 1].mean())}",
-           f"在可核验的{na.sum()}项中，有锚项目{fa[1]}项有{fa[0]}项查到2026年续办记录，无锚项目{fn[1]}项有{fn[0]}项，方向一致但未达到显著水平，{pv(pfu)}"]
+           f"校正{(before != multi).sum()}个项目后，经费与设施依托检验的p值即由{strat_p(anchor, before, strata):.3f}升至{pa:.3f}",
+           f"由单年改为跨年的{up.sum()}个项目中有{(up & (anchor == 0)).sum()}个没有经费或设施依托，无依托项目的跨年占比由{pc(before[anchor == 0].mean())}升至{pc(multi[anchor == 0].mean())}，有依托项目保持{pc(multi[anchor == 1].mean())}",
+           f"在可核对的{na.sum()}项中，有依托项目{fa[1]}项有{fa[0]}项查到2026年续办记录，无依托项目{fn[1]}项有{fn[0]}项，方向一致但未达到显著水平，{pv(pfu)}"]
 
 # ------------------------------------------------------------------ 4.3 合作错配与脆弱环节
 prof = np.array([M[uni == u].sum(0) for u in unis], float)
@@ -347,9 +347,9 @@ same("澳门大学相关配对均跨法域", all(cross(q) for q in un if "澳门
 g = lambda u: set(np.nonzero(prof[unis.index(u)])[0])
 same("广工与华工载体类别一致且无合作", (g("广东工业大学") == g("华南理工大学"), tie[unis.index("广东工业大学"), unis.index("华南理工大学")]), (True, 0))
 same("港中大与澳大无直接联系", tie[unis.index("香港中文大学"), unis.index("澳门大学")], 0)
-claims += [f"相似度居前四分之一的{len(top)}个配对中只有{len(top) - len(un)}对存在合作，相似度与合作关系的相关系数为{r0:.2f}，QAP检验{pv(R['qap']['p'])}",
-           f"香港中文大学与澳门大学的相似度达{c2('香港中文大学', '澳门大学'):.2f}", f"香港科技大学与中山大学的相似度仅为{c2('香港科技大学', '中山大学'):.2f}",
-           f"在相似度最高而尚无合作的{len(un)}个配对中，{sum(map(cross, un))}对跨越法域，其中{um}对涉及澳门大学"]
+claims += [f"相近程度居前四分之一的{len(top)}个配对中只有{len(top) - len(un)}对存在合作，相近程度与合作关系的相关系数为{r0:.2f}，对校际矩阵作1万次行列同步随机重排检验结果为{pv(R['qap']['p'])}",
+           f"香港中文大学与澳门大学的载体结构相近程度达{c2('香港中文大学', '澳门大学'):.2f}", f"香港科技大学与中山大学的载体结构相近程度仅为{c2('香港科技大学', '中山大学'):.2f}",
+           f"在载体结构最相近而尚无合作的{len(un)}个配对中，{sum(map(cross, un))}对跨越粤港澳地区，其中{um}对涉及澳门大学"]
 cat = {h["actor"]: h["actor_category"] for h in H}
 fin = [a for a in ext if cat[a] == "金融与公益资助机构"]
 ven = [a for a in ext if cat[a] in ("科普场馆与公共文化机构", "行业与教育社团")]
@@ -391,10 +391,10 @@ share = lambda v: 100 * (proj(A, v) * Xm).sum() / proj(A, v).sum()
 ce, cw = 100 * Xm.sum() / (Wh > 0).sum(), share(w)
 sr = np.array([share(rng.permutation(w)) for _ in range(5000)])
 check("跨法域权重占比p值", (np.abs(sr - sr.mean()) >= abs(cw - sr.mean())).mean(), R["crossw"]["p"], .03)
-claims += [f"移除三类通用载体后，完整网络的加权效率下降{100 * (1 - e_('完整网络移除N10、N08、N02') / e_('完整人—物网络')):.1f}%，仍保持连通；移除6家金融与公益机构后，人类网络的分支由{row['去除非人行动者'][3]}个增至{row['人网移除6家金融与公益机构'][3]}个",
-           f"移除P23后增至{row['人网移除P23一个项目'][3]}个，加权效率下降{100 * (1 - e_('人网移除P23一个项目') / e_('去除非人行动者')):.1f}%",
+claims += [f"移除三类通用载体后，完整网络的平均通达水平下降{100 * (1 - e_('完整网络移除N10、N08、N02') / e_('完整人—物网络')):.1f}%，仍保持连通；移除6家金融与公益机构后，人类网络的分支由{row['去除非人行动者'][3]}个增至{row['人网移除6家金融与公益机构'][3]}个",
+           f"移除P23后增至{row['人网移除P23一个项目'][3]}个，平均通达水平下降{100 * (1 - e_('人网移除P23一个项目') / e_('去除非人行动者')):.1f}%",
            f"两者为{sm:.1f}%与{ss:.1f}%，随机拆分样本时也常出现同等差距，{pv(R['split']['p'])}",
-           f"跨法域连边占条数的{ce:.1f}%、占持续边权的{cw:.1f}%，差异处于随机波动范围，{pv(R['crossw']['p'])}"]
+           f"跨地区连边占条数的{ce:.1f}%、占持续边权的{cw:.1f}%，差异处于随机波动范围，{pv(R['crossw']['p'])}"]
 
 # ------------------------------------------------------------------ 正文逐句核对
 sec, text = None, ""
