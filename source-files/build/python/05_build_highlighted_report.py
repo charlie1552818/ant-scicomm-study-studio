@@ -311,7 +311,7 @@ def main():
         "4.4": ("对应第 4.4 节与表 11：经费或专用设施依托检验、55 组合多重比较校正与港粤差距拆解代码及运行结果", "code_sec42.png"),
     }
     TABLE_CODE_MAP = {
-        "T_CARRIER_FAM": ("对应表 5 与表 6：非人载体分布、同项搭配矩阵、Curveball 万次零模型、23436 方案枚举与同类高校内重排代码及运行结果", "code_sec32.png"),
+        "T_CARRIER_FAM": ("对应表 5 与表 6：非人载体搭配矩阵、Curveball 万次零模型、23436 方案枚举与同类高校重排代码与结果", "code_sec32.png"),
     }
     TABLE_INLINE_CODE_MAP = {}
     FIG_CODE_MAP = {
