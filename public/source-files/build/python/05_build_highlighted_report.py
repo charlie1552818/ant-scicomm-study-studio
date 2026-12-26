@@ -80,7 +80,11 @@ def extract_body_quote_for_key(raw_para_text, key):
         if hit_subs:
             hi = hit_subs[0]
             kept = CITE_RE.sub("", sub_parts[hi]).strip().rstrip("，；、")
-            pre = "……" if hi > 0 else ""
+            start_i = hi
+            if len(kept) < 14 and hi > 0:
+                start_i = hi - 1
+                kept = CITE_RE.sub("", "".join(sub_parts[start_i:hi + 1])).strip().rstrip("，；、")
+            pre = "……" if start_i > 0 else ""
             suf = "……" if hi < len(sub_parts) - 1 else ""
             quote = f"{pre}{kept}{suf}"
             if not quote.endswith(("。", "……")):
@@ -92,7 +96,7 @@ def extract_body_quote_for_key(raw_para_text, key):
         quote += "。"
     return quote
 
-def make_report_table(tbl, label_key):
+def make_report_table(tbl, label_key, inline_code=None):
     ncols = len(tbl["headers"])
     col_specs = []
     for w, al in zip(tbl["widths"], tbl["aligns"]):
@@ -152,6 +156,9 @@ def make_report_table(tbl, label_key):
             lines.append(f"\\tabnote{{\\textbf{{注：}}{tex_escape(note_str[2:])}}}")
         else:
             lines.append(f"\\tabnote{{{tex_escape(note_str)}}}")
+    if inline_code is not None:
+        lines.append(r"\par\vspace{5pt}")
+        lines.append(f"\\codecardbox{{{tex_escape(inline_code[0])}}}{{{inline_code[1]}}}")
     lines.append(r"\end{table}")
     return "\n".join(lines)
 
@@ -190,7 +197,7 @@ def resolve_evid_key(sec_label, raw_para_text, key):
             return "ev_callon1986_tr"
         return "ev_callon1986_ev"
     if key == "neal2022":
-        if "高网络密度" in raw_para_text or "高密度" in raw_para_text:
+        if "高网络密度" in raw_para_text or "高密度" in raw_para_text or "网络密度（network density）" in raw_para_text:
             return "ev_neal2022_density"
         if "最大连通子图" in raw_para_text or "连通分支" in raw_para_text:
             return "ev_neal2022_comp"
@@ -201,6 +208,14 @@ def resolve_evid_key(sec_label, raw_para_text, key):
         if "Curveball" in raw_para_text:
             return "ev_strona2014"
         return "ev_strona2014_mod"
+    if key == "latora2001":
+        if "最短路径距离倒数的均值" in raw_para_text:
+            return "ev_latora2001_formula"
+        return "ev_latora2001"
+    if key == "blondel2008":
+        if "200次Louvain迭代" in raw_para_text:
+            return "ev_blondel2008_order"
+        return "ev_blondel2008"
     return REF_DB[key].get("evid_key")
 
 def make_evidence_block(raw_para_text, cite_keys, cite_map, evid_manifest, fig_title_cn, evid_label, sec_label="", used_evids=None):
@@ -224,7 +239,7 @@ def make_evidence_block(raw_para_text, cite_keys, cite_map, evid_manifest, fig_t
         if rem == 1:
             k, rtag, info, qt = present[i]
             sub = tex_escape(qt)
-            w_single = "0.94" if info["png"] == "ev_jiang2025.png" else "0.66"
+            w_single = "0.94" if info["png"] == "ev_jiang2025.png" else ("0.72" if info["png"] == "ev_blondel2008.png" else "0.66")
             out.append(f"\\evidsinglecap{{{w_single}}}{{{letters[i]}}}{{{rtag}}}{{{info['png']}}}{{{sub}}}{{{fig_title_cn}}}{{{evid_label}}}")
             i += 1
         elif rem == 2:
@@ -289,12 +304,20 @@ def main():
     used_evid_crops = set()
 
     CODE_EVID_MAP = {
-        "2.3": ("对应第 2.3 节与表 3：加权网络构建、节点强度、加权中介中心性、网络密度、Louvain 社群划分与精确分层检验代码及运行结果", "code_sec23.png"),
-        "3.1": ("对应第 3.1 节与表 4、表 5：7 类合作方分组检验、46 项逐一移除与港科大单年联系检验代码及运行结果", "code_sec31.png"),
-        "3.2": ("对应第 3.2 节与表 6、表 7：Curveball 万次零模型检验、23436 方案枚举与同类高校内零模型重排代码及运行结果", "code_sec32.png"),
-        "4.1": ("对应第 4.1 节与表 9、图 4：节点强度、加权中介中心性、网络密度、Louvain 社群划分、载体零模型重分配与 10 情景指标代码及运行结果", "code_sec41.png"),
-        "4.2": ("对应第 4.2 节与表 10：经费或专用设施依托检验、55 组合多重比较校正与港粤差距拆解代码及运行结果", "code_sec42.png"),
-        "4.3": ("对应第 4.3 节与独立复核：QAP 矩阵重排、子网随机拆分及 Python 94 项交叉复核代码及运行结果", "code_sec43.png"),
+        "2.3": ("对应第 2.3 节与表 4：加权网络构建、节点强度、加权中介中心性、网络密度、Louvain 社群划分与精确分层检验代码及运行结果", "code_sec23.png"),
+        "3.2": ("对应第 3.2 节与表 7、表 8：7 类合作方分组检验、46 项逐一移除与港科大单年联系检验代码及运行结果", "code_sec31.png"),
+        "4.2": ("对应第 4.2 节与独立复核：QAP 矩阵重排、子网随机拆分及 Python 94 项交叉复核代码及运行结果", "code_sec43.png"),
+        "4.4": ("对应第 4.4 节与表 11：经费或专用设施依托检验、55 组合多重比较校正与港粤差距拆解代码及运行结果", "code_sec42.png"),
+    }
+    TABLE_CODE_MAP = {
+        "T_CARRIER_FAM": ("对应表 5 与表 6：非人载体分布、同项共现矩阵、Curveball 万次零模型、23436 方案枚举与同类高校内重排代码及运行结果", "code_sec32.png"),
+    }
+    TABLE_INLINE_CODE_MAP = {
+        "T4": ("对应第 4.1 节与表 10：节点强度、加权中介中心性、网络密度、Louvain 社群划分、载体零模型重分配与 10 情景指标代码及运行结果", "code_sec41.png"),
+    }
+    FIG_CODE_MAP = {
+        "fig1_relational_translation.png": ("对应图 1：人类行动者协同网络布局、标签防碰撞校验与黑白出图代码及运行结果", "code_fig1.png"),
+        "fig3_synergy_network.png": ("对应图 4：完整协同网络三环布局、曲弧共办连线与散点绘图代码及运行结果", "code_fig4.png"),
     }
     code_evid_dir = REPORT_DIR / "figures" / "code_evidence"
     proj_csv = BASE_DIR / "data" / "coded_dataset" / "01_gba_46_projects_coding.csv"
@@ -351,6 +374,8 @@ def main():
                 if cur_sub is not None:
                     emit_code_card(lines, cur_sub)
                     cur_sub = None
+                if blk["num"] in ("3", "4", "5"):
+                    lines.append(r"\FloatBarrier")
                 if blk["num"] == "5":
                     lines.append(r"\par\vspace{2pt}")
                 else:
@@ -360,13 +385,15 @@ def main():
             elif tp == "subsection":
                 if cur_sub is not None:
                     emit_code_card(lines, cur_sub)
-                if blk["num"] in ("2.2", "2.3"):
+                if blk["num"] in ("2.2", "2.3", "3.1", "3.3", "4.1", "4.2"):
                     lines.append(r"\FloatBarrier")
                 cur_sub = blk["num"]
                 lines.append(f"\\subsection{{{tex_escape(blk['title'])}}}")
                 lines.append("")
             elif tp == "para":
                 para_idx += 1
+                if blk["text"].startswith("其中，加权全局效率以联系权重倒数为边长"):
+                    lines.append(r"\FloatBarrier")
                 lines.append(render_para_tex(blk["text"], sup_cite=True))
                 lines.append("")
                 p_keys = []
@@ -376,7 +403,6 @@ def main():
                             p_keys.append(k)
 
                 if p_keys:
-                    p_keys.sort(key=lambda k: cite_map[k])
                     evid_seq += 1
                     for k in p_keys:
                         shown_evid_keys.add(k)
@@ -391,11 +417,22 @@ def main():
                 if "P05、P06、P23、P35和P41为粤港澳跨地区联合组织的科技传播项目" in blk["text"]:
                     emit_inline_proj_cards(lines, SEC21_CROSS_CARDS)
             elif tp == "table":
-                lines.append(make_report_table(tables[blk["key"]], blk["key"]))
+                ic = TABLE_INLINE_CODE_MAP.get(blk["key"])
+                if ic is not None and not (code_evid_dir / ic[1]).exists():
+                    ic = None
+                lines.append(make_report_table(tables[blk["key"]], blk["key"], inline_code=ic))
+                if ic is not None:
+                    lines.append(r"\FloatBarrier")
                 lines.append("")
+                if blk["key"] in TABLE_CODE_MAP:
+                    title_tc, fn_tc = TABLE_CODE_MAP[blk["key"]]
+                    if (code_evid_dir / fn_tc).exists():
+                        lines.append(f"\\codecard{{{tex_escape(title_tc)}}}{{{fn_tc}}}")
+                        lines.append("")
             elif tp == "figure":
                 fig_seq += 1
                 wtex = blk.get("width_tex", r"0.98\linewidth").replace(r"\textwidth", r"\linewidth")
+                pair_inline = blk["file"] == "fig1_relational_translation.png"
                 lines.append(r"\begin{figure}[htbp]")
                 lines.append(r"\centering")
                 lines.append(f"\\includegraphics[width={wtex}]{{figures/{blk['file']}}}")
@@ -406,8 +443,19 @@ def main():
                         lines.append(f"\\tabnote{{\\textbf{{注：}}{tex_escape(note_str[2:])}}}")
                     else:
                         lines.append(f"\\tabnote{{{tex_escape(note_str)}}}")
+                if pair_inline and blk["file"] in FIG_CODE_MAP:
+                    title_fc, fn_fc = FIG_CODE_MAP[blk["file"]]
+                    if (code_evid_dir / fn_fc).exists():
+                        lines.append(r"\par\vspace{5pt}")
+                        lines.append(f"\\codecardbox{{{tex_escape(title_fc)}}}{{{fn_fc}}}")
                 lines.append(r"\end{figure}")
                 lines.append("")
+                if not pair_inline and blk["file"] in FIG_CODE_MAP:
+                    title_fc, fn_fc = FIG_CODE_MAP[blk["file"]]
+                    if (code_evid_dir / fn_fc).exists():
+                        lines.append(r"\FloatBarrier")
+                        lines.append(f"\\codecard{{{tex_escape(title_fc)}}}{{{fn_fc}}}")
+                        lines.append("")
         if cur_sub is not None:
             emit_code_card(lines, cur_sub)
         return "\n".join(lines)

@@ -38,32 +38,26 @@ TEX_FIG_PROCESS = TEX_HEADER + r"""
 ]
 \def\stepx{3.92}
 
-% 1
 \node[outer] (o1) at (0*\stepx, 0) {};
 \node[steptitle] at ($(o1.north)+(0,-0.52cm)$) {共同任务界定};
 \node[inner] (i1) at ($(o1.south)+(0,0.62cm)$) {科普卫星、海洋科考\\工程体验与{\sffamily STEAM}};
 
-% 2
 \node[outer] (o2) at (1*\stepx, 0) {};
 \node[steptitle] at ($(o2.north)+(0,-0.52cm)$) {资源和角色配置};
 \node[inner] (i2) at ($(o2.south)+(0,0.62cm)$) {高校知识、企业设备\\组织渠道与资金支持};
 
-% 3
 \node[outer] (o3) at (2*\stepx, 0) {};
 \node[steptitle] at ($(o3.north)+(0,-0.52cm)$) {主体正式联结};
 \node[inner] (i3) at ($(o3.south)+(0,0.62cm)$) {联合主办、协办\\资助或合作协议};
 
-% 4
 \node[outer] (o4) at (3*\stepx, 0) {};
 \node[steptitle] at ($(o4.north)+(0,-0.52cm)$) {传播活动实施};
 \node[inner] (i4) at ($(o4.south)+(0,0.62cm)$) {实验展示、制作比赛\\科考研学与互动体验};
 
-% 5
 \node[outer] (o5) at (4*\stepx, 0) {};
 \node[steptitle] at ($(o5.north)+(0,-0.52cm)$) {延续与反馈};
 \node[inner] (i5) at ($(o5.south)+(0,0.62cm)$) {跨年度重复实施\\合作关系再出现};
 
-% 实心多边形块状右箭头（严格复现原稿 image1.emf 块状箭头造型，纯黑白灰度印刷）
 \foreach \i/\j in {1/2, 2/3, 3/4, 4/5}{
   \path ($(o\i.east)!0.5!(o\j.west)$) coordinate (m\i);
   \filldraw[fill=arrowFill, draw=black, line width=0.45pt]
@@ -96,13 +90,11 @@ TEX_FIG_DUAL = TEX_HEADER + r"""
   stem/.style={draw=black, line width=0.75pt},
   drop/.style={-{Latex[length=2.8mm,width=1.8mm]}, draw=black, line width=1.45pt}
 ]
-% 顶层起点
 \node[mainbox] (top) at (0, 0) {
   {\rmfamily\bfseries\fontsize{11.5pt}{13.5pt}\selectfont 共同传播任务}\\[4pt]
   {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 航天教育、海洋科考、工程实践、{\sffamily STEAM}教育}
 };
 
-% 左栏：关系转译（虚线大圆角白框，标题直接置于白底，下方四个白色圆角胶囊）
 \def\colx{3.95}
 \node[align=center, text=black] (lhdr) at (-\colx, -2.55) {
   {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 关系转译}\\[3pt]
@@ -113,7 +105,6 @@ TEX_FIG_DUAL = TEX_HEADER + r"""
 \node[pill] (l3) at (-\colx, -6.24) {知识、技术与经费资源配置};
 \node[pill] (l4) at (-\colx, -7.50) {异质主体组织联结与跨地区共办};
 \node[colbox, inner xsep=11pt, inner ysep=10pt, fit=(lhdr)(l1)(l2)(l3)(l4)] (lbox) {};
-% 前景节点置顶
 \node[align=center, text=black] at (lhdr) {
   {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 关系转译}\\[3pt]
   {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 异质行动者的组织联结}
@@ -123,7 +114,6 @@ TEX_FIG_DUAL = TEX_HEADER + r"""
 \node[pill] at (l3) {知识、技术与经费资源配置};
 \node[pill] at (l4) {异质主体组织联结与跨地区共办};
 
-% 右栏：知识转译
 \node[align=center, text=black] (rhdr) at (\colx, -2.55) {
   {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 知识转译}\\[3pt]
   {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 技术中介与知识呈现}
@@ -142,13 +132,11 @@ TEX_FIG_DUAL = TEX_HEADER + r"""
 \node[pill] at (r3) {课程设计与情境呈现};
 \node[pill] at (r4) {设备演示、实践操作与互动体验};
 
-% 中下汇合：项目实施与组织动员
 \node[mainbox] (mid) at (0, -9.95) {
   {\rmfamily\bfseries\fontsize{11.5pt}{13.5pt}\selectfont 项目实施与组织动员}\\[4pt]
   {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 科普课程、机器人赛事、实践工作坊、科考研学}
 };
 
-% 底层：持续动员与网络维系（大圆角白框 + 顶置加粗宋体标题 + 并排双白底胶囊）
 \node[font=\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont, text=black] (btitle) at (0, -11.98) {持续动员与网络维系};
 \node[botpill] (b1) at (-2.95, -12.92) {项目跨年度实施与经费设施依托};
 \node[botpill] (b2) at (2.95, -12.92)  {合作伙伴重复参与与校际协同};
@@ -157,7 +145,6 @@ TEX_FIG_DUAL = TEX_HEADER + r"""
 \node[botpill] at (b1) {项目跨年度实施与经费设施依托};
 \node[botpill] at (b2) {合作伙伴重复参与与校际协同};
 
-% 锐利正交连接线与粗黑落点箭头（严格对应原稿 image2.emf 比例与线重）
 \draw[stem] (top.south) -- ++(0, -0.34) coordinate (sp);
 \draw[stem] (sp -| lbox.north) -- (sp -| rbox.north);
 \draw[drop] (sp -| lbox.north) -- (lbox.north);
