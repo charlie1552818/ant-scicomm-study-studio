@@ -248,14 +248,14 @@ for t in range(5000 + 4000 * 150):
         draws.append(carrier_stats(m))
         mats.append(m)
 draws = np.array(draws)
-for j, (nm, key) in enumerate((("跨组同时出现", R["cross"]), ("套件内部同时出现", R["within_kit"]), ("两组兼用", R["family"]["both"]), ("非人连边", R["linked_pairs"]))):
+for j, (nm, key) in enumerate((("跨组同时出现", R["cross"]), ("套件内部同时出现", R["within_kit"]), ("两组同时使用", R["family"]["both"]), ("非人连边", R["linked_pairs"]))):
     check(nm + "实际", obs[j], key["obs"])
     check(nm + "零模型期望", draws[:, j].mean(), key["mean"], 0.5)
 check("非人连边区间下限", np.quantile(draws[:, 3], .025), R["linked_pairs"]["lo"], 1)
 check("非人连边区间上限", np.quantile(draws[:, 3], .975), R["linked_pairs"]["hi"], 1)
 same("跨组与套件内部偏离均达到p<0.001", (draws[:, 0] <= obs[0]).mean() < .0005 and (draws[:, 1] >= obs[1]).mean() < .0005, True)
 only_k, only_s = kit * (1 - site), site * (1 - kit)
-same("两组兼用项目", [i for i, a, b in zip(ids, kit, site) if a and b], ["P32", "P43", "P45"])
+same("两组同时使用项目", [i for i, a, b in zip(ids, kit, site) if a and b], ["P32", "P43", "P45"])
 
 bits = (np.arange(1024)[:, None] >> np.arange(10)) & 1
 users = lambda m: ((m @ bits.T) > 0).sum(0)
@@ -290,7 +290,7 @@ def both_within(block, n=4000, thin=80):
     return np.array(out)
 
 bw = both_within(utype == "理工") + both_within(utype == "综合")
-check("同类高校内部随机的兼用期望", bw.mean(), R["both_same_type"]["mean"], .3)
+check("同类高校内部随机的同时使用期望", bw.mean(), R["both_same_type"]["mean"], .3)
 same("同类高校内部随机仍达到p<0.001", bool((bw <= obs[2]).mean() < .002 and R["both_same_type"]["p"] < .001), True)
 n5, n6 = use(["N05"]), use(["N06"])
 same("N06项目全部跨年、N05项目占比与其他项目相当", bool(multi[n6 == 1].all() and abs(multi[n5 == 1].mean() - multi[n5 == 0].mean()) < .01), True)
@@ -306,8 +306,8 @@ table_claims += [
     f"获资助且仅用器材类{S(only_k, fund)}项有{S(multi, only_k, fund)}项跨年，设施类内部N06共{n6.sum()}项全部跨年、N05共{n5.sum()}项有{S(multi, n5)}项跨年",
 ]
 prose_claims += [
-    "同时兼用两类的仅有香港大学P32以及澳门大学P43、P45三个项目",
-    "即便在同类型高校内部随机重排载体配置，两类兼用的实际项目数仍然显著低于随机期望",
+    "同时使用两类的仅有香港大学P32以及澳门大学P43、P45三个项目",
+    "即便在同类型高校内部随机重排载体配置，同时使用两类的实际项目数仍然显著低于随机期望",
     "实际存在联系的载体对数低于随机期望均值，恰处在随机波动区间的下限",
     "同地区同高校类型的精确分组检验显示这一差距在统计上不显著",
 ]

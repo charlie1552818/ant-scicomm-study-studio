@@ -373,7 +373,7 @@ C03_SPECS = [
         "移除 P23 是在纯人类网络（去除非人行动者）中进行的，因此相对 `SC['去除非人行动者']['effw']`（0.611）计算效率跌幅 49.1%。",
     ),
     ('build/python/manuscript_content.py', 500, 509, [503], '结构化图块中的 `word_move` 排版位移指令', '双稿协同排版', '基础', '在 LaTeX 中图表通过浮动体自动定位，而 Word 稿需避免图表跨页截断段落。`manuscript_content.py` 在图 4（`fig3_synergy_network.png`）块上配置了哪一控制键，指示 Word 构建器微调块顺序：', '"word_move": 3,', ['"latex_skip": True,', '"page_break": True,', '"hide_in_word": True,'], '通过 `word_move: 3` 让 `04_build_latex_and_word.py` 的 `word_order()` 在单栏 Word 中将图与对应解读段落紧邻排布，而不影响 LaTeX 浮动流。'),
-    ('build/python/manuscript_content.py', 587, 596, [590], '第 5 章优化路径沿用原稿正文架构', '章节架构', '基础', '依据沿用原稿第 5 章框架并结合 11 校 46 项实证结果完成改写的要求，`manuscript_content.py` 注册的一级标题块为：', '{"type": "section", "num": "5", "title": "科技传播行动者网络的优化路径"}', ['{"type": "subsection", "num": "5.1", "title": "政策建议"}', '{"type": "para", "text": "待补充"}', '{"type": "appendix_heading", "title": "第5章"}'], '第 5 章沿用原稿制度协同、主体协同、资源与评价协同三小节结构，在 LaTeX、报告和 Word 中统一输出。'),
+    ('build/python/manuscript_content.py', 594, 603, [597], '第 5 章优化路径沿用原稿正文架构', '章节架构', '基础', '依据沿用原稿第 5 章框架并结合 11 校 46 项实证结果完成改写的要求，`manuscript_content.py` 注册的一级标题块为：', '{"type": "section", "num": "5", "title": "科技传播行动者网络的优化路径"}', ['{"type": "subsection", "num": "5.1", "title": "政策建议"}', '{"type": "para", "text": "待补充"}', '{"type": "appendix_heading", "title": "第5章"}'], '第 5 章沿用原稿制度协同、主体协同、资源与评价协同三小节结构，在 LaTeX、报告和 Word 中统一输出。'),
     # --- manuscript_refs_and_tables.py (3 Qs) ---
     (
         "build/python/manuscript_refs_and_tables.py", 22, 84, [64, 69, 74],

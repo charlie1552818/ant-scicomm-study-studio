@@ -101,7 +101,7 @@ def run_quality_audits(metadata, blocks, tables, cite_order, strict=False):
             defensive_hits.append((loc, m_d, txt_no_cite[:90]))
 
     body_quant_re = re.compile(r"\d+\.\d+|\d+\s*[%％]|百分点|(?<![A-Za-z])p\s*[=<]|(?<![A-Za-z])p值")
-    body_jargon_re = re.compile(r"共现|两分组|分化程度|分类较粗")
+    body_jargon_re = re.compile(r"共现|两分组|分化程度|分类较粗|桥接|核心枢纽|枢纽|兼用|剔除通用类")
     body_quant_hits = []
     body_jargon_hits = []
     for idx, b in enumerate(blocks):
