@@ -154,7 +154,7 @@ def build_all_tables():
         "id": "表 3",
         "title": "高校科技传播项目编码与网络测度指标",
         "headers": ["指标类别", "指标名称", "操作性定义与计算方法"],
-        "widths": [0.18, 0.25, 0.57],
+        "widths": [0.14, 0.32, 0.54],
         "aligns": ["c", "l", "l"],
         "rows": [
             ["项目编码", "T 技术中介与 H 互动体验", "T 为官方资料明示工程产品、科研设施、实验平台或技术展品；H 为存在动手操作、实践体验或现场问答"],
@@ -168,7 +168,130 @@ def build_all_tables():
         "note": "",
     }
 
-    # 表 4：整合网络、剥离消融、定向移除与子网对比（数值由 build/r/03_translation_synergy_analysis.R 计算）
+    # 表 4：各类合作方参与情况与项目跨年开展检验（由原图 1b 转为三线表）
+    role_rows_raw = [
+        r for r in load_csv(S34_DIR / "role_continuity.csv")
+        if r["role"] not in ("合作高校", "金融与公益资助机构", "任一校外伙伴")
+    ]
+    role_rows_raw.sort(key=lambda r: float(r["diff"]), reverse=True)
+    t_role_rows = []
+    for r in role_rows_raw:
+        nm = "经费资助" if r["role"] == "经费资助关系" else r["role"]
+        diff_pp = 100.0 * float(r["diff"])
+        sign = "+" if diff_pp > 0 else ""
+        p_val = float(r["strat"])
+        p_str = "<0.001" if p_val < 0.001 else f"{p_val:.3f}"
+        t_role_rows.append([
+            nm, r["n1"], f"{100.0 * float(r['p1']):.1f}", f"{100.0 * float(r['p0']):.1f}",
+            f"{sign}{diff_pp:.1f}", p_str,
+        ])
+    tables["T_ROLE"] = {
+        "id": "表 4",
+        "title": "各类合作方参与情况与项目跨年开展检验",
+        "headers": ["合作方类别", "项目数/项", "有该类跨年/%", "无该类跨年/%", "占比差/百分点", "分组检验p值"],
+        "widths": [0.255, 0.115, 0.165, 0.165, 0.165, 0.135],
+        "aligns": ["l", "c", "c", "c", "c", "c"],
+        "rows": t_role_rows,
+        "note": "注：同一项目可计入多类合作方，仅涉及1项的样本外合作高校未列入；占比差为有该类与无该类合作方项目跨年开展占比之差，p值来自同地区同高校类型精确分组检验，未作多重比较校正。",
+    }
+
+    # 表 5：单一项目移除对人类行动者网络连通的影响（由原图 1c 转为三线表）
+    res_s34 = json.loads((S34_DIR / "results_section34.json").read_text(encoding="utf-8"))
+    ks_raw = load_csv(S34_DIR / "project_keystone.csv")
+    ks_short = {
+        "P23": "科考船港澳研学",
+        "P35": "大湾区行星科学外展",
+        "P36": "全港校际地质探索赛",
+        "P42": "澳门科技实践基地",
+        "P05": "水下清淤机器人科普",
+        "P13": "机器人探索杯",
+        "P15": "机械花STEAM项目",
+        "P39": "赛马会“智”为未来计划",
+    }
+    t_ks_rows = [[
+        "全部项目保留", "全部11校",
+        f"{float(res_s34['human']['lcc_pct']):.1f}", "0.0",
+        str(res_s34["human"]["comp"]), f"{float(res_s34['human']['effw']):.3f}",
+    ]]
+    for r in ks_raw[:8]:
+        pid = r["id"]
+        t_ks_rows.append([
+            f"移除{pid} {ks_short.get(pid, r['title'])}", r["university"],
+            f"{float(r['lcc_pct']):.1f}", f"{float(r['drop']):.1f}",
+            str(r["comp"]), f"{float(r['effw']):.3f}",
+        ])
+    rest_min = min(float(r["lcc_pct"]) for r in ks_raw[8:])
+    rest_max = max(float(r["lcc_pct"]) for r in ks_raw[8:])
+    tables["T_KEYSTONE"] = {
+        "id": "表 5",
+        "title": "单一项目移除对人类行动者网络连通的影响",
+        "headers": ["情景与移除项目", "牵头高校", "最大连通子图/%", "占比降幅/百分点", "分支数", "平均通达水平"],
+        "widths": [0.312, 0.136, 0.168, 0.164, 0.085, 0.135],
+        "aligns": ["l", "l", "c", "c", "c", "c"],
+        "rows": t_ks_rows,
+        "midrules_after": [0],
+        "bold_rows": [0, 1],
+        "note": f"注：基于59个人类行动者加权网络逐一移除单个项目测算，表内列出最大连通子图占比降幅最大的8项，其余38项移除后最大连通子图占比在{rest_min:.1f}%至{rest_max:.1f}%之间，其中{res_s34['loo_zero']}项退出不改变连通占比。",
+    }
+
+    # 表 6：非人载体的高校分布与两两同项共现矩阵（由原图 2a 与图 2b 合并转为三线表）
+    cf_map = {r["code"]: r for r in load_csv(S34_DIR / "carrier_profile.csv")}
+    cp_map = {}
+    for r in load_csv(S34_DIR / "carrier_pairs.csv"):
+        cp_map[(r["a"], r["b"])] = (int(r["obs"]), float(r["z"]))
+        cp_map[(r["b"], r["a"])] = (int(r["obs"]), float(r["z"]))
+    ord_codes = ["N01", "N03", "N04", "N05", "N06", "N07", "N09", "N02", "N08", "N10"]
+    col_codes = ord_codes[:-1]
+    t_cmat_rows = []
+    for ri, rc in enumerate(ord_codes):
+        info = cf_map[rc]
+        row = [f"{rc} {info['name']}", str(info["n"]), f"{info['li']}/{info['zh']}"]
+        for ci, cc in enumerate(col_codes):
+            if ci == ri:
+                row.append("—")
+            elif ci < ri:
+                obs_v, z_v = cp_map[(rc, cc)]
+                if z_v >= 2.0:
+                    row.append(f"{obs_v}*")
+                elif z_v <= -2.0:
+                    row.append(f"{obs_v}†")
+                else:
+                    row.append(str(obs_v))
+            else:
+                row.append("")
+        t_cmat_rows.append(row)
+    tables["T_CARRIER_MAT"] = {
+        "id": "表 6",
+        "title": "非人载体的高校分布与两两同项共现矩阵",
+        "headers": ["载体编号与名称", "合计", "理/综"] + col_codes,
+        "widths": [0.365, 0.055, 0.075] + [0.056] * 9,
+        "aligns": ["l", "c", "c"] + ["c"] * 9,
+        "rows": t_cmat_rows,
+        "midrules_after": [2, 6],
+        "note": "注：前3行N01、N03、N04为器材类，中4行N05、N06、N07、N09为设施类，末3行N02、N08、N10为通用类；合计为使用该载体的项目数，理/综依次为理工科特色高校与综合性高校项目数；下三角数字为两类载体在同一项目中的共现次数，*表示高于1万个固定行列总数随机矩阵均值超过2个标准差，†表示低于随机均值超过2个标准差。",
+    }
+
+    # 表 7：器材类与设施类载体组合的实际分布与随机矩阵对照（由原图 2c 转为三线表）
+    t_cfam_rows = []
+    for r in load_csv(S34_DIR / "family_counts.csv"):
+        p_val = float(r["p"])
+        p_str = "<0.001" if p_val < 0.001 else f"{p_val:.3f}"
+        t_cfam_rows.append([
+            r["group"], str(r["obs"]), f"{float(r['mean']):.1f}",
+            f"{r['lo']}—{r['hi']}", p_str,
+        ])
+    tables["T_CARRIER_FAM"] = {
+        "id": "表 7",
+        "title": "器材类与设施类载体组合的实际分布与随机矩阵对照",
+        "headers": ["载体组合类别", "实际项目数/项", "随机期望/项", "随机95%区间/项", "双侧检验p值"],
+        "widths": [0.24, 0.19, 0.19, 0.21, 0.17],
+        "aligns": ["l", "c", "c", "c", "c"],
+        "rows": t_cfam_rows,
+        "bold_rows": [2],
+        "note": "注：不计通用类载体N02、N08、N10；随机期望与95%区间由固定行列总数的Curveball算法生成1万个随机矩阵计算得到。",
+    }
+
+    # 表 9：整合网络、剥离消融、定向移除与子网对比（数值由 build/r/03_translation_synergy_analysis.R 计算）
     n_single = sum(int(r["duration_years"]) == 1 for r in proj_raw)
     lab = {
         "完整人—物网络": "完整协同网络",
@@ -189,7 +312,7 @@ def build_all_tables():
             f"{float(r['effw']):.3f}", f"{float(r['Q']):.3f}",
         ])
     tables["T4"] = {
-        "id": "表 5",
+        "id": "表 9",
         "title": "高校科技传播协同网络在不同情景下的结构指标",
         "headers": ["网络情景", "节点/连边", "总边权", "最大连通子图/%", "分支数", "平均通达水平", "模块度Q"],
         "widths": [0.335, 0.110, 0.080, 0.165, 0.075, 0.140, 0.095],
@@ -198,12 +321,67 @@ def build_all_tables():
         "note": "注：边权为共同参与项目的持续年数之和，平均通达水平为以边权倒数为距离计算的节点间最短距离倒数均值，模块度取200次迭代划分的最大值；人类网络移除P23时保留全部59个节点。",
     }
 
-    # 表 4：沿用原稿表 7 典型高校科技传播项目的双重转译过程（新增 P23 跨地区共办案例）
+    # 表 10：经费资助、专用设施与项目跨年开展的分层及稳健性检验（由原图 4a、4b、4c 合并转为三线表）
+    ag_raw = {r["group"]: r for r in load_csv(S34_DIR / "anchor_groups.csv")}
+    ar_raw = load_csv(S34_DIR / "anchor_region.csv")
+    se_raw = load_csv(S34_DIR / "anchor_sensitivity.csv")
+    t_anc_rows = [
+        ["经费与设施皆无", "—", "—", f"{ag_raw['两者皆无']['multi']}/{ag_raw['两者皆无']['n']}",
+         f"{float(ag_raw['两者皆无']['pct']):.1f}", f"{float(ag_raw['两者皆无']['lo']):.1f}%—{float(ag_raw['两者皆无']['hi']):.1f}%"],
+        ["仅有经费资助", f"{ag_raw['仅经费']['multi']}/{ag_raw['仅经费']['n']}",
+         f"{float(ag_raw['仅经费']['pct']):.1f}", "—", "—",
+         f"{float(ag_raw['仅经费']['lo']):.1f}%—{float(ag_raw['仅经费']['hi']):.1f}%"],
+        ["仅有专用设施", f"{ag_raw['仅设施']['multi']}/{ag_raw['仅设施']['n']}",
+         f"{float(ag_raw['仅设施']['pct']):.1f}", "—", "—",
+         f"{float(ag_raw['仅设施']['lo']):.1f}%—{float(ag_raw['仅设施']['hi']):.1f}%"],
+        ["经费与设施兼有", f"{ag_raw['两者兼有']['multi']}/{ag_raw['两者兼有']['n']}",
+         f"{float(ag_raw['两者兼有']['pct']):.1f}", "—", "—",
+         f"{float(ag_raw['两者兼有']['lo']):.1f}%—{float(ag_raw['两者兼有']['hi']):.1f}%"],
+    ]
+    for reg in ("广东", "香港", "澳门"):
+        r1 = next(r for r in ar_raw if r["region"] == reg and int(r["anchor"]) == 1)
+        r0 = next(r for r in ar_raw if r["region"] == reg and int(r["anchor"]) == 0)
+        n1, m1, n0, m0, nr = int(r1["n"]), int(r1["multi"]), int(r0["n"]), int(r0["multi"]), int(r1["n_region"])
+        p1_s = f"{100.0 * m1 / n1:.1f}" if n1 > 0 else "—"
+        p0_s = f"{100.0 * m0 / n0:.1f}" if n0 > 0 else "—"
+        t_anc_rows.append([
+            f"{reg}样本，共{nr}项", f"{m1}/{n1}", p1_s, f"{m0}/{n0}", p0_s, f"有依托占{100.0 * n1 / nr:.1f}%",
+        ])
+    se_labels = {
+        "仅看经费资助": "仅看经费资助",
+        "仅看专用设施": "仅看专用设施",
+        "设施范围 N05、N06、N07、N09": "经费或设施合并",
+        "设施范围 N05、N06": "设施仅取N05、N06",
+        "设施范围 N05、N06、N07": "设施仅取N05至N07",
+        "设施范围 N05、N06、N07、N09与N08": "设施另计N08",
+        "校正前编码": "年份校正前编码",
+    }
+    for r in se_raw:
+        k1, n1, k0, n0 = int(r["k1"]), int(r["n1"]), int(r["k0"]), int(r["n0"])
+        pv_s = "p<0.001" if float(r["strat"]) < 0.001 else f"p={float(r['strat']):.3f}"
+        t_anc_rows.append([
+            se_labels.get(r["check"], r["check"]),
+            f"{k1}/{n1}", f"{100.0 * k1 / n1:.1f}",
+            f"{k0}/{n0}", f"{100.0 * k0 / n0:.1f}", pv_s,
+        ])
+    tables["T_ANCHOR"] = {
+        "id": "表 10",
+        "title": "经费资助、专用设施与项目跨年开展的分层及稳健性检验",
+        "headers": ["分组或检验条件", "有依托跨年/总数", "有依托占比/%", "对照组跨年/总数", "对照组占比/%", "区间或分组p值"],
+        "widths": [0.195, 0.168, 0.150, 0.168, 0.150, 0.169],
+        "aligns": ["l", "c", "c", "c", "c", "c"],
+        "rows": t_anc_rows,
+        "midrules_after": [3, 6],
+        "bold_rows": [9],
+        "note": "注：有依托指具备经费资助或专用设施任一条件；前4行为四类条件组合及比例95%置信区间，中3行为粤港澳各地区构成，末7行为单项、合并及更换设施界定或校正前编码的同地区同高校类型精确分组检验结果。",
+    }
+
+    # 表 8：沿用原稿表 7 典型高校科技传播项目的双重转译过程（新增 P23 跨地区共办案例）
     tables["T_CASE"] = {
-        "id": "表 4",
+        "id": "表 8",
         "title": "典型高校科技传播项目的双重转译过程",
-        "headers": ["分析维度", "澳门学生科普卫星一号 P18", "粤港中学生科创工作坊 P03", "机械花STEAM项目 P15", "中山大学号科考船研学 P23"],
-        "widths": [0.16, 0.21, 0.21, 0.21, 0.21],
+        "headers": ["分析维度", "澳门科普卫星 P18", "粤港科创工作坊 P03", "机械花STEAM P15", "科考船研学 P23"],
+        "widths": [0.132, 0.217, 0.217, 0.217, 0.217],
         "aligns": ["c", "l", "l", "l", "l"],
         "rows": [
             ["共同传播任务", "航天科学教育", "工程技术与创新教育", "机械设计与STEAM教育", "海洋科考与港澳交流"],

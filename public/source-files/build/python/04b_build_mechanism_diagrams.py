@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-使用 XeLaTeX + TikZ 独立编译两幅纯黑白灰度矢量机制框图（严格遵循锐利直角、浅灰分层底纹、
-纯白原子子框、正交实心箭头与黑白印刷规范）：
-1. fig_process_translation.png   —— 高校科技传播行动者网络的转译过程
-2. fig_dual_mechanism.png        —— 高校科技传播行动者网络的双重转译与关系维系机制
+使用 XeLaTeX + TikZ 独立编译两幅严格沿用 _original.docx 绘图风格的纯黑白矢量机制框图：
+- 100% 纯白填充、细黑边框、大圆角矩形（零灰底填充、零分隔标题条）；
+- 图 2（fig_process_translation.png）：外圆角白框嵌套内圆角白框 + 宋体标题 + 实心黑灰块状右箭头；
+- 图 3（fig_dual_mechanism.png）：虚线圆角分栏 + 宋体加粗栏题直接置于白底 + 白色圆角胶囊子框 + 锐利黑直角箭头。
 """
 
 import pathlib
@@ -24,145 +24,161 @@ for d in OUT_DIRS:
 
 TEX_HEADER = r"""\documentclass[tikz,border=4pt]{standalone}
 \usepackage{ctex}
-\setCJKmainfont{SimSun}[AutoFakeBold=2.2]
-\setCJKsansfont{SimHei}[AutoFakeBold=1.8]
+\setCJKmainfont[BoldFont=SimSun,BoldFeatures={FakeBold=2.2}]{SimSun}
+\setCJKsansfont[BoldFont=SimHei,BoldFeatures={FakeBold=1.8}]{SimHei}
 \setmainfont{Times New Roman}
+\setsansfont{Calibri}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit,calc}
-\definecolor{bwInk}{HTML}{1A1A1A}
-\definecolor{bwDark}{HTML}{3D3D3D}
-\definecolor{bwMid}{HTML}{7A7A7A}
-\definecolor{bwHdr}{HTML}{E6E6E6}
-\definecolor{bwBg}{HTML}{F5F5F5}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.arrows}
+\definecolor{arrowFill}{HTML}{262626}
 """
 
+# 对应原稿 image1.emf：五个大圆角纯白细线外框 + 宋体常规大字标题 + 统一高度两行内圆角白框 + 实心黑灰块状右箭头
 TEX_FIG_PROCESS = TEX_HEADER + r"""
 \begin{document}
 \begin{tikzpicture}[
-  font=\sffamily\fontsize{8.5pt}{11pt}\selectfont,
-  hdr/.style={rectangle, draw=bwInk, line width=0.65pt, fill=bwHdr,
-              text width=2.82cm, minimum height=0.66cm, align=center,
-              font=\sffamily\bfseries\fontsize{8.5pt}{10.5pt}\selectfont, text=bwInk,
-              inner xsep=3pt, inner ysep=2.5pt},
-  body/.style={rectangle, draw=bwInk, line width=0.65pt, fill=white,
-               text width=2.82cm, minimum height=1.18cm, align=center,
-               font=\rmfamily\fontsize{7.8pt}{10.4pt}\selectfont, text=bwInk,
-               inner xsep=3pt, inner ysep=3.5pt},
-  arr/.style={-{Stealth[length=2.2mm,width=1.6mm]}, draw=bwInk, line width=0.8pt}
+  outer/.style={rectangle, rounded corners=11pt, draw=black, line width=0.45pt, fill=white,
+                minimum width=3.20cm, minimum height=2.20cm},
+  inner/.style={rectangle, rounded corners=8.5pt, draw=black, line width=0.40pt, fill=white,
+                text width=2.76cm, minimum height=0.92cm, align=center,
+                font=\rmfamily\fontsize{7.4pt}{10.0pt}\selectfont, text=black,
+                inner xsep=3pt, inner ysep=3pt},
+  steptitle/.style={font=\rmfamily\fontsize{10.0pt}{12pt}\selectfont, text=black, align=center}
 ]
-\node[hdr]  (h1) at (0,0)      {共同任务确立};
-\node[body, below=0pt of h1] (b1) {科普卫星、海洋科考\\工程体验与STEAM};
+\def\stepx{3.92}
 
-\node[hdr]  (h2) at (3.65,0)   {资源与角色配置};
-\node[body, below=0pt of h2] (b2) {高校知识、企业设备\\组织渠道与资金支持};
+% 1
+\node[outer] (o1) at (0*\stepx, 0) {};
+\node[steptitle] at ($(o1.north)+(0,-0.52cm)$) {共同任务界定};
+\node[inner] (i1) at ($(o1.south)+(0,0.62cm)$) {科普卫星、海洋科考\\工程体验与{\sffamily STEAM}};
 
-\node[hdr]  (h3) at (7.30,0)   {主体正式联结};
-\node[body, below=0pt of h3] (b3) {联合主办、协办\\资助与合作协议};
+% 2
+\node[outer] (o2) at (1*\stepx, 0) {};
+\node[steptitle] at ($(o2.north)+(0,-0.52cm)$) {资源和角色配置};
+\node[inner] (i2) at ($(o2.south)+(0,0.62cm)$) {高校知识、企业设备\\组织渠道与资金支持};
 
-\node[hdr]  (h4) at (10.95,0)  {传播活动实施};
-\node[body, below=0pt of h4] (b4) {实验展示、制作比赛\\科考研学与互动体验};
+% 3
+\node[outer] (o3) at (2*\stepx, 0) {};
+\node[steptitle] at ($(o3.north)+(0,-0.52cm)$) {主体正式联结};
+\node[inner] (i3) at ($(o3.south)+(0,0.62cm)$) {联合主办、协办\\资助或合作协议};
 
-\node[hdr]  (h5) at (14.60,0)  {延续与反馈};
-\node[body, below=0pt of h5] (b5) {跨年度重复实施\\合作关系持续运行};
+% 4
+\node[outer] (o4) at (3*\stepx, 0) {};
+\node[steptitle] at ($(o4.north)+(0,-0.52cm)$) {传播活动实施};
+\node[inner] (i4) at ($(o4.south)+(0,0.62cm)$) {实验展示、制作比赛\\科考研学与互动体验};
 
+% 5
+\node[outer] (o5) at (4*\stepx, 0) {};
+\node[steptitle] at ($(o5.north)+(0,-0.52cm)$) {延续与反馈};
+\node[inner] (i5) at ($(o5.south)+(0,0.62cm)$) {跨年度重复实施\\合作关系再出现};
+
+% 实心多边形块状右箭头（严格复现原稿 image1.emf 块状箭头造型，纯黑白灰度印刷）
 \foreach \i/\j in {1/2, 2/3, 3/4, 4/5}{
-  \draw[arr] ($(h\i.north east)!0.5!(b\i.south east)$) -- ($(h\j.north west)!0.5!(b\j.south west)$);
+  \path ($(o\i.east)!0.5!(o\j.west)$) coordinate (m\i);
+  \filldraw[fill=arrowFill, draw=black, line width=0.45pt]
+    ($(m\i)+(-0.30cm, 0.055cm)$) -- ($(m\i)+(0.08cm, 0.055cm)$) -- ($(m\i)+(0.08cm, 0.125cm)$)
+    -- ($(m\i)+(0.31cm, 0cm)$) -- ($(m\i)+(0.08cm, -0.125cm)$) -- ($(m\i)+(0.08cm, -0.055cm)$)
+    -- ($(m\i)+(-0.30cm, -0.055cm)$) -- cycle;
 }
 \end{tikzpicture}
 \end{document}
 """
 
+# 对应原稿 image2.emf：纯白底色、细黑实线/虚线大圆角框、无灰底标题条、白色胶囊子框、黑折线粗箭头
 TEX_FIG_DUAL = TEX_HEADER + r"""
 \begin{document}
 \begin{tikzpicture}[
-  font=\rmfamily\fontsize{8.5pt}{11pt}\selectfont,
-  topbox/.style={rectangle, draw=bwInk, line width=0.85pt, fill=bwHdr,
-                 minimum width=8.6cm, minimum height=0.92cm, align=center, text=bwInk, inner sep=4pt},
-  modhdr/.style={rectangle, draw=bwInk, line width=0.65pt, fill=bwHdr,
-                 minimum width=5.6cm, minimum height=0.68cm, align=center, text=bwInk, inner sep=2pt},
-  atom/.style={rectangle, draw=bwDark, line width=0.55pt, fill=white,
-               minimum width=5.0cm, minimum height=0.62cm, align=center,
-               font=\rmfamily\fontsize{8.2pt}{10.5pt}\selectfont, text=bwInk, inner sep=3pt},
-  midbox/.style={rectangle, draw=bwInk, line width=0.85pt, fill=bwHdr,
-                 minimum width=8.6cm, minimum height=0.92cm, align=center, text=bwInk, inner sep=4pt},
-  botatom/.style={rectangle, draw=bwDark, line width=0.6pt, fill=white,
-                  text width=4.35cm, minimum height=0.64cm, align=center,
-                  font=\rmfamily\fontsize{8.2pt}{10.5pt}\selectfont, text=bwInk,
-                  inner xsep=3pt, inner ysep=3pt},
-  arr/.style={-{Stealth[length=2.2mm,width=1.6mm]}, draw=bwInk, line width=0.8pt}
+  font=\rmfamily\fontsize{9.5pt}{11.5pt}\selectfont,
+  mainbox/.style={rectangle, rounded corners=15pt, draw=black, line width=0.55pt, fill=white,
+                  minimum width=8.2cm, minimum height=1.52cm, align=center, text=black,
+                  inner xsep=10pt, inner ysep=6pt},
+  pill/.style={rectangle, rounded corners=11.5pt, draw=black, line width=0.5pt, fill=white,
+               minimum width=5.45cm, minimum height=0.88cm, align=center,
+               font=\rmfamily\fontsize{9.4pt}{11.2pt}\selectfont, text=black,
+               inner xsep=6pt, inner ysep=3pt},
+  botpill/.style={rectangle, rounded corners=11.5pt, draw=black, line width=0.5pt, fill=white,
+                  minimum width=5.25cm, minimum height=0.88cm, align=center,
+                  font=\rmfamily\fontsize{9.4pt}{11.2pt}\selectfont, text=black,
+                  inner xsep=6pt, inner ysep=3pt},
+  colbox/.style={rectangle, rounded corners=17pt, draw=black, dashed,
+                 dash pattern=on 3.2pt off 2.2pt, line width=0.55pt, fill=white},
+  botouter/.style={rectangle, rounded corners=18pt, draw=black, line width=0.55pt, fill=white},
+  stem/.style={draw=black, line width=0.75pt},
+  drop/.style={-{Latex[length=2.8mm,width=1.8mm]}, draw=black, line width=1.45pt}
 ]
 % 顶层起点
-\node[topbox] (top) at (0, 0) {
-  {\sffamily\bfseries\fontsize{9.2pt}{11pt}\selectfont 共同传播任务}\\[2pt]
-  {\fontsize{8pt}{10pt}\selectfont 航天教育\quad 海洋科考\quad 工程实践\quad STEAM教育}
+\node[mainbox] (top) at (0, 0) {
+  {\rmfamily\bfseries\fontsize{11.5pt}{13.5pt}\selectfont 共同传播任务}\\[4pt]
+  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 航天教育、海洋科考、工程实践、{\sffamily STEAM}教育}
 };
 
-% 左栏：关系转译
-\node[modhdr] (lhdr) at (-3.25, -1.55) {
-  {\sffamily\bfseries\fontsize{8.8pt}{10.5pt}\selectfont 关系转译}\quad{\fontsize{7.8pt}{10pt}\selectfont 异质行动者的组织联结}
+% 左栏：关系转译（虚线大圆角白框，标题直接置于白底，下方四个白色圆角胶囊）
+\def\colx{3.95}
+\node[align=center, text=black] (lhdr) at (-\colx, -2.55) {
+  {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 关系转译}\\[3pt]
+  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 异质行动者的组织联结}
 };
-\node[atom] (l1) at (-3.25, -2.45) {合作协议与需求对接};
-\node[atom] (l2) at (-3.25, -3.28) {主体征召与角色配置};
-\node[atom] (l3) at (-3.25, -4.11) {知识、技术与经费资源配置};
-\node[atom] (l4) at (-3.25, -4.94) {异质主体组织联结与跨地区共办};
-\node[rectangle, draw=bwInk, dashed, line width=0.7pt, fill=bwBg, inner sep=5pt,
-      fit=(lhdr)(l1)(l2)(l3)(l4)] (lbox) {};
-
-% 重绘左栏前景节点使之位于容器上方
-\node[modhdr] at (lhdr) {
-  {\sffamily\bfseries\fontsize{8.8pt}{10.5pt}\selectfont 关系转译}\quad{\fontsize{7.8pt}{10pt}\selectfont 异质行动者的组织联结}
+\node[pill] (l1) at (-\colx, -3.72) {合作协议与需求对接};
+\node[pill] (l2) at (-\colx, -4.98) {主体征召与角色配置};
+\node[pill] (l3) at (-\colx, -6.24) {知识、技术与经费资源配置};
+\node[pill] (l4) at (-\colx, -7.50) {异质主体组织联结与跨地区共办};
+\node[colbox, inner xsep=11pt, inner ysep=10pt, fit=(lhdr)(l1)(l2)(l3)(l4)] (lbox) {};
+% 前景节点置顶
+\node[align=center, text=black] at (lhdr) {
+  {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 关系转译}\\[3pt]
+  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 异质行动者的组织联结}
 };
-\node[atom] at (l1) {合作协议与需求对接};
-\node[atom] at (l2) {主体征召与角色配置};
-\node[atom] at (l3) {知识、技术与经费资源配置};
-\node[atom] at (l4) {异质主体组织联结与跨地区共办};
+\node[pill] at (l1) {合作协议与需求对接};
+\node[pill] at (l2) {主体征召与角色配置};
+\node[pill] at (l3) {知识、技术与经费资源配置};
+\node[pill] at (l4) {异质主体组织联结与跨地区共办};
 
 % 右栏：知识转译
-\node[modhdr] (rhdr) at (3.25, -1.55) {
-  {\sffamily\bfseries\fontsize{8.8pt}{10.5pt}\selectfont 知识转译}\quad{\fontsize{7.8pt}{10pt}\selectfont 技术中介与知识呈现}
+\node[align=center, text=black] (rhdr) at (\colx, -2.55) {
+  {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 知识转译}\\[3pt]
+  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 技术中介与知识呈现}
 };
-\node[atom] (r1) at (3.25, -2.45) {专业科学知识与科研资源};
-\node[atom] (r2) at (3.25, -3.28) {便携器材与专用科研设施};
-\node[atom] (r3) at (3.25, -4.11) {课程设计与情境呈现};
-\node[atom] (r4) at (3.25, -4.94) {设备演示、实践操作与互动体验};
-\node[rectangle, draw=bwInk, dashed, line width=0.7pt, fill=bwBg, inner sep=5pt,
-      fit=(rhdr)(r1)(r2)(r3)(r4)] (rbox) {};
-
-\node[modhdr] at (rhdr) {
-  {\sffamily\bfseries\fontsize{8.8pt}{10.5pt}\selectfont 知识转译}\quad{\fontsize{7.8pt}{10pt}\selectfont 技术中介与知识呈现}
+\node[pill] (r1) at (\colx, -3.72) {专业科学知识与科研资源};
+\node[pill] (r2) at (\colx, -4.98) {便携器材与专用科研设施};
+\node[pill] (r3) at (\colx, -6.24) {课程设计与情境呈现};
+\node[pill] (r4) at (\colx, -7.50) {设备演示、实践操作与互动体验};
+\node[colbox, inner xsep=11pt, inner ysep=10pt, fit=(rhdr)(r1)(r2)(r3)(r4)] (rbox) {};
+\node[align=center, text=black] at (rhdr) {
+  {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 知识转译}\\[3pt]
+  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 技术中介与知识呈现}
 };
-\node[atom] at (r1) {专业科学知识与科研资源};
-\node[atom] at (r2) {便携器材与专用科研设施};
-\node[atom] at (r3) {课程设计与情境呈现};
-\node[atom] at (r4) {设备演示、实践操作与互动体验};
+\node[pill] at (r1) {专业科学知识与科研资源};
+\node[pill] at (r2) {便携器材与专用科研设施};
+\node[pill] at (r3) {课程设计与情境呈现};
+\node[pill] at (r4) {设备演示、实践操作与互动体验};
 
 % 中下汇合：项目实施与组织动员
-\node[midbox] (mid) at (0, -6.85) {
-  {\sffamily\bfseries\fontsize{9.2pt}{11pt}\selectfont 项目实施与组织动员}\\[2pt]
-  {\fontsize{8pt}{10pt}\selectfont 科普课程\quad 机器人赛事\quad 实践工作坊\quad 科考研学}
+\node[mainbox] (mid) at (0, -9.95) {
+  {\rmfamily\bfseries\fontsize{11.5pt}{13.5pt}\selectfont 项目实施与组织动员}\\[4pt]
+  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 科普课程、机器人赛事、实践工作坊、科考研学}
 };
 
-% 底层：持续动员与网络维系
-\node[botatom] (b1) at (-2.42, -9.17) {项目跨年度实施与经费设施依托};
-\node[botatom] (b2) at (2.42, -9.17)  {合作伙伴重复参与与校际协同};
-\node[font=\sffamily\bfseries\fontsize{8.8pt}{10.5pt}\selectfont, text=bwInk] (btitle) at (0, -8.45) {持续动员与网络维系};
-\node[rectangle, draw=bwInk, line width=0.8pt, fill=bwBg, inner sep=5pt,
-      fit=(btitle)(b1)(b2)] (bbox) {};
-\node[font=\sffamily\bfseries\fontsize{8.8pt}{10.5pt}\selectfont, text=bwInk] at (btitle) {持续动员与网络维系};
-\node[botatom] at (b1) {项目跨年度实施与经费设施依托};
-\node[botatom] at (b2) {合作伙伴重复参与与校际协同};
+% 底层：持续动员与网络维系（大圆角白框 + 顶置加粗宋体标题 + 并排双白底胶囊）
+\node[font=\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont, text=black] (btitle) at (0, -11.98) {持续动员与网络维系};
+\node[botpill] (b1) at (-2.95, -12.92) {项目跨年度实施与经费设施依托};
+\node[botpill] (b2) at (2.95, -12.92)  {合作伙伴重复参与与校际协同};
+\node[botouter, inner xsep=14pt, inner ysep=10pt, fit=(btitle)(b1)(b2)] (bbox) {};
+\node[font=\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont, text=black] at (btitle) {持续动员与网络维系};
+\node[botpill] at (b1) {项目跨年度实施与经费设施依托};
+\node[botpill] at (b2) {合作伙伴重复参与与校际协同};
 
-% 正交箭头连接
-\draw[line width=0.8pt, draw=bwInk] (top.south) -- ++(0, -0.26) coordinate (sp1);
-\draw[arr] (sp1) -| (lbox.north);
-\draw[arr] (sp1) -| (rbox.north);
+% 锐利正交连接线与粗黑落点箭头（严格对应原稿 image2.emf 比例与线重）
+\draw[stem] (top.south) -- ++(0, -0.34) coordinate (sp);
+\draw[stem] (sp -| lbox.north) -- (sp -| rbox.north);
+\draw[drop] (sp -| lbox.north) -- (lbox.north);
+\draw[drop] (sp -| rbox.north) -- (rbox.north);
 
-\draw[line width=0.8pt, draw=bwInk] (lbox.south) -- ++(0, -0.34) coordinate (jl);
-\draw[line width=0.8pt, draw=bwInk] (rbox.south) -- ++(0, -0.34) coordinate (jr);
-\draw[line width=0.8pt, draw=bwInk] (jl) -- (jr);
-\draw[arr] ($(jl)!0.5!(jr)$) -- (mid.north);
+\draw[stem] (lbox.south) -- ++(0, -0.40) coordinate (jl);
+\draw[stem] (rbox.south) -- ++(0, -0.40) coordinate (jr);
+\draw[stem] (jl) -- (jr);
+\draw[drop] ($(jl)!0.5!(jr)$) -- (mid.north);
 
-\draw[arr] (mid.south) -- (bbox.north);
+\draw[drop] (mid.south) -- (bbox.north);
 \end{tikzpicture}
 \end{document}
 """

@@ -120,9 +120,15 @@ def make_report_table(tbl, label_key):
     spec_str = "@{}" + "".join(col_specs) + "@{}"
 
     tbl_num = tbl["id"].replace("表", "").replace("附", "").strip()
-    if ncols >= 9:
+    if label_key == "T_CARRIER_MAT":
+        fsize, tsep = r"\fontsize{7.8pt}{9.8pt}\selectfont", "1.8pt"
+    elif label_key == "T_CASE":
+        fsize, tsep = r"\fontsize{7.4pt}{9.5pt}\selectfont", "2.5pt"
+    elif label_key in ("T_KEYSTONE", "T_ANCHOR"):
+        fsize, tsep = r"\fontsize{8.2pt}{10.4pt}\selectfont", "2.0pt"
+    elif ncols >= 9:
         fsize, tsep = r"\fontsize{8.0pt}{10.0pt}\selectfont", "2.6pt"
-    elif label_key == "T4":
+    elif label_key in ("T4", "T_ROLE"):
         fsize, tsep = r"\fontsize{8.5pt}{10.8pt}\selectfont", "2.2pt"
     else:
         fsize, tsep = r"\fontsize{9.0pt}{11.5pt}\selectfont", "3.0pt"
@@ -139,13 +145,19 @@ def make_report_table(tbl, label_key):
         " & ".join(f"\\textbf{{{tex_escape(h)}}}" for h in tbl["headers"]) + r" \\",
         r"\midrule",
     ]
+    midrules_after = set(tbl.get("midrules_after", []))
+    bold_rows = set(tbl.get("bold_rows", []))
     for ri, row in enumerate(tbl["rows"]):
-        is_total = (label_key in ("T2", "T9") and ri == len(tbl["rows"]) - 1)
+        is_total = (label_key == "T2" and ri == len(tbl["rows"]) - 1)
         if is_total:
             lines.append(r"\midrule")
             lines.append(" & ".join(f"\\textbf{{{tex_escape(c)}}}" for c in row) + r" \\")
+        elif ri in bold_rows:
+            lines.append(" & ".join(f"\\textbf{{{tex_escape(c)}}}" for c in row) + r" \\")
         else:
             lines.append(" & ".join(tex_escape(c) for c in row) + r" \\")
+        if ri in midrules_after:
+            lines.append(r"\midrule")
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabularx}")
     if tbl.get("note"):
@@ -305,7 +317,7 @@ def main():
             tp = blk["type"]
             if tp == "section":
                 if blk["num"] == "5":
-                    lines.append(r"\FloatBarrier\par\needspace{10\baselineskip}")
+                    lines.append(r"\FloatBarrier\par\needspace{5\baselineskip}")
                 else:
                     lines.append(r"\sectionsep")
                 lines.append(f"\\section{{{tex_escape(blk['title'])}}}")
@@ -384,7 +396,7 @@ def main():
     spec_a1 = "@{}" + "".join(col_specs) + "@{}"
     hdr_a1 = " & ".join(f"\\textbf{{{tex_escape(h)}}}" for h in a1["headers"]) + r" \\"
     app_lines = [
-        r"\sectionsep",
+        r"\clearpage",
         r"\section*{附录 A\quad 项目编码索引}",
         r"\addcontentsline{toc}{section}{附录 A：项目编码索引}",
         "",
