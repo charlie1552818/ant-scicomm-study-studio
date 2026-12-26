@@ -84,7 +84,7 @@ def stratified_sample_ids(p_rows, target_n=15):
     by_stratum = {}
     for r in p_rows:
         ut = "理工" if "理工" in r["uni_type"] else "综合"
-        st = f"{r['region']}·{ut}"
+        st = f"{r['region']}，{ut}"
         by_stratum.setdefault(st, []).append(r["id"])
     quotas = {}
     remainders = []

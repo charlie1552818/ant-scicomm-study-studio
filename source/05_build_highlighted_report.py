@@ -306,14 +306,14 @@ def main():
     proj_by_id = {r["id"]: r for r in proj_rows}
 
     SEC21_WINDOW_CARDS = [
-        ("P18", "P18_prep2020.png", "澳门科技大学·“澳门学生科普卫星一号”合作备忘录签署（2020—2021筹备）", "https://www.must.edu.mo/id-13630/article/view/id-20091.html?locale=zh_CN"),
-        ("P10", "P10_2021.png", "南方科技大学·理学院“两颗种子”公益科普计划第一课开讲（2021启动）", "https://newshub.sustech.edu.cn/html/202012/39828.html"),
-        ("P03", "P03_2026.png", "广东工业大学·2026年穗港中学生科技创新工作坊（香港林大辉中学，2026续办）", "https://cxcy.gdut.edu.cn/info/1080/3770.htm"),
-        ("P28", "P28.png", "深圳大学·实验动物科普教育基地西丽湖Open Day生命医学科普（2025—2026续办）", "https://med.szu.edu.cn/xwzx/xbxw/content_12437"),
-        ("P46", "P46_2026.png", "澳门大学·中华医药研究院2026年开放日模式生物科普工作坊（2026续办）", "https://sklmqcm.um.edu.mo/20260116n/?lang=zh-hant"),
+        ("P18", "P18_prep2020.png", "澳门科技大学，就澳门科普卫星相关活动签署关于澳门科普卫星创意、设计、研究的谅解备忘录，2020年11月筹备记录", "https://www.must.edu.mo/id-13630/article/view/id-20091.html?locale=zh_CN"),
+        ("P10", "P10_2021.png", "南方科技大学，理学院党委“两颗种子”计划第一课开讲，2021年3月启动记录", "https://newshub.sustech.edu.cn/html/202012/39828.html"),
+        ("P03", "P03_2026.png", "广东工业大学，2026年穗港中学生科技创新工作坊，香港林大辉中学参与，2026年续办记录", "https://cxcy.gdut.edu.cn/info/1080/3770.htm"),
+        ("P28", "P28.png", "深圳大学，实验动物科普教育基地连续两年亮相西丽湖论坛Open Day校园开放日，2025至2026年续办记录", "https://med.szu.edu.cn/xwzx/xbxw/content_12437"),
+        ("P46", "P46_2026.png", "澳门大学，中华医药研究院2026年开放日活动，2026年1月续办记录", "https://sklmqcm.um.edu.mo/20260116n/?lang=zh-hant"),
     ]
     SEC21_CROSS_CARDS = [
-        (pid, f"{pid}.png", f"{proj_by_id[pid]['university']}·{proj_by_id[pid]['title']}（{proj_by_id[pid]['years']}）", proj_by_id[pid]["official_url"].strip())
+        (pid, f"{pid}.png", f"{proj_by_id[pid]['university']}，{re.sub(r'（([^）]+)）', r' \1', proj_by_id[pid]['title'])}，{proj_by_id[pid]['years']}", proj_by_id[pid]["official_url"].strip())
         for pid in ("P05", "P06", "P23", "P35", "P41")
     ]
 
@@ -493,18 +493,18 @@ def main():
     if proj_dir.exists() and any(proj_dir.glob("P*.png")):
         app_lines.append("")
         app_lines.append(r"\vspace{8pt}")
-        app_lines.append(r"\subsection*{附\quad 46项科技传播项目高校官网（P01—P46）}")
+        app_lines.append(r"\subsection*{附\quad 46项科技传播项目高校官网 P01—P46}")
         app_lines.append("")
         cards = []
         n_shot = 0
         for pr in proj_rows:
             pid = pr["id"]
             uni = pr["university"]
-            title = pr["title"]
+            title = re.sub(r"（([^）]+)）", r" \1", pr["title"])
             yrs = pr["years"]
             url = pr["official_url"].strip()
             url_disp = _up.unquote(url)
-            hdr = tex_escape(f"{uni}·{title}（{yrs}）")
+            hdr = tex_escape(f"{uni}，{title}，{yrs}")
 
             url_safe = re.sub(r"([/\-?&=]|\\_|\\%)", r"\1\\allowbreak{}", tex_escape(url_disp))
             shot_file = proj_dir / f"{pid}.png"
