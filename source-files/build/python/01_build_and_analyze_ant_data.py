@@ -1,13 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-粤港澳大湾区高校科技传播行动者网络（ANT）全样本建库、文本分析与人—物异质加权协同网络消融分析脚本
-目录规范（遵循根目录 AGENTS.md）：
-- 原始网页档案读取：data/raw_projects/P01..P46*.txt
-- 结构化编码与文本分析输出：data/coded_dataset/
-- 异质加权网络、去非人/去人类消融与敏感性分析输出：data/network_analysis/
-- 论文制表数据输出：data/tables/
-"""
-
 import csv
 import json
 import math
@@ -18,11 +8,8 @@ from collections import Counter, defaultdict
 import networkx as nx
 import numpy as np
 
-# ==============================================================================
-# 0. 路径配置（严格对齐 academic management 根目录结构）
-# ==============================================================================
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
-BASE_DIR = SCRIPT_DIR.parent.parent  # academic management/
+BASE_DIR = SCRIPT_DIR.parent.parent
 DATA_DIR = BASE_DIR / "data"
 RAW_DIR = DATA_DIR / "raw_projects"
 CODED_DIR = DATA_DIR / "coded_dataset"
@@ -34,7 +21,6 @@ for d in (CODED_DIR, NET_DIR, TAB_DIR):
 
 INDICATORS = ["T", "H", "C", "X", "R", "V"]
 
-# 10 类标准化非人行动者载体词典（用于人—物异质网络与知识转译谱系分析）
 NONHUMAN_DICT = {
     "N01": "机器人与无人系统",
     "N02": "精密分析与工程实验设备",
@@ -62,17 +48,8 @@ UNI_META = {
     "澳门大学": ("澳门", "综合性高校"),
 }
 
-# ==============================================================================
-# 1. 46 项经官网核验并留存 data/raw_projects/ 原文档案的科技传播项目（P01–P46）
-#    - P01–P20：严格保留原稿 6 所理工科特色高校编号
-#    - P21–P22：南方科技大学补强（均存官网原文）
-#    - P23–P46：新增 5 所粤港澳综合性高校（中山大学、深圳大学、香港大学、香港中文大学、澳门大学）
-#    - duration_years：持续实施年数/届数权重（1年=1，跨2年/两学年=2，3年=3，4年=4，5年=5）
-#    - 2026-12-23 按主办单位官网回查校正 P01、P03、P14、P43、P46 的年份编码，依据见 data/coded_dataset/05_followup_2026.csv：
-#      年数统计至 2025 年；2025 年前后仅有一次记录的项目计入 2026 年活动；单一学年计 1 年
-# ==============================================================================
 PROJECTS = [
-    # --- 广东工业大学（广东·理工型，6项）---
+
     {
         "id": "P01", "university": "广东工业大学", "years": "2024—2025", "duration_years": 2,
         "title": "“萌芽”工程训练体验营",
@@ -153,7 +130,7 @@ PROJECTS = [
             ("香港岭南大学", "合作高校", "联合主办", "高校教育资源", 1, 0),
         ],
     },
-    # --- 华南理工大学（广东·理工型，3项）---
+
     {
         "id": "P07", "university": "华南理工大学", "years": "2024", "duration_years": 1,
         "title": "全国科普日AI及工程展览",
@@ -193,7 +170,7 @@ PROJECTS = [
         "raw_file": "P09_official_raw.txt",
         "external_actors": [],
     },
-    # --- 南方科技大学（广东·理工型，原P10 + 补强P21/P22，共3项）---
+
     {
         "id": "P10", "university": "南方科技大学", "years": "2021—2025", "duration_years": 5,
         "title": "“两颗种子”公益科普计划",
@@ -206,7 +183,7 @@ PROJECTS = [
         "raw_file": "P10_official_raw.txt",
         "external_actors": [],
     },
-    # --- 香港科技大学（香港·理工型，4项）---
+
     {
         "id": "P11", "university": "香港科技大学", "years": "2023—2025", "duration_years": 3,
         "title": "水底机器人大赛",
@@ -261,7 +238,7 @@ PROJECTS = [
         "raw_file": "P14_official_raw.txt",
         "external_actors": [],
     },
-    # --- 香港理工大学（香港·理工型，3项）---
+
     {
         "id": "P15", "university": "香港理工大学", "years": "2023—2025", "duration_years": 2,
         "title": "Blooming Mechanical Flowers机械花STEAM项目",
@@ -306,7 +283,7 @@ PROJECTS = [
             ("香港创新科技署", "政府与公共部门", "项目资助", "公共资金支持资源", 0, 0),
         ],
     },
-    # --- 澳门科技大学（澳门·理工型，3项）---
+
     {
         "id": "P18", "university": "澳门科技大学", "years": "2022—2023", "duration_years": 2,
         "title": "“澳门学生科普卫星一号”教育项目",
@@ -348,7 +325,7 @@ PROJECTS = [
         "raw_file": "P20_official_raw.txt",
         "external_actors": [],
     },
-    # --- 南方科技大学补强（广东·理工型，2项：P21–P22）---
+
     {
         "id": "P21", "university": "南方科技大学", "years": "2024", "duration_years": 1,
         "title": "“与人工智能同行”系列科普公开课",
@@ -379,7 +356,7 @@ PROJECTS = [
             ("深圳图书馆", "科普场馆与公共文化机构", "邀请主办与场地提供", "公共文化场馆资源", 0, 0),
         ],
     },
-    # --- 中山大学（广东·综合型，5项：P23–P27）---
+
     {
         "id": "P23", "university": "中山大学", "years": "2022—2025", "duration_years": 4,
         "title": "“中山大学”号科考船港澳高校师生研学计划",
@@ -452,7 +429,7 @@ PROJECTS = [
         "raw_file": "P27_sysu_iarc_lab_openday.txt",
         "external_actors": [],
     },
-    # --- 深圳大学（广东·综合型，4项：P28–P31）---
+
     {
         "id": "P28", "university": "深圳大学", "years": "2025—2026", "duration_years": 2,
         "title": "实验动物科普教育基地西丽湖Open Day生命医学科普",
@@ -509,7 +486,7 @@ PROJECTS = [
             ("广东科学中心", "科普场馆与公共文化机构", "省级科普创新展平台", "省级大型科普场馆资源", 0, 0),
         ],
     },
-    # --- 香港大学（香港·综合型，5项：P32–P36）---
+
     {
         "id": "P32", "university": "香港大学", "years": "2023—2025", "duration_years": 3,
         "title": "HKU Junior Science Institute少年科学研究所计划",
@@ -582,7 +559,7 @@ PROJECTS = [
             ("野外动向", "行业与教育社团", "传播推广与赛事协同", "户外生态教育传媒资源", 0, 1),
         ],
     },
-    # --- 香港中文大学（香港·综合型，5项：P37–P41）---
+
     {
         "id": "P37", "university": "香港中文大学", "years": "2023—2025", "duration_years": 3,
         "title": "少年英才科学院（SAYT）暑期与秋季科学课程",
@@ -656,7 +633,7 @@ PROJECTS = [
             ("TUYF慈善信托基金", "金融与公益资助机构", "连续项目资助", "公益信托经费资源", 0, 1),
         ],
     },
-    # --- 澳门大学（澳门·综合型，5项：P42–P46）---
+
     {
         "id": "P42", "university": "澳门大学", "years": "2022—2025", "duration_years": 4,
         "title": "澳门中小学生科技实践基地与科普推广中心协同项目",
@@ -731,7 +708,6 @@ PROJECTS = [
     },
 ]
 
-# 补充每项高校地区与类型
 for p in PROJECTS:
     reg, utype = UNI_META[p["university"]]
     p["region"] = reg
@@ -740,7 +716,6 @@ for p in PROJECTS:
     p["relation_score"] = p["C"] + p["X"] + p["R"] + p["V"]
     p["total_score"] = p["knowledge_score"] + p["relation_score"]
 
-
 def write_csv(path, fieldnames, rows):
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames)
@@ -748,10 +723,6 @@ def write_csv(path, fieldnames, rows):
         for r in rows:
             w.writerow(r)
 
-
-# ==============================================================================
-# 2. 对 data/raw_projects/ 全部 46 份官网原文开展自动化文本分析
-# ==============================================================================
 LEXICON = {
     "human_org_cues": [
         "主办", "协办", "联合", "赞助", "资助", "支持", "合作", "共建", "签约", "备忘录", "联盟",
@@ -773,7 +744,6 @@ LEXICON = {
         "连续", "届", "学年", "年度", "常态化", "长期", "历年", "持续", "annual", "consecutive", "every year", "series", "since 20"
     ],
 }
-
 
 def run_textual_analysis():
     rows = []
@@ -805,20 +775,15 @@ def run_textual_analysis():
     )
     return rows
 
-
-# ==============================================================================
-# 3. 构建人—物异质加权协同网络 G_full 及其剥离消融子网 G_-N / G_-H
-# ==============================================================================
 def ordered_subgraph(G, keep):
-    """按原图次序复制子图，使 Louvain 结果不随运行变化。"""
+
     keep, H = set(keep), nx.Graph()
     H.add_nodes_from((n, d) for n, d in G.nodes(data=True) if n in keep)
     H.add_edges_from((u, v, d) for u, v, d in G.edges(data=True) if u in keep and v in keep)
     return H
 
-
 def build_networks():
-    # Node registry
+
     node_meta = {}
     for uni, (reg, utype) in UNI_META.items():
         node_meta[uni] = {
@@ -837,7 +802,6 @@ def build_networks():
             "uni_type": "非人载体",
         }
 
-    # External actor region attribution (based on official jurisdiction)
     EXT_REGIONS = {
         "广州市水务局": "广东", "广州市水务科技协同创新中心": "广东", "广州水务协会": "广东",
         "广州市城市排水有限公司": "广东", "广东省科学院智能制造研究所": "广东", "荔湾区图书馆": "广东",
@@ -871,7 +835,6 @@ def build_networks():
                     "uni_type": "外部机构",
                 }
 
-    # Accumulate weighted and unweighted co-mobilization edges across all 46 projects
     edge_w_years = defaultdict(int)
     edge_w_projs = defaultdict(int)
     edge_projs = defaultdict(list)
@@ -879,7 +842,7 @@ def build_networks():
     for p in PROJECTS:
         w = p["duration_years"]
         h_set = [p["university"]] + [ea[0] for ea in p["external_actors"]]
-        # deduplicate preserving order
+
         h_nodes = list(dict.fromkeys(h_set))
         n_nodes = list(dict.fromkeys(p["nonhuman_nodes"]))
         all_p_nodes = h_nodes + n_nodes
@@ -905,9 +868,9 @@ def build_networks():
         else:
             elayer = "人—物"
         ru, rv = node_meta[u]["region"], node_meta[v]["region"]
-        def _jur(r):
-            return "内地" if r in ("广东", "内地/国家") else r
-        is_cj = 1 if (lu and lv and _jur(ru) != _jur(rv)) else 0
+        ju = "内地" if ru in ("广东", "内地/国家") else ru
+        jv = "内地" if rv in ("广东", "内地/国家") else rv
+        is_cj = 1 if (lu and lv and ju != jv) else 0
         G_full.add_edge(
             u, v,
             weight_years=wy,
@@ -925,7 +888,6 @@ def build_networks():
     G_nonhuman = ordered_subgraph(G_full, nonhuman_nodes)
     return G_full, G_human, G_nonhuman, node_meta
 
-
 def weighted_global_efficiency(G, dist_attr=None):
     n = G.number_of_nodes()
     if n <= 1:
@@ -940,7 +902,6 @@ def weighted_global_efficiency(G, dist_attr=None):
             if t != s and d > 0:
                 total += 1.0 / d
     return total / (n * (n - 1))
-
 
 def compute_graph_metrics(G, name, weighted=True):
     n = G.number_of_nodes()
@@ -960,15 +921,12 @@ def compute_graph_metrics(G, name, weighted=True):
     mean_str = float(np.mean(strengths)) if n > 0 else 0.0
     mean_ew = total_w / m if m > 0 else 0.0
 
-    # Global efficiency (unweighted + duration-weighted)
     eff_unw = weighted_global_efficiency(G, dist_attr=None)
     eff_w = weighted_global_efficiency(G, dist_attr=d_attr) if weighted else eff_unw
 
-    # Clustering (unweighted & weighted)
     clust_unw = nx.average_clustering(G) if n > 0 else 0.0
     clust_w = nx.average_clustering(G, weight=w_attr) if (n > 0 and m > 0) else 0.0
 
-    # Louvain modularity (deterministic seed)
     if m > 0:
         comms = nx.community.louvain_communities(G, weight=w_attr, seed=2026)
         mod_q = nx.community.modularity(G, comms, weight=w_attr)
@@ -977,13 +935,11 @@ def compute_graph_metrics(G, name, weighted=True):
         mod_q = 0.0
         n_comms = n
 
-    # Cross-jurisdiction edges & weight (among human-human edges)
     hh_edges = [(u, v, d) for u, v, d in G.edges(data=True) if d["edge_layer"] == "人—人"]
     cj_e = sum(1 for _, _, d in hh_edges if d["cross_jurisdiction"] == 1)
     cj_w = sum(d[w_attr] for _, _, d in hh_edges if d["cross_jurisdiction"] == 1)
     hh_total_w = sum(d[w_attr] for _, _, d in hh_edges)
 
-    # Edge-layer composition
     layer_cnt = Counter(d["edge_layer"] for _, _, d in G.edges(data=True))
 
     return {
@@ -1015,20 +971,18 @@ def compute_graph_metrics(G, name, weighted=True):
         "edges_NN": layer_cnt.get("物—物", 0),
     }
 
-
 def shannon_diversity(counts):
     tot = sum(counts.values())
     if tot == 0:
         return 0.0
     return -sum((c / tot) * math.log(c / tot) for c in counts.values() if c > 0)
 
-
 def build_project_subset_graph(proj_subset, node_meta):
-    """Build weighted heterogeneous network restricted to a subset of projects (e.g., STEM vs Comprehensive, or 1-yr vs Multi-yr)."""
+
     G = nx.Graph()
     ew = defaultdict(int)
     ep = defaultdict(int)
-    used_nodes = {}      # 按出现次序保存节点，使结果不随运行变化
+    used_nodes = {}
     for p in proj_subset:
         w = p["duration_years"]
         h_nodes = list(dict.fromkeys([p["university"]] + [ea[0] for ea in p["external_actors"]]))
@@ -1046,20 +1000,18 @@ def build_project_subset_graph(proj_subset, node_meta):
         lu = node_meta[u]["layer"].startswith("人类")
         lv = node_meta[v]["layer"].startswith("人类")
         elayer = "人—人" if (lu and lv) else ("物—物" if (not lu and not lv) else "人—物")
-        def _jur2(r):
-            return "内地" if r in ("广东", "内地/国家") else r
-        is_cj = 1 if (lu and lv and _jur2(node_meta[u]["region"]) != _jur2(node_meta[v]["region"])) else 0
+        ru2, rv2 = node_meta[u]["region"], node_meta[v]["region"]
+        ju2 = "内地" if ru2 in ("广东", "内地/国家") else ru2
+        jv2 = "内地" if rv2 in ("广东", "内地/国家") else rv2
+        is_cj = 1 if (lu and lv and ju2 != jv2) else 0
         G.add_edge(u, v, weight_years=wy, weight_projects=ep[(u, v)], dist_years=1.0 / wy, edge_layer=elayer, cross_jurisdiction=is_cj)
     return G
-
 
 def main():
     assert len(PROJECTS) == 46, f"Expected 46 projects, got {len(PROJECTS)}"
 
-    # 1. Textual analysis of all 46 raw official archives
     txt_rows = run_textual_analysis()
 
-    # 2. Save Master Coded Dataset CSVs into data/coded_dataset/
     proj_csv_rows = []
     ext_csv_rows = []
     nh_csv_rows = []
@@ -1099,7 +1051,6 @@ def main():
     write_csv(CODED_DIR / "02_human_external_actors.csv", list(ext_csv_rows[0].keys()), ext_csv_rows)
     write_csv(CODED_DIR / "03_nonhuman_actors_mapping.csv", list(nh_csv_rows[0].keys()), nh_csv_rows)
 
-    # 3. Build Heterogeneous Network & Ablation Networks
     G_full, G_human, G_nonhuman, node_meta = build_networks()
 
     ablation_rows = [
@@ -1112,7 +1063,6 @@ def main():
     ]
     write_csv(NET_DIR / "ablation_comparison.csv", list(ablation_rows[0].keys()), ablation_rows)
 
-    # 4. Node-level Centrality, Structural Holes (Burt Constraint & Effective Size), k-core, Resilience Ratio
     bet_w = nx.betweenness_centrality(G_full, weight="dist_years", normalized=True)
     bet_unw = nx.betweenness_centrality(G_full, normalized=True)
     clo_w = nx.closeness_centrality(G_full, distance="dist_years")
@@ -1127,7 +1077,6 @@ def main():
         for nd in cset:
             node_comm[nd] = ci
 
-    # Also compute per-node project count & duration-weighted participation
     node_proj_cnt = Counter()
     node_dur_sum = Counter()
     for p in PROJECTS:
@@ -1185,18 +1134,15 @@ def main():
     edge_rows.sort(key=lambda r: (-r["weight_years"], r["edge_layer"], r["source"]))
     write_csv(NET_DIR / "edges_full.csv", list(edge_rows[0].keys()), edge_rows)
 
-    # 5. Targeted Removal & Duration Weighting Sensitivity Analysis
     def remove_nodes_copy(G, drop_fn):
         keep = [n for n, d in G.nodes(data=True) if not drop_fn(n, d)]
         return ordered_subgraph(G, keep)
 
-    # Sub-networks by project duration (1-year vs multi-year)
     G_1yr = build_project_subset_graph([p for p in PROJECTS if p["duration_years"] == 1], node_meta)
     G_multi = build_project_subset_graph([p for p in PROJECTS if p["duration_years"] >= 2], node_meta)
     G_1yr_H = ordered_subgraph(G_1yr, [n for n, d in G_1yr.nodes(data=True) if d["layer"].startswith("人类")])
     G_multi_H = ordered_subgraph(G_multi, [n for n, d in G_multi.nodes(data=True) if d["layer"].startswith("人类")])
 
-    # Targeted removals from G_full and G_human
     top3_nh = [r["node_id"] for r in sorted([x for x in node_rows if x["layer"] == "非人-技术载体"], key=lambda x: -x["betweenness_full_w"])[:3]]
     sens_specs = [
         ("基准：完整人—物异质加权网络", G_full),
@@ -1221,7 +1167,6 @@ def main():
         sens_rows.append(m)
     write_csv(NET_DIR / "targeted_removal_sensitivity.csv", list(sens_rows[0].keys()), sens_rows)
 
-    # 6. STEM vs Comprehensive & 3-Region Comparisons
     def group_profile(group_name, sub_projs):
         n_p = len(sub_projs)
         G_sub = build_project_subset_graph(sub_projs, node_meta)
@@ -1266,7 +1211,6 @@ def main():
     ]
     write_csv(NET_DIR / "subnetwork_3regions.csv", list(reg_rows[0].keys()), reg_rows)
 
-    # 7. Non-human category breakdown (STEM vs Comprehensive & duration weight)
     nh_summary = []
     for code, name in NONHUMAN_DICT.items():
         sub = [p for p in PROJECTS if code in p["nonhuman_nodes"]]
@@ -1292,7 +1236,6 @@ def main():
     nh_summary.sort(key=lambda r: (-r["n_projects"], -r["total_duration_weight"]))
     write_csv(TAB_DIR / "Table_nonhuman_carriers.csv", list(nh_summary[0].keys()), nh_summary)
 
-    # 8. University sample composition table (11 universities)
     uni_order = [
         "广东工业大学", "华南理工大学", "南方科技大学", "中山大学", "深圳大学",
         "香港科技大学", "香港理工大学", "香港大学", "香港中文大学",
@@ -1319,7 +1262,6 @@ def main():
         })
     write_csv(TAB_DIR / "Table_university_sample.csv", list(uni_rows[0].keys()), uni_rows)
 
-    # 9. Print comprehensive verification digest
     print("=== 1. SAMPLE OVERVIEW (N=46, 11 Universities) ===")
     for r in type_rows:
         print(f"  {r['group']:10s} | {r['n_universities']:2d}校 {r['n_projects']:2d}项 | H={r['H_pct']:5.1f}% C={r['C_pct']:5.1f}% X={r['X_pct']:4.1f}% R={r['R_pct']:5.1f}% V={r['V_pct']:4.1f}% | 均持续年数={r['mean_duration_years']:.2f} | 均校外伙伴={r['mean_external_actors']:.2f} | 非人载体H'={r['nonhuman_shannon_H']:.3f}")
@@ -1349,7 +1291,6 @@ def main():
     for r in nh_summary:
         print(f"  {r['code']} {r['name']:14s} | N={r['n_projects']:2d} ({r['pct_projects']:4.1f}%) | 理工={r['stem_n']:2d} 综合={r['comp_n']:2d} | 粤{r['gd_n']}/港{r['hk_n']}/澳{r['mo_n']} | 权重={r['total_duration_weight']:2d} 均年={r['mean_duration']:.2f} | betFull={r['full_betweenness_w']:.4f}")
 
-    # Save master JSON summary for downstream R & manuscript scripts
     summary = {
         "n_projects": len(PROJECTS),
         "n_universities": len(UNI_META),
@@ -1369,7 +1310,6 @@ def main():
     }
     (NET_DIR / "network_metrics_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print("\nALL DATA & NETWORK OUTPUTS SAVED TO data/ SUCCESSFULLY!")
-
 
 if __name__ == "__main__":
     main()

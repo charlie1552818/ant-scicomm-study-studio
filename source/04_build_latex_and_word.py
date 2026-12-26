@@ -1,18 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-三稿同源构建与质量审计引擎（学术管理目录正式版）：
-1. 对 manuscript_content.py 与全部表格执行全项硬门禁审计：
-   - 零防御性表达（而非 / 不是……而是 / 并非 / 并不是）、零拟人禁用词（擅长）、零禁用词（基线）
-   - 零小括号 () / （） 与零【】门禁（中文正文、标题、图题、表题、表注全覆盖）
-   - 100% 本地浏览器归档 PDF 存在性与零未使用文献门禁（严格仅用 reference/core/ 已归档原件）
-   - 零绿色文字门禁（全黑正文字体，彻底清除 PINE_RGB）
-2. 按正文首次出现顺序自动生成 GB/T 7714 顺序编码（[1]..[N]）
-3. 生成 build/latex/journal/ 双栏《科技管理研究》(stmr.cls) .tex
-4. 直接同步生成根目录 Word 工作稿：
-   academic management/行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径_word.docx
-   （绝不触碰只读的 *_original.docx！）
-"""
-
 import argparse
 import pathlib
 import re
@@ -23,7 +8,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 
 import docx
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Pt, RGBColor
@@ -37,9 +22,9 @@ FIG_DIR = LATEX_DIR / "figures"
 LATEX_DIR.mkdir(parents=True, exist_ok=True)
 
 CITE_RE = re.compile(r"\[@([^\]]+)\]")
-P_RE = re.compile(r"(?<![A-Za-z\\])p(?=[=<值])")  # 统计量 p 排斜体
+HL_RE = re.compile(r"\[\[HL:(.*?)\]\]", re.S)
+P_RE = re.compile(r"(?<![A-Za-z\\])p(?=[=<值])")
 BLACK_RGB = (0x00, 0x00, 0x00)
-
 
 def extract_citation_order(blocks):
     order = []
@@ -57,7 +42,6 @@ def extract_citation_order(blocks):
                     order.append(k)
     return order, {k: i + 1 for i, k in enumerate(order)}
 
-
 def format_num_ranges(nums):
     nums = sorted(set(nums))
     ranges = []
@@ -70,7 +54,6 @@ def format_num_ranges(nums):
             start = prev = n
     ranges.append(f"{start}-{prev}" if prev - start >= 2 else (f"{start},{prev}" if prev == start + 1 else f"{start}"))
     return "[" + ",".join(ranges) + "]"
-
 
 def run_quality_audits(metadata, blocks, tables, cite_order, strict=False):
     prose_items = [
@@ -98,7 +81,7 @@ def run_quality_audits(metadata, blocks, tables, cite_order, strict=False):
     punct_hits = []
     defensive_hits = []
     for loc, txt in prose_items:
-        txt_no_cite = CITE_RE.sub("", txt)
+        txt_no_cite = HL_RE.sub(r"\1", CITE_RE.sub("", txt))
         txt_no_en_paren = english_term_paren_re.sub("", txt_no_cite)
         m_p = forbidden_punct_re.findall(txt_no_en_paren)
         if m_p:
@@ -107,11 +90,9 @@ def run_quality_audits(metadata, blocks, tables, cite_order, strict=False):
         if m_d:
             defensive_hits.append((loc, m_d, txt_no_cite[:90]))
 
-    def cn_len(s):
-        return len(re.sub(r"\[@[^\]]+\]|\s+", "", s))
-
-    abs_len = cn_len(metadata["abstract_cn"])
-    body_len = sum(cn_len(b["text"]) for b in blocks if b["type"] == "para")
+    strip_re = re.compile(r"\[@[^\]]+\]|\[\[HL:|\]\]|\s+")
+    abs_len = len(strip_re.sub("", metadata["abstract_cn"]))
+    body_len = sum(len(strip_re.sub("", b["text"])) for b in blocks if b["type"] == "para")
     abs_quant_hits = re.findall(r"\d+\.\d+|\d+\s*[%％]|p\s*[=<]|[%％]", metadata["abstract_cn"] + " " + metadata["abstract_en"], flags=re.I)
 
     missing_pdfs = []
@@ -141,7 +122,6 @@ def run_quality_audits(metadata, blocks, tables, cite_order, strict=False):
         assert len(defensive_hits) == 0, f"[STRICT] Defensive/banned phrases found: {defensive_hits}"
         print("  >> ALL STRICT QUALITY GATES PASSED (0 VIOLATIONS)!\n")
 
-
 def tex_escape(s):
     s = str(s)
     s = s.replace("\\", r"\textbackslash{}")
@@ -159,8 +139,7 @@ def tex_escape(s):
     s = P_RE.sub(r"\\textit{p}", s)
     return s
 
-
-def render_para_tex(text, sup_cite=True):
+def _render_cites_tex(text, sup_cite=True):
     parts = []
     pos = 0
     for m in CITE_RE.finditer(text):
@@ -178,6 +157,18 @@ def render_para_tex(text, sup_cite=True):
         parts.append(tex_escape(tail))
     return "".join(parts)
 
+def render_para_tex(text, sup_cite=True):
+    parts = []
+    pos = 0
+    for m in HL_RE.finditer(text):
+        if m.start() > pos:
+            parts.append(_render_cites_tex(text[pos:m.start()], sup_cite=sup_cite))
+        inner = _render_cites_tex(m.group(1), sup_cite=sup_cite)
+        parts.append(f"\\hlmod{{{inner}}}")
+        pos = m.end()
+    if pos < len(text):
+        parts.append(_render_cites_tex(text[pos:], sup_cite=sup_cite))
+    return "".join(parts)
 
 def make_tex_table(tbl, label_key, rows_override=None, title_override=None, show_note=True):
     rows = rows_override if rows_override is not None else tbl["rows"]
@@ -191,7 +182,22 @@ def make_tex_table(tbl, label_key, rows_override=None, title_override=None, show
     spec = "@{}" + "".join(col_specs) + "@{}"
 
     tbl_num = tbl["id"].replace("表", "").replace("附", "").strip()
-    fsize = r"\fontsize{8.0pt}{10.0pt}\selectfont" if ncols >= 9 else r"\fontsize{9.0pt}{11.5pt}\selectfont"
+    if label_key == "T_CARRIER_MAT":
+        fsize, tsep = r"\fontsize{7.8pt}{9.8pt}\selectfont", "1.8pt"
+    elif label_key == "T_CASE":
+        fsize, tsep = r"\fontsize{7.4pt}{9.5pt}\selectfont", "2.5pt"
+    elif label_key in ("T_KEYSTONE", "T_ANCHOR"):
+        fsize, tsep = r"\fontsize{8.2pt}{10.4pt}\selectfont", "2.0pt"
+    elif label_key == "T2":
+        fsize, tsep = r"\fontsize{7.4pt}{9.4pt}\selectfont", "1.7pt"
+    elif ncols >= 9:
+        fsize, tsep = r"\fontsize{8.0pt}{10.0pt}\selectfont", "2.6pt"
+    elif label_key == "T4":
+        fsize, tsep = r"\fontsize{8.0pt}{10.2pt}\selectfont", "1.8pt"
+    elif label_key == "T_ROLE":
+        fsize, tsep = r"\fontsize{8.5pt}{10.8pt}\selectfont", "2.2pt"
+    else:
+        fsize, tsep = r"\fontsize{9.0pt}{11.5pt}\selectfont", "3.0pt"
     lines = [
         r"\begin{table}[htbp]",
         r"\centering",
@@ -199,20 +205,26 @@ def make_tex_table(tbl, label_key, rows_override=None, title_override=None, show
         f"\\caption{{{tex_escape(title)}}}",
         f"\\label{{tab:{label_key}}}",
         fsize,
-        r"\setlength{\tabcolsep}{3.0pt}",
+        f"\\setlength{{\\tabcolsep}}{{{tsep}}}",
         r"\renewcommand{\arraystretch}{1.12}",
         f"\\begin{{tabularx}}{{\\textwidth}}{{{spec}}}",
         r"\toprule",
-        " & ".join(f"\\textbf{{{tex_escape(h)}}}" for h in tbl["headers"]) + r" \\",
+        " & ".join(tbl["tex_headers"] if tbl.get("tex_headers") else [f"\\textbf{{{tex_escape(h)}}}" for h in tbl["headers"]]) + r" \\",
         r"\midrule",
     ]
+    midrules_after = set(tbl.get("midrules_after", []))
+    bold_rows = set(tbl.get("bold_rows", []))
     for ri, row in enumerate(rows):
-        is_total = (label_key in ("T2", "T9") and ri == len(rows) - 1)
+        is_total = (label_key == "T2" and ri == len(rows) - 1)
         if is_total:
             lines.append(r"\midrule")
             lines.append(" & ".join(f"\\textbf{{{tex_escape(c)}}}" for c in row) + r" \\")
+        elif ri in bold_rows:
+            lines.append(" & ".join(f"\\textbf{{{tex_escape(c)}}}" for c in row) + r" \\")
         else:
             lines.append(" & ".join(tex_escape(c) for c in row) + r" \\")
+        if ri in midrules_after:
+            lines.append(r"\midrule")
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabularx}")
     if show_note and tbl.get("note"):
@@ -224,10 +236,9 @@ def make_tex_table(tbl, label_key, rows_override=None, title_override=None, show
     lines.append(r"\end{table}")
     return "\n".join(lines)
 
-
 def make_tex_appendix_longtable(tbl):
     ncols = len(tbl["headers"])
-    # 14.66cm printable width minus 12*2.2pt (~0.93cm) tabcolsep -> 13.55cm pure column budget (0pt overfull)
+
     widths_cm = [round(13.55 * w, 2) for w in tbl["widths"]]
     col_specs = []
     for wcm, al in zip(widths_cm, tbl["aligns"]):
@@ -237,9 +248,9 @@ def make_tex_appendix_longtable(tbl):
 
     hdr_line = " & ".join(f"\\textbf{{{tex_escape(h)}}}" for h in tbl["headers"]) + r" \\"
     lines = [
-        r"{\fontsize{8.0pt}{10.5pt}\selectfont",
+        r"{\fontsize{7.8pt}{9.8pt}\selectfont",
         r"\setlength{\tabcolsep}{2.2pt}",
-        r"\renewcommand{\arraystretch}{1.08}",
+        r"\renewcommand{\arraystretch}{1.02}",
         r"\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}",
         f"\\begin{{longtable}}{{{spec}}}",
         f"\\caption*{{\\fontsize{{10.5pt}}{{13.1pt}}\\selectfont\\bfseries 附表\\,A1\\quad {tex_escape(tbl['title'])}}}\\\\",
@@ -266,9 +277,8 @@ def make_tex_appendix_longtable(tbl):
             lines.append(f"\\origtabnote{{{tex_escape(note_str)}}}")
     return "\n".join(lines)
 
-
 def build_latex(metadata, blocks, tables, cite_order):
-    """生成严格沿用 _original.docx 单栏版式与字体配置（黑体 18pt 主标题 + 宋体 12pt 1.25 倍行距正文 + Times New Roman 英文）的 XeLaTeX 源稿。"""
+
     out = [
         r"% !TEX program = xelatex",
         r"\documentclass[a4paper,12pt,fontset=none]{ctexart}",
@@ -284,7 +294,88 @@ def build_latex(metadata, blocks, tables, cite_order):
         r"\newCJKfontfamily\songti[BoldFont=SimSun,BoldFeatures={FakeBold=2.2}]{SimSun}",
         r"\xeCJKsetup{AllowBreakBetweenPuncts=false}",
         r"\usepackage{amsmath,amssymb}",
-        r"\usepackage{graphicx,booktabs,array,tabularx,longtable,caption,float,placeins}",
+        r"\usepackage{xcolor}",
+        r"\usepackage{zref-savepos,zref-abspage}",
+        r"\usepackage{tikz}",
+        r"\definecolor{hlY}{HTML}{FFF3A1}",
+        r"\newcounter{hlcnt}",
+        r"\makeatletter",
+        r"\gdef\hl@queue{}",
+        r"\newcommand{\hlmod}[1]{%",
+        r"  \stepcounter{hlcnt}%",
+        r"  \edef\hl@id{\thehlcnt}%",
+        r"  \leavevmode\zsavepos{hlS-\hl@id}\zref@labelbyprops{hlP-\hl@id}{abspage}%",
+        r"  #1%",
+        r"  \zsavepos{hlE-\hl@id}\zref@labelbyprops{hlQ-\hl@id}{abspage}%",
+        r"  \edef\hl@do{\noexpand\hl@register{\hl@id}}%",
+        r"  \hl@do",
+        r"}",
+        r"\newcommand{\hl@register}[1]{%",
+        r"  \zref@ifrefundefined{hlS-#1}{}{% ",
+        r"    \zref@ifrefundefined{hlE-#1}{}{% ",
+        r"      \edef\hl@item{\noexpand\hl@draw%",
+        r"        {\zref@extractdefault{hlP-#1}{abspage}{0}}%",
+        r"        {\zref@extractdefault{hlQ-#1}{abspage}{0}}%",
+        r"        {\zposx{hlS-#1}}{\zposy{hlS-#1}}%",
+        r"        {\zposx{hlE-#1}}{\zposy{hlE-#1}}%",
+        r"        {\the\dimexpr\baselineskip\relax}%",
+        r"        {\the\dimexpr 3.17cm\relax}%",
+        r"        {\the\dimexpr \paperwidth-3.17cm\relax}%",
+        r"        {\the\dimexpr \paperheight-2.54cm-0.95em\relax}%",
+        r"        {\the\dimexpr 2.54cm+0.25em\relax}}%",
+        r"      \xdef\hl@queue{\unexpanded\expandafter{\hl@queue}\unexpanded\expandafter{\hl@item}}%",
+        r"    }%",
+        r"  }%",
+        r"}",
+        r"\newcommand{\hl@box}[4]{\fill[hlY] (#1, #2) rectangle (#3, #4);}",
+        r"\newcommand{\hl@draw}[9]{%",
+        r"  \def\hl@dpS{#1}\def\hl@dpE{#2}\def\hl@dxS{#3sp}\def\hl@dyS{#4sp}\def\hl@dxE{#5sp}\def\hl@dyE{#6sp}\def\hl@dls{#7}\def\hl@dxL{#8}\def\hl@dxR{#9}%",
+        r"  \hl@draw@cont",
+        r"}",
+        r"\newcommand{\hl@draw@cont}[2]{%",
+        r"  \def\hl@dyT{#1}\def\hl@dyB{#2}%",
+        r"  \edef\hl@cur{\the\value{abspage}}%",
+        r"  \ifnum\hl@dpS=\hl@cur\relax",
+        r"    \ifnum\hl@dpE=\hl@cur\relax",
+        r"      \ifdim\dimexpr\hl@dyS-\hl@dyE\relax<4pt",
+        r"        \hl@box{\hl@dxS}{\dimexpr\hl@dyS-0.20em}{\hl@dxE}{\dimexpr\hl@dyS+0.92em}%",
+        r"      \else",
+        r"        \hl@box{\hl@dxS}{\dimexpr\hl@dyS-0.20em}{\hl@dxR}{\dimexpr\hl@dyS+0.92em}%",
+        r"        \edef\hl@yc{\the\dimexpr\hl@dyS-\hl@dls\relax}%",
+        r"        \@whiledim\dimexpr\hl@yc-\hl@dyE\relax>4pt\do{%",
+        r"          \hl@box{\hl@dxL}{\dimexpr\hl@yc-0.20em}{\hl@dxR}{\dimexpr\hl@yc+0.92em}%",
+        r"          \edef\hl@yc{\the\dimexpr\hl@yc-\hl@dls\relax}%",
+        r"        }%",
+        r"        \hl@box{\hl@dxL}{\dimexpr\hl@dyE-0.20em}{\hl@dxE}{\dimexpr\hl@dyE+0.92em}%",
+        r"      \fi",
+        r"    \else",
+        r"      \hl@box{\hl@dxS}{\dimexpr\hl@dyS-0.20em}{\hl@dxR}{\dimexpr\hl@dyS+0.92em}%",
+        r"      \edef\hl@yc{\the\dimexpr\hl@dyS-\hl@dls\relax}%",
+        r"      \@whiledim\dimexpr\hl@yc\relax>\dimexpr\hl@dyB-4pt\relax\do{%",
+        r"        \hl@box{\hl@dxL}{\dimexpr\hl@yc-0.20em}{\hl@dxR}{\dimexpr\hl@yc+0.92em}%",
+        r"        \edef\hl@yc{\the\dimexpr\hl@yc-\hl@dls\relax}%",
+        r"      }%",
+        r"    \fi",
+        r"  \else",
+        r"    \ifnum\hl@dpE=\hl@cur\relax",
+        r"      \edef\hl@yc{\the\dimexpr\hl@dyE+\hl@dls\relax}%",
+        r"      \@whiledim\dimexpr\hl@yc\relax<\dimexpr\hl@dyT+4pt\relax\do{%",
+        r"        \hl@box{\hl@dxL}{\dimexpr\hl@yc-0.20em}{\hl@dxR}{\dimexpr\hl@yc+0.92em}%",
+        r"        \edef\hl@yc{\the\dimexpr\hl@yc+\hl@dls\relax}%",
+        r"      }%",
+        r"      \hl@box{\hl@dxL}{\dimexpr\hl@dyE-0.20em}{\hl@dxE}{\dimexpr\hl@dyE+0.92em}%",
+        r"    \fi",
+        r"  \fi",
+        r"}",
+        r"\AddToHook{shipout/background}{%",
+        r"  \put(0,-\paperheight){%",
+        r"    \begin{tikzpicture}[overlay, x=1pt, y=1pt]",
+        r"      \hl@queue",
+        r"    \end{tikzpicture}%",
+        r"  }%",
+        r"}",
+        r"\makeatother",
+        r"\usepackage{graphicx,booktabs,array,tabularx,longtable,caption,float,placeins,makecell}",
         r"\usepackage{cite}",
         r"\renewcommand{\citedash}{--}",
         r"\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}",
@@ -298,11 +389,13 @@ def build_latex(metadata, blocks, tables, cite_order):
         r"\setlength{\lightrulewidth}{0.5pt}",
         r"\setlength{\cmidrulewidth}{0.5pt}",
         r"\pagestyle{plain}",
+        r"\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{10pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother",
+        r"\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.85}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.78}",
         r"\DeclareCaptionFont{origcap}{\fontsize{10.5pt}{13.1pt}\selectfont\rmfamily\songti\bfseries}",
         r"\captionsetup{font=origcap,labelfont=origcap,labelsep=quad,skip=4pt}",
         r"\captionsetup[table]{font=origcap,labelfont=origcap,position=top}",
         r"\captionsetup[figure]{font=origcap,labelfont=origcap,position=bottom}",
-        r"\newcommand{\origtabnote}[1]{\par\vspace{3pt}\noindent{\fontsize{9.5pt}{12pt}\selectfont\rmfamily\songti #1}\par}",
+        r"\newcommand{\origtabnote}[1]{\par\vspace{3pt}{\normalfont\fontsize{9.5pt}{11.8pt}\selectfont\rmfamily\songti\leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil\noindent #1\par}}",
         r"\ctexset{",
         r"  section={",
         r"    format=\raggedright\fontsize{12pt}{15pt}\selectfont\rmfamily\songti\bfseries,",
@@ -319,12 +412,12 @@ def build_latex(metadata, blocks, tables, cite_order):
         r"}",
         r"\makeatletter",
         r"\renewenvironment{thebibliography}[1]{%",
-        r"  \FloatBarrier\par\vspace{12pt}\noindent{\fontsize{12pt}{15pt}\selectfont\songti\bfseries 参考文献：}\par\vspace{4pt}%",
+        r"  \FloatBarrier\par\vspace{12pt}\noindent{\normalfont\fontsize{12pt}{15pt}\selectfont\rmfamily\songti\bfseries 参考文献：}\par\vspace{4pt}%",
         r"  \list{\@biblabel{\@arabic\c@enumiv}}{%",
         r"    \fontsize{10.5pt}{13.1pt}\selectfont\songti",
         r"    \settowidth\labelwidth{\@biblabel{#1}}%",
         r"    \leftmargin\labelwidth\advance\leftmargin\labelsep",
-        r"    \itemsep=1.5pt\parsep=0pt\topsep=0pt",
+        r"    \itemsep=0.6pt\parsep=0pt\topsep=0pt",
         r"    \usecounter{enumiv}\let\p@enumiv\@empty",
         r"    \renewcommand\theenumiv{\@arabic\c@enumiv}%",
         r"  }\sloppy\clubpenalty4000\widowpenalty4000",
@@ -382,9 +475,10 @@ def build_latex(metadata, blocks, tables, cite_order):
                 out.append("")
         elif tp == "figure":
             fig_idx += 1
+            wtex = blk.get("width_tex", r"0.98\textwidth")
             out.append(r"\begin{figure}[htbp]")
             out.append(r"\centering")
-            out.append(f"\\includegraphics[width=0.98\\textwidth]{{figures/{blk['file']}}}")
+            out.append(f"\\includegraphics[width={wtex}]{{figures/{blk['file']}}}")
             out.append(f"\\caption{{{tex_escape(blk['caption'])}}}")
             out.append(f"\\label{{fig:fig{fig_idx}}}")
             if blk.get("note"):
@@ -407,10 +501,6 @@ def build_latex(metadata, blocks, tables, cite_order):
     print(f"Wrote Original-Layout LaTeX -> {tex_path}")
     return tex_path
 
-
-# ==============================================================================
-# WORD GENERATOR (Single-Column Clean Black Draft -> Root *_word.docx)
-# ==============================================================================
 def enable_cjk_kinsoku(p):
     pPr = p._p.get_or_add_pPr()
     for tag, val in [("w:kinsoku", "1"), ("w:overflowPunct", "1"), ("w:topLinePunct", "0"),
@@ -422,14 +512,15 @@ def enable_cjk_kinsoku(p):
         el.set(qn("w:val"), val)
         pPr.append(el)
 
-
-def set_run_font(run, ea_font="宋体", ascii_font="Times New Roman", size_pt=12.0, bold=False, italic=False, superscript=False):
+def set_run_font(run, ea_font="宋体", ascii_font="Times New Roman", size_pt=12.0, bold=False, italic=False, superscript=False, highlight=False):
     run.font.name = ascii_font
     run.font.size = Pt(size_pt)
     run.bold = bold
     run.italic = italic
     run.font.superscript = superscript
     run.font.color.rgb = RGBColor(*BLACK_RGB)
+    if highlight:
+        run.font.highlight_color = WD_COLOR_INDEX.YELLOW
     rPr = run._r.get_or_add_rPr()
     rFonts = rPr.find(qn("w:rFonts"))
     if rFonts is None:
@@ -446,18 +537,30 @@ def set_run_font(run, ea_font="宋体", ascii_font="Times New Roman", size_pt=12
     lang.set(qn("w:val"), "en-US")
     lang.set(qn("w:eastAsia"), "zh-CN")
 
+def add_text_runs(p, seg, size_pt, bold=False, highlight=False):
 
-def add_text_runs(p, seg, size_pt, bold=False):
-    """写入文本，统计量 p 以斜体呈现。"""
     pos = 0
     for m in P_RE.finditer(seg):
         if m.start() > pos:
-            set_run_font(p.add_run(seg[pos:m.start()]), "宋体", "Times New Roman", size_pt=size_pt, bold=bold)
-        set_run_font(p.add_run("p"), "宋体", "Times New Roman", size_pt=size_pt, bold=bold, italic=True)
+            set_run_font(p.add_run(seg[pos:m.start()]), "宋体", "Times New Roman", size_pt=size_pt, bold=bold, highlight=highlight)
+        set_run_font(p.add_run("p"), "宋体", "Times New Roman", size_pt=size_pt, bold=bold, italic=True, highlight=highlight)
         pos = m.end()
     if pos < len(seg):
-        set_run_font(p.add_run(seg[pos:]), "宋体", "Times New Roman", size_pt=size_pt, bold=bold)
+        set_run_font(p.add_run(seg[pos:]), "宋体", "Times New Roman", size_pt=size_pt, bold=bold, highlight=highlight)
 
+def _add_cites_segment(p, seg_text, cite_map, size_pt, highlight=False):
+    pos = 0
+    for m in CITE_RE.finditer(seg_text):
+        seg = seg_text[pos:m.start()]
+        if seg:
+            add_text_runs(p, seg, size_pt, highlight=highlight)
+        keys = [k.strip().lstrip("@") for k in m.group(1).split(";")]
+        nums = [cite_map[k] for k in keys]
+        set_run_font(p.add_run(format_num_ranges(nums)), "宋体", "Times New Roman", size_pt=size_pt, superscript=True, highlight=highlight)
+        pos = m.end()
+    tail = seg_text[pos:]
+    if tail:
+        add_text_runs(p, tail, size_pt, highlight=highlight)
 
 def add_para_with_cites(doc, text, cite_map, size_pt=12.0, fli_pt=24.0, line_spacing=1.25):
     p = doc.add_paragraph()
@@ -469,19 +572,14 @@ def add_para_with_cites(doc, text, cite_map, size_pt=12.0, fli_pt=24.0, line_spa
     pf.space_before = Pt(0)
     pf.space_after = Pt(0)
     pos = 0
-    for m in CITE_RE.finditer(text):
-        seg = text[pos:m.start()]
-        if seg:
-            add_text_runs(p, seg, size_pt)
-        keys = [k.strip().lstrip("@") for k in m.group(1).split(";")]
-        nums = [cite_map[k] for k in keys]
-        set_run_font(p.add_run(format_num_ranges(nums)), "宋体", "Times New Roman", size_pt=size_pt, superscript=True)
+    for m in HL_RE.finditer(text):
+        if m.start() > pos:
+            _add_cites_segment(p, text[pos:m.start()], cite_map, size_pt, highlight=False)
+        _add_cites_segment(p, m.group(1), cite_map, size_pt, highlight=True)
         pos = m.end()
-    tail = text[pos:]
-    if tail:
-        add_text_runs(p, tail, size_pt)
+    if pos < len(text):
+        _add_cites_segment(p, text[pos:], cite_map, size_pt, highlight=False)
     return p
-
 
 def set_cell_borders(cell, top=None, bottom=None, left="nil", right="nil"):
     tcPr = cell._tc.get_or_add_tcPr()
@@ -502,7 +600,6 @@ def set_cell_borders(cell, top=None, bottom=None, left="nil", right="nil"):
         tcBorders.append(el)
     tcPr.append(tcBorders)
 
-
 def set_cell_margins(cell, top=50, bottom=50, left=60, right=60):
     tcPr = cell._tc.get_or_add_tcPr()
     tcMar = OxmlElement("w:tcMar")
@@ -512,7 +609,6 @@ def set_cell_margins(cell, top=50, bottom=50, left=60, right=60):
         el.set(qn("w:type"), "dxa")
         tcMar.append(el)
     tcPr.append(tcMar)
-
 
 def add_three_line_table(doc, tbl, total_width_cm=14.66):
     pc = doc.add_paragraph()
@@ -542,7 +638,8 @@ def add_three_line_table(doc, tbl, total_width_cm=14.66):
     tblPr.append(parse_xml(f'<w:tblLayout {nsdecls("w")} w:type="fixed"/>'))
 
     col_widths_cm = [round(total_width_cm * w, 3) for w in tbl["widths"]]
-    font_sz = 8.0 if ncols >= 9 else 9.0
+    font_sz = 7.5 if ncols >= 12 else (8.0 if ncols >= 9 else 8.5 if ncols >= 6 else 9.0)
+    cell_lr = 24 if ncols >= 12 else 45
 
     hdr_row = wtbl.rows[0]
     trPr = hdr_row._tr.get_or_add_trPr()
@@ -553,7 +650,7 @@ def add_three_line_table(doc, tbl, total_width_cm=14.66):
         cell.width = Cm(col_widths_cm[ci])
         cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         set_cell_borders(cell, top=("single", 9), bottom=("single", 6))
-        set_cell_margins(cell, top=55, bottom=55, left=45, right=45)
+        set_cell_margins(cell, top=55, bottom=55, left=cell_lr, right=cell_lr)
         p = cell.paragraphs[0]
         enable_cjk_kinsoku(p)
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER if tbl["aligns"][ci] == "c" else WD_ALIGN_PARAGRAPH.LEFT
@@ -563,22 +660,25 @@ def add_three_line_table(doc, tbl, total_width_cm=14.66):
         p.paragraph_format.keep_with_next = True
         set_run_font(p.add_run(htext), "宋体", "Times New Roman", size_pt=font_sz, bold=True)
 
-    has_total = tbl["id"] in ("表 2", "表 9")
-    keep_whole = (len(tbl["rows"]) <= 7)
+    has_total = (tbl["id"] == "表 2")
+    midrules_after = set(tbl.get("midrules_after", []))
+    bold_rows = set(tbl.get("bold_rows", []))
+    keep_whole = (len(tbl["rows"]) <= 10)
     for ri, rdata in enumerate(tbl["rows"]):
         row = wtbl.rows[ri + 1]
         rPr = row._tr.get_or_add_trPr()
         rPr.append(OxmlElement("w:cantSplit"))
         is_last = (ri == len(tbl["rows"]) - 1)
         is_tot_row = (has_total and is_last)
+        is_bold_row = is_tot_row or (ri in bold_rows)
         for ci, val in enumerate(rdata):
             cell = row.cells[ci]
             cell.width = Cm(col_widths_cm[ci])
             cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
             top_b = ("single", 6) if is_tot_row else None
-            bot_b = ("single", 9) if is_last else None
+            bot_b = ("single", 9) if is_last else (("single", 5) if ri in midrules_after else None)
             set_cell_borders(cell, top=top_b, bottom=bot_b)
-            set_cell_margins(cell, top=34, bottom=34, left=45, right=45)
+            set_cell_margins(cell, top=34, bottom=34, left=cell_lr, right=cell_lr)
             p = cell.paragraphs[0]
             enable_cjk_kinsoku(p)
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER if tbl["aligns"][ci] == "c" else WD_ALIGN_PARAGRAPH.LEFT
@@ -587,7 +687,7 @@ def add_three_line_table(doc, tbl, total_width_cm=14.66):
             p.paragraph_format.space_after = Pt(0)
             if keep_whole or is_last:
                 p.paragraph_format.keep_with_next = True
-            set_run_font(p.add_run(str(val)), "宋体", "Times New Roman", size_pt=font_sz, bold=is_tot_row)
+            set_run_font(p.add_run(str(val)), "宋体", "Times New Roman", size_pt=font_sz, bold=is_bold_row)
 
     if tbl.get("note"):
         pn = doc.add_paragraph()
@@ -603,7 +703,6 @@ def add_three_line_table(doc, tbl, total_width_cm=14.66):
         else:
             set_run_font(pn.add_run(note_text), "宋体", "Times New Roman", size_pt=9.0)
 
-
 def add_page_number_footer(section):
     footer = section.footer
     p = footer.paragraphs[0]
@@ -618,16 +717,14 @@ def add_page_number_footer(section):
     ]:
         r._r.append(parse_xml(xml_frag))
 
-
 def word_order(blocks):
-    """Word 图表不浮动：按各块的 word_move 前后移动，避免图表换页造成大片留白；LaTeX 版不受影响。"""
+
     seq = list(blocks)
     for blk in blocks:
         if blk.get("word_move"):
             i = next(n for n, b in enumerate(seq) if b is blk)
             seq.insert(i + blk["word_move"], seq.pop(i))
     return seq
-
 
 def build_word(metadata, blocks, tables, cite_order, cite_map):
     doc = docx.Document()
@@ -752,7 +849,7 @@ def build_word(metadata, blocks, tables, cite_order, cite_map):
             pi.paragraph_format.space_before = Pt(8)
             pi.paragraph_format.space_after = Pt(2)
             pi.paragraph_format.keep_with_next = True
-            pi.add_run().add_picture(str(img_path), width=Cm(14.6))
+            pi.add_run().add_picture(str(img_path), width=Cm(blk.get("width_cm", 14.6)))
 
             pfcap = doc.add_paragraph()
             pfcap.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -793,7 +890,6 @@ def build_word(metadata, blocks, tables, cite_order, cite_map):
     doc.save(str(docx_path))
     print(f"Wrote Synced Root Word -> {docx_path}")
     return docx_path
-
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

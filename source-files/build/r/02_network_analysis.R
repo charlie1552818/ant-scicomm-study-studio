@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# 粤港澳大湾区 11 校 46 项科技传播项目人—物异质加权协同网络 R (igraph) 独立复核脚本
-# 独立复核：完整网络 G_full、去非人纯人类网络 G_-N、去人类纯非人网络 G_-H 的节点数、连边数、
-# 密度、最大连通子图占比、连通分支数、加权全局效率、平均强度、Louvain 模块度与加权中介中心性
 suppressPackageStartupMessages({
   library(igraph)
   library(jsonlite)
@@ -62,7 +58,7 @@ summarize_g <- function(g, label) {
 }
 
 res <- list(
-  full = summarize_g(g_full, "完整人—物异质加权网络"),
+  full = summarize_g(g_full, "完整协同网络"),
   human_only = summarize_g(g_human, "去除非人行动者：纯人类网络"),
   nonhuman_only = summarize_g(g_nonhuman, "去除人类行动者：纯非人网络")
 )
@@ -75,7 +71,6 @@ for (nm in names(res)) {
               r$components, r$global_eff_w, r$global_eff_unw, r$mean_strength, r$louvain_modularity_Q))
 }
 
-# Verify top-5 weighted betweenness in G_human (normalized)
 bh <- betweenness(g_human, directed = FALSE, weights = 1 / E(g_human)$weight_years, normalized = TRUE)
 bh_top <- sort(bh, decreasing = TRUE)[1:8]
 cat("\n=== R igraph Top-8 Weighted Betweenness in Pure Human Network (G_-N) ===\n")

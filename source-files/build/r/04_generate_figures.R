@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# 图1与图4的唯一绘制脚本（中文学术期刊纯黑白宋体 + 方正小标宋加粗印刷优化版，全部使用高校正式全称）。
-# 附带几何碰撞断言，确保引线不压节点、标签不互相重叠、最外圈标签严格位于最外圈内侧。
-# 运行顺序：Rscript 03_translation_synergy_analysis.R，再 Rscript 04_generate_figures.R
 suppressPackageStartupMessages({
   library(igraph); library(ggplot2); library(ggraph); library(patchwork); library(jsonlite); library(ragg); library(scales)
 })
@@ -19,7 +15,6 @@ P <- rd(file.path(base_dir, "data/coded_dataset/01_gba_46_projects_coding.csv"))
 H <- rd(file.path(base_dir, "data/coded_dataset/02_human_external_actors.csv"))
 P$w <- as.integer(P$duration_years); P$multi <- as.integer(P$w >= 2)
 
-# ------------------------------------------------------------------ 中文学术期刊纯黑白宋体样式（常规宋体 + 方正小标宋粗体，杜绝无衬线回退）
 FAM <- "SimSun"
 FAM_B <- "FZXiaoBiaoSong-B05S"
 W_MM <- 175
@@ -68,7 +63,6 @@ save_fig <- function(p, f, h) {
   invisible(file.copy(file.path(out_dirs[1], f), file.path(out_dirs[-1], f), overwrite = TRUE))
 }
 
-# 点到线段最短距离，用于检验引线不穿过其他节点
 pt_seg_dist <- function(px, py, x1, y1, x2, y2) {
   dx <- x2 - x1; dy <- y2 - y1; len2 <- dx * dx + dy * dy
   if (len2 < 1e-12) return(sqrt((px - x1)^2 + (py - y1)^2))
@@ -76,7 +70,6 @@ pt_seg_dist <- function(px, py, x1, y1, x2, y2) {
   sqrt((px - (x1 + t * dx))^2 + (py - (y1 + t * dy))^2)
 }
 
-# ------------------------------------------------------------------ 网络数据
 codes <- sprintf("N%02d", 1:10)
 KIT <- c("N01", "N03", "N04"); SITE <- c("N05", "N06", "N07", "N09"); GEN <- c("N02", "N08", "N10")
 fl <- c("器材类", "设施类", "通用类")
@@ -91,7 +84,6 @@ reg_e <- setNames(H$region[match(ext, H$actor)], ext)
 shared <- names(RES$shared_partners)
 fund_act <- unique(H$actor[grepl("经费|资助|资金|基金", H$resource_type)])
 
-# ------------------------------------------------------------------ 图1 人类行动者协同网络（独立全宽宋体黑白图 + 引线避障校验）
 Wh <- wm(A, P$w); gh <- graph_from_adjacency_matrix(Wh, "undirected", weighted = TRUE)
 W23 <- wm(A["P23", , drop = FALSE], 1); el <- as_edgelist(gh)
 E(gh)$p23 <- W23[el] > 0
@@ -105,7 +97,7 @@ if (length(m_edu) == 1 && length(m_cat) == 1) {
 }
 lay$lab <- ifelse(lay$name %in% unis, lay$name, ifelse(lay$name %in% shared, lay$name, ""))
 lay$is_uni <- lay$name %in% unis
-# 修正香港科技大学、香港大学与香港中文大学引线路径，彻底避开中间小圆点
+
 f1_pos <- data.frame(
   name = c("香港理工大学", "中国银行香港", "香港科技大学", "广东工业大学", "澳门大学",
            "澳门天主教学校联会", "澳门科技大学", "华南理工大学", "深圳大学", "深圳市科学技术协会",
@@ -144,7 +136,6 @@ fig1 <- ggraph(lay) +
   tv + theme(legend.position = "bottom", legend.box = "horizontal", legend.spacing.x = unit(4, "mm"))
 save_fig(fig1, "fig1_relational_translation.png", 98)
 
-# ------------------------------------------------------------------ 图4 完整协同网络（大环直径 + 全部资助机构内移 + 碰撞检验）+ 期刊黑白象限图
 B <- cbind(A, M); Wf <- wm(B, P$w); nm <- colnames(B)
 CARC <- c("器材类" = "#262626", "设施类" = "#A6A6A6", "通用类" = "#FFFFFF")
 CAR_LTY <- c("器材类" = "dashed", "设施类" = "solid", "通用类" = "dotted")
@@ -162,7 +153,7 @@ for (k in seq_along(uo)) {
   pos <- pos + ifelse(reg_u[u] == reg_u[nx], .7, 2)
 }
 ang <- function(p) pi / 2 + .35 - 2 * pi * p / pos
-# 扩大最外圈至 r=5.15、微收中圈至 r=2.25、内圈 r=1.12，为两层标签留出 2.90 宽环形白廊
+
 R_OUT <- 5.15; R_MID <- 2.25; R_IN <- 1.12
 xy <- rbind(data.frame(name = slot$name[!is.na(slot$name)], t = ang(slot$p[!is.na(slot$name)]), r = R_OUT),
             data.frame(name = uo, t = ang(tapply(slot$p, factor(slot$uni, uo), mean)), r = R_MID),
@@ -181,7 +172,6 @@ KL <- c("广东高校", "香港高校", "澳门高校", "资助机构", "器材�
 KF <- setNames(c(REG, ACC, CARC, "#D4D4D4"), KL); KS <- setNames(c(21, 21, 21, 23, 22, 22, 22, 21), KL); KZ <- setNames(c(4.6, 4.6, 4.6, 3.1, 6.0, 6.0, 6.0, 1.8), KL)
 xy$kind <- factor(xy$kind, KL); stopifnot(!anyNA(xy$kind))
 
-# 11 所样本高校精确坐标（紧凑贴近中圈 r=2.25，彻底腾空外侧环形走廊给 11 家资助机构）
 u_pos <- data.frame(
   name = c("华南理工大学", "南方科技大学", "深圳大学", "广东工业大学", "中山大学",
            "香港科技大学", "香港理工大学", "香港大学", "香港中文大学", "澳门大学", "澳门科技大学"),
@@ -193,7 +183,6 @@ u_pos <- data.frame(
 u_lbl <- merge(ux, u_pos, by = "name"); u_lbl$lab <- u_lbl$name
 stopifnot(nrow(u_lbl) == 11)
 
-# 11 家资助机构全部位于最外圈 r=5.15 内侧，与外圈黑菱形、外圈灰点及中圈高校名称均留出充裕白隙
 f_pos <- data.frame(
   name = c("教育部港澳台事务办公室", "埃克森美孚香港有限公司", "香港上海汇丰银行基金", "中国银行香港",
            "香港创新科技署", "太古集团慈善信托基金", "TUYF慈善信托基金", "环境及自然保育基金",
@@ -206,7 +195,6 @@ f_pos <- data.frame(
 f_lbl <- merge(fx, f_pos, by = "name")
 stopifnot(nrow(f_lbl) == 11)
 
-# 严格几何碰撞校验：检查全部 22 个标签框互相不重叠、不压外圈圆点、不越出最外圈
 all_lbl <- rbind(
   data.frame(name = u_lbl$name, lab = u_lbl$lab, lx = u_lbl$lx, ly = u_lbl$ly, hj = u_lbl$hj, cw = 0.255, ch = 0.34, stringsAsFactors = FALSE),
   data.frame(name = f_lbl$name, lab = f_lbl$lab, lx = f_lbl$lx, ly = f_lbl$ly, hj = f_lbl$hj, cw = 0.235, ch = 0.31, stringsAsFactors = FALSE)
@@ -240,13 +228,28 @@ for (i in seq_len(nrow(all_lbl))) {
 cat(sprintf("FIG3A collision check done: %d collisions\n", n_coll))
 stopifnot(n_coll == 0L)
 
+uu_df <- eg[eg$t == "uu", ]
+uu_arc <- do.call(rbind, lapply(seq_len(nrow(uu_df)), function(k) {
+  t1 <- xy$t[match(uu_df$a[k], xy$name)]
+  t2 <- xy$t[match(uu_df$b[k], xy$name)]
+  dt <- ((t2 - t1 + pi) %% (2 * pi)) - pi
+  s <- seq(0, 1, length.out = 48)
+  th <- t1 + dt * s
+  r_mid <- max(1.68, R_MID * cos(abs(dt) / 2))
+  rad <- R_MID - (R_MID - r_mid) * sin(pi * s)
+  data.frame(eid = k, x = rad * cos(th), y = rad * sin(th))
+}))
+uu_cx_min <- min(sapply(seq_len(nrow(cx)), function(k) min(sqrt((uu_arc$x - cx$x[k])^2 + (uu_arc$y - cx$y[k])^2))))
+cat(sprintf("FIG3A uu_arc min distance to N01-N10 squares: %.3f\n", uu_cx_min))
+stopifnot(uu_cx_min >= 0.45)
+
 fig3a <- ggplot() + coord_equal(xlim = c(-5.38, 5.38), ylim = c(-5.38, 5.38), clip = "off") +
   geom_segment(data = eg[eg$t == "ec", ], aes(x = x, y = y, xend = xe, yend = ye), colour = "#EFEFEF", linewidth = .18) +
   geom_segment(data = eg[eg$t == "cc", ], aes(x = x, y = y, xend = xe, yend = ye), colour = "#E5E5E5", linewidth = .25) +
   geom_segment(data = eg[eg$t == "ee", ], aes(x = x, y = y, xend = xe, yend = ye), colour = "#D8D8D8", linewidth = .22) +
   geom_segment(data = eg[eg$t == "uc", ], aes(x = x, y = y, xend = xe, yend = ye, linewidth = w, colour = fam, linetype = fam), alpha = .65) +
   geom_segment(data = eg[eg$t == "ue", ], aes(x = x, y = y, xend = xe, yend = ye), colour = "#A8A8A8", linewidth = .30) +
-  geom_segment(data = eg[eg$t == "uu", ], aes(x = x, y = y, xend = xe, yend = ye), colour = ACC, linewidth = 1.05) +
+  geom_path(data = uu_arc, aes(x = x, y = y, group = eid), colour = ACC, linewidth = 1.05, lineend = "round") +
   scale_linewidth(range = c(.28, 1.40), guide = "none") +
   scale_colour_manual(values = CAR_ECOL, guide = "none") +
   scale_linetype_manual(values = CAR_LTY, guide = "none") +
@@ -266,7 +269,6 @@ fig3a <- ggplot() + coord_equal(xlim = c(-5.38, 5.38), ylim = c(-5.38, 5.38), cl
   guides(fill = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(size = c(3.4, 3.4, 3.4, 2.9, 3.4, 3.4, 3.4, 2.1), colour = INK, stroke = .55))) +
   tv + theme(legend.position = "bottom", legend.box.spacing = unit(1.5, "mm"))
 
-# 图4b：正式中文学术期刊黑白象限图（常规宋体 + 方正小标宋重点标注 + N07 移至正上方避开 x=6.5 虚线）
 cc <- rs("connect_persist.csv")
 cc$cls <- ifelse(cc$side %in% c("经费资助", "设施类合计", "经费或设施"), "经费与专用设施", ifelse(cc$side %in% fl, paste0(cc$side, "载体"), "其他合作方"))
 cc$key <- ifelse(grepl("^N\\d\\d ", cc$actor), substr(cc$actor, 1, 3), cc$actor)

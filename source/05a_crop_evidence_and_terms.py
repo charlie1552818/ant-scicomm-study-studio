@@ -1,26 +1,16 @@
-# -*- coding: utf-8 -*-
-"""
-正文引用文献原文高亮裁切引擎（严格限定于 reference/core/ 中经浏览器下载归档的 PDF 原件）：
-- 数字版 PDF 全部采用 PyMuPDF 字框精确起止定位（start_phrase -> end_phrase）与行间隙自动对齐裁切，
-  杜绝句首缺字、句尾越界、顶底半截字行；
-- 扫描版 PDF 采用逐行实测像素行坐标精确标定；
-- 全部 23 张截图均覆盖完整推导句段，输出至 build/latex/report/figures/evidence/ev_*.png。
-"""
-
 import json
 import pathlib
 import pymupdf
 from PIL import Image, ImageDraw, ImageOps
 
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
-BASE_DIR = SCRIPT_DIR.parent.parent  # academic management/
+BASE_DIR = SCRIPT_DIR.parent.parent
 REF_DIR = BASE_DIR / "reference"
 EVID_OUT = BASE_DIR / "build" / "latex" / "report" / "figures" / "evidence"
 EVID_OUT.mkdir(parents=True, exist_ok=True)
 
-
 def get_lines_in_rect(page, col_rect):
-    """返回指定区域内所有文本行 (y0, y1, x0, x1, text)，按 y0 排序。"""
+
     lines = []
     for b in page.get_text("dict").get("blocks", []):
         if b.get("type") != 0:
@@ -37,25 +27,22 @@ def get_lines_in_rect(page, col_rect):
     lines.sort(key=lambda t: (round(t[0], 1), t[2]))
     return lines
 
-
 def span_to_line_rects(page, col_rect, start_phrase, end_phrase, start_occ=0, end_occ=-1):
-    """通过 PyMuPDF 精确搜索起止短语，在单栏范围内生成逐行无缝字框矩形列表。"""
+
     s_hits = page.search_for(start_phrase, clip=col_rect)
     assert s_hits, f"Start phrase not found: {start_phrase!r} in {col_rect}"
     e_hits = page.search_for(end_phrase, clip=col_rect)
     assert e_hits, f"End phrase not found: {end_phrase!r} in {col_rect}"
 
     sr = s_hits[start_occ]
-    # 在 sr 之后找终点命中
+
     valid_e = [er for er in e_hits if er.y1 >= sr.y0 - 2 and (er.y0 > sr.y0 + 3 or er.x1 >= sr.x0)]
     assert valid_e, f"End phrase {end_phrase!r} not after start {start_phrase!r}"
     er = valid_e[end_occ]
 
-    # 单行情形
     if abs(sr.y0 - er.y0) <= 5.0 and abs(sr.y1 - er.y1) <= 6.0:
         return [pymupdf.Rect(sr.x0, min(sr.y0, er.y0), er.x1, max(sr.y1, er.y1))]
 
-    # 多行情形：按每行纵坐标中心 cy 精确筛出位于 [sr.y0, er.y1] 内的视觉行，避免紧行距下误选上下邻行
     raw_lines = get_lines_in_rect(page, col_rect)
     grouped = []
     for y0, y1, x0, x1, txt in raw_lines:
@@ -79,9 +66,8 @@ def span_to_line_rects(page, col_rect, start_phrase, end_phrase, start_occ=0, en
             out.append(pymupdf.Rect(lx0, ly0, lx1, ly1))
     return out
 
-
 def snap_clip_clean(page, cx0, cy0, cx1, cy1, keep_y0=None, keep_y1=None):
-    """自动把裁切上下边界对齐到完整文本行之间的纯白间隙，杜绝半截字行。"""
+
     pr = page.rect
     x0, y0, x1, y1 = pr.width * cx0, pr.height * cy0, pr.width * cx1, pr.height * cy1
     all_lines = []
@@ -93,13 +79,12 @@ def snap_clip_clean(page, cx0, cy0, cx1, cy1, keep_y0=None, keep_y1=None):
             txt = "".join(s["text"] for s in ln["spans"]).strip()
             if not txt or (ly1 - ly0) < 4.0:
                 continue
-            # 只要该行横向落入裁切框即纳入检查
+
             if lx1 > x0 + 2 and lx0 < x1 - 2:
                 all_lines.append((ly0, ly1))
     if not all_lines:
         return pymupdf.Rect(x0, y0, x1, y1)
 
-    # 选出完全落在 [y0, y1] 内的完整行（并强制保留被高亮覆盖的纵坐标范围）
     inside = []
     for ly0, ly1 in all_lines:
         cy = (ly0 + ly1) / 2.0
@@ -116,22 +101,23 @@ def snap_clip_clean(page, cx0, cy0, cx1, cy1, keep_y0=None, keep_y1=None):
     above = [ly1 for ly0, ly1 in all_lines if ly1 <= top_text + 1.5 and (ly0 + ly1) / 2.0 < top_text]
     below = [ly0 for ly0, ly1 in all_lines if ly0 >= bot_text - 1.5 and (ly0 + ly1) / 2.0 > bot_text]
 
-    new_y0 = max(pr.y0 + 1, top_text - 5.0)
+    new_y0 = max(pr.y0 + 1, top_text - 4.5)
     if above:
         prev_bot = max(above)
-        new_y0 = max(new_y0, prev_bot + 1.5)
-        if new_y0 > top_text - 0.5:
-            new_y0 = (prev_bot + top_text) / 2.0 + 0.4
+        if prev_bot < top_text - 0.8:
+            new_y0 = max(new_y0, (prev_bot + top_text) / 2.0)
+        else:
+            new_y0 = max(pr.y0 + 1, top_text - 1.2)
 
-    new_y1 = min(pr.y1 - 1, bot_text + 5.0)
+    new_y1 = min(pr.y1 - 1, bot_text + 4.5)
     if below:
         next_top = min(below)
-        new_y1 = min(new_y1, next_top - 1.5)
-        if new_y1 < bot_text + 0.5:
-            new_y1 = (bot_text + next_top) / 2.0 - 0.4
+        if next_top > bot_text + 0.8:
+            new_y1 = min(new_y1, (bot_text + next_top) / 2.0)
+        else:
+            new_y1 = min(pr.y1 - 1, bot_text + 1.2)
 
     return pymupdf.Rect(x0, new_y0, x1, new_y1)
-
 
 def merge_same_line_rects(rects, y_tol=3.0):
     if not rects:
@@ -149,7 +135,6 @@ def merge_same_line_rects(rects, y_tol=3.0):
             merged.append(pymupdf.Rect(rc))
     return merged
 
-
 def apply_pil_yellow_highlights(img_rgb, clip_rect, hl_rects, scale, pad_y=0.4, pad_x=2.0):
     base = img_rgb.convert("RGBA")
     overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
@@ -163,10 +148,20 @@ def apply_pil_yellow_highlights(img_rgb, clip_rect, hl_rects, scale, pad_y=0.4, 
             draw.rectangle([px0, py0, px1, py1], fill=(255, 236, 40, 115), outline=(215, 165, 0, 175), width=1)
     return Image.alpha_composite(base, overlay).convert("RGB")
 
-
-# 全部 23 项证据截图配置
 EVIDENCE_SPEC = [
-    # [1a] 李邱荔 (2024): p.1 完整定义“科普资源的共建共享是指……”（左栏底部接右栏顶部）
+
+    (
+        "ev_ye2020",
+        "core/21_叶玉瑶等_粤港澳大湾区建设国际科技创新中心的战略思考_热带地理_2020.pdf",
+        {
+            "page": 1,
+            "clip": (0.115, 0.318, 0.895, 0.485),
+            "spans": [
+                ((0.12, 0.335, 0.89, 0.422), "当前粤", "现实挑战。", 0, 0),
+            ],
+        },
+    ),
+
     (
         "ev_li2024",
         "core/01_李邱荔_粤港澳大湾区科普资源的共建共享实践探索_科技与金融_2024.pdf",
@@ -179,7 +174,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [1b] 李邱荔 (2024): p.1 完整摘要（大湾区科普场馆建设发展、协同创新、资源共享）
+
     (
         "ev_li2024_venue",
         "core/01_李邱荔_粤港澳大湾区科普资源的共建共享实践探索_科技与金融_2024.pdf",
@@ -191,7 +186,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [2a] 郑念、王唯滢 (2021): p.4 右栏单栏聚焦，完整高亮“二是……数字化科普资源日益丰富。”与“三是数字科普资源日益丰富，促进了优势科普资源共建共享。”
+
     (
         "ev_zheng2021",
         "core/19_郑念_王唯滢_建设高质量科普体系服务构建新发展格局_科技导报_2021.pdf",
@@ -204,7 +199,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [2b] 郑念、王唯滢 (2021): p.5 两段续接（左栏底“除此之外，在相关政策” + 右栏顶“鼓励下，更多高等院校、科研机构、企业……科普平台共建、科普资源共享。”）
+
     (
         "ev_zheng2021_uni",
         "core/19_郑念_王唯滢_建设高质量科普体系服务构建新发展格局_科技导报_2021.pdf",
@@ -222,7 +217,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [3a] 谢起慧等 (2023): p.1 完整摘要框（首句精确停在“作用。”，后三句从“为探究”或“通过邮件调查”完整覆盖至“等建议。”，底边不切中图分类号）
+
     (
         "ev_xie2023",
         "core/18_谢起慧等_如何提升高校教师的科普意愿_科普研究_2023.pdf",
@@ -235,7 +230,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [3b] 谢起慧等 (2023): p.2 1.1 高校实验室科技资源科普化完整两句（底边整行对齐，不切最后一行）
+
     (
         "ev_xie2023_lab",
         "core/18_谢起慧等_如何提升高校教师的科普意愿_科普研究_2023.pdf",
@@ -247,7 +242,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [4] 邱银忠等 (2024): p.1 标题 + 0 引言整段（底边整行对齐，不切右栏）
+
     (
         "ev_qiu2024",
         "core/02_邱银忠等_政产学研用五位一体科技馆大科普协同创新实践_广东科技_2024.pdf",
@@ -260,19 +255,19 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [5] 张娜等 (2023): p.1 完整摘要与关键词（底边整行对齐，不切下方中图分类号行）
+
     (
         "ev_zhangn2023",
         "core/07_张娜等_大科普生态系统构建模式与机制_科技管理研究_2023.pdf",
         {
             "page": 1,
-            "clip": (0.132, 0.332, 0.905, 0.520),
+            "clip": (0.132, 0.332, 0.905, 0.508),
             "spans": [
-                ((0.14, 0.33, 0.90, 0.505), "面对新时期构建社会化协同", "异质生成与共生发展。", 0, 0),
+                ((0.14, 0.33, 0.90, 0.502), "面对新时期构建社会化协同", "异质生成与共生发展。", 0, 0),
             ],
         },
     ),
-    # [6a] 卢金贵等 (2022): p.1 摘要框高亮展览研发创新完整句
+
     (
         "ev_lu2022",
         "core/03_卢金贵等_高质量展览创新助力现代科技馆体系建设_自然科学博物馆研究_2022.pdf",
@@ -284,7 +279,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [6b] 卢金贵等 (2022): p.1 摘要首句（含开书名号《与结尾句号ꎮ，完整高亮实体科技馆建设句）
+
     (
         "ev_lu2022_venue",
         "core/03_卢金贵等_高质量展览创新助力现代科技馆体系建设_自然科学博物馆研究_2022.pdf",
@@ -296,7 +291,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [7] 邓理峰、涂胜彬 (2016): p.1 摘要前四句（精确停在“等方面的知识。”，不越界到“此外，”）
+
     (
         "ev_deng2016",
         "core/08_邓理峰_涂胜彬_青年学生的核电认知态度及核电科普偏好_科普研究_2016.pdf",
@@ -308,31 +303,37 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [8a] Aka (2025): p.2 左栏聚焦第 2 段（整行对齐，不切底行，止于 translation.）
+
     (
         "ev_aka2025",
         "core/10_AKA_Actor_network_theory_sustainability_systematic_review_CPL_2025.pdf",
         {
             "page": 2,
-            "clip": (0.050, 0.260, 0.502, 0.438),
+            "exact_clip": True,
+            "shrink_top": 2.2,
+            "shrink_bot": 0.4,
+            "clip": (0.050, 0.2656, 0.502, 0.4368),
             "spans": [
-                ((0.05, 0.258, 0.50, 0.439), "ANT was developed", "reality as a translation.", 0, 0),
+                ((0.05, 0.262, 0.50, 0.438), "ANT was developed", "reality as a translation.", 0, 0),
             ],
         },
     ),
-    # [8b] Aka (2025): p.2 左栏转译四环节与表征/关联转换两整句（顶底整行对齐）
+
     (
         "ev_aka2025_tr",
         "core/10_AKA_Actor_network_theory_sustainability_systematic_review_CPL_2025.pdf",
         {
             "page": 2,
-            "clip": (0.050, 0.408, 0.502, 0.528),
+            "exact_clip": True,
+            "shrink_top": 2.2,
+            "shrink_bot": 0.4,
+            "clip": (0.050, 0.4106, 0.502, 0.5292),
             "spans": [
                 ((0.05, 0.415, 0.50, 0.520), "Translation is a four-stage", "2007; Latour, 1987).", 0, 0),
             ],
         },
     ),
-    # [9a] Callon (1986): 扫描第 11 页左半页（原书 p.34），LockBits 精确像素标定
+
     (
         "ev_callon1986_ev",
         "core/14_CALLON_Sociology_of_an_actor_network_electric_vehicle_1986.pdf",
@@ -340,24 +341,24 @@ EVIDENCE_SPEC = [
             "scan_page": 11,
             "clip": (0.155, 0.1828, 0.536, 0.629),
             "rows": [
-                (0.1810, 0.5240, 0.1850, 0.2015),  # The notion of actor-network is developed in order to handle these
-                (0.1650, 0.5240, 0.2055, 0.2220),  # questions. This notion makes it possible to abandon the constricting
-                (0.1650, 0.5240, 0.2255, 0.2422),  # framework of sociological analysis with its pre-established social cate-
-                (0.1650, 0.5240, 0.2460, 0.2622),  # gories and its rigid social/natural divide. We have shown that by
-                (0.1650, 0.5240, 0.2660, 0.2822),  # inserting the entities into a cluster of heterogeneous relationships, an
-                (0.1650, 0.3672, 0.2862, 0.3025),  # actor-world places them into a network.
-                (0.3562, 0.5240, 0.4065, 0.4242),  # An entity, firm, technical
-                (0.1650, 0.5240, 0.4270, 0.4435),  # device, or social group is assigned to a black box and the actor-world
-                (0.1650, 0.3845, 0.4470, 0.4630),  # may thus be seen as a bundle of black boxes.
-                (0.4335, 0.5240, 0.5278, 0.5442),  # Actor-worlds are
-                (0.1650, 0.5240, 0.5478, 0.5655),  # supported by all the elements which have been gathered and simplified
-                (0.1650, 0.5240, 0.5675, 0.5840),  # within the translated and enlisted entities. It is by virtue of this fact
-                (0.1650, 0.5240, 0.5872, 0.6062),  # that they obtain their force, and if disintegration occurs, they are, accord-
-                (0.1650, 0.2680, 0.6085, 0.6220),  # ingly, weakened.
+                (0.1810, 0.5240, 0.1850, 0.2015),
+                (0.1650, 0.5240, 0.2055, 0.2220),
+                (0.1650, 0.5240, 0.2255, 0.2422),
+                (0.1650, 0.5240, 0.2460, 0.2622),
+                (0.1650, 0.5240, 0.2660, 0.2822),
+                (0.1650, 0.3672, 0.2862, 0.3025),
+                (0.3562, 0.5240, 0.4065, 0.4242),
+                (0.1650, 0.5240, 0.4270, 0.4435),
+                (0.1650, 0.3845, 0.4470, 0.4630),
+                (0.4335, 0.5240, 0.5278, 0.5442),
+                (0.1650, 0.5240, 0.5478, 0.5655),
+                (0.1650, 0.5240, 0.5675, 0.5840),
+                (0.1650, 0.5240, 0.5872, 0.6062),
+                (0.1650, 0.2680, 0.6085, 0.6220),
             ],
         },
     ),
-    # [9b] Callon (1986): 扫描第 7 页左半页（原书 p.26），LockBits 精确像素标定
+
     (
         "ev_callon1986_tr",
         "core/14_CALLON_Sociology_of_an_actor_network_electric_vehicle_1986.pdf",
@@ -365,22 +366,48 @@ EVIDENCE_SPEC = [
             "scan_page": 7,
             "clip": (0.155, 0.102, 0.536, 0.8905),
             "rows": [
-                (0.2005, 0.5240, 0.1285, 0.1465),  # Translation is a definition of roles, a distribution of roles and the
-                (0.1650, 0.5155, 0.1485, 0.1665),  # delineation of a scenario. It speaks for others but in its own language.
-                (0.2145, 0.5240, 0.5112, 0.5282),  # Successful translation depends upon the capacity of the
-                (0.1650, 0.5240, 0.5305, 0.5480),  # actor-world to define and enrol entities which might challenge these
-                (0.1650, 0.3450, 0.5498, 0.5665),  # definitions and enrolments.
-                (0.2290, 0.5240, 0.7520, 0.7702),  # The VEL thus becomes a passageway through which all the other
-                (0.1650, 0.5240, 0.7720, 0.7902),  # entities that make up its world must pass. To translate, then, is to oblige
-                (0.1650, 0.3620, 0.7918, 0.8075),  # an entity to consent to detour.
-                (0.1760, 0.5240, 0.8120, 0.8295),  # This is done by choosing from a spectrum of methods that ranges
-                (0.1650, 0.5240, 0.8318, 0.8505),  # from seduction to pure violence by way of simple bargaining. In the
-                (0.1650, 0.5240, 0.8522, 0.8710),  # case of science and technology, one of the most generally used
-                (0.1650, 0.3010, 0.8718, 0.8888),  # strategies may be called problematisation.
+                (0.2005, 0.5240, 0.1285, 0.1465),
+                (0.1650, 0.5155, 0.1485, 0.1665),
+                (0.2145, 0.5240, 0.5112, 0.5282),
+                (0.1650, 0.5240, 0.5305, 0.5480),
+                (0.1650, 0.3450, 0.5498, 0.5665),
+                (0.2290, 0.5240, 0.7520, 0.7702),
+                (0.1650, 0.5240, 0.7720, 0.7902),
+                (0.1650, 0.3620, 0.7918, 0.8075),
+                (0.1760, 0.5240, 0.8120, 0.8295),
+                (0.1650, 0.5240, 0.8318, 0.8505),
+                (0.1650, 0.5240, 0.8522, 0.8710),
+                (0.1650, 0.3010, 0.8718, 0.8888),
             ],
         },
     ),
-    # [10a] Neal (2022): p.7 二部投影行列度数与偶然共现完整四句（从 First, the 精确起笔，顶底整行对齐）
+
+    (
+        "ev_jiang2025",
+        "core/22_江一帆等_行动者网络视角下乡村片区化发展及其空间生产机制_热带地理_2025.pdf",
+        {
+            "page": 2,
+            "hstack": [
+                {
+                    "page": 2,
+                    "clip": (0.506, 0.462, 0.908, 0.854),
+                    "spans": [
+                        ((0.505, 0.480, 0.905, 0.560), "尝试借助行动者网络", "隐喻权力。", 0, 0),
+                        ((0.505, 0.720, 0.908, 0.836), "该理论包含行动者", "构建完整的网络", 0, 0),
+                    ],
+                },
+                {
+                    "page": 11,
+                    "clip": (0.098, 0.720, 0.496, 0.870),
+                    "rows": [
+                        (0.159, 0.484, 0.834, 0.848),
+                        (0.107, 0.460, 0.852, 0.866),
+                    ],
+                },
+            ],
+        },
+    ),
+
     (
         "ev_neal2022",
         "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf",
@@ -392,7 +419,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [10b] Neal (2022): p.6 高网络密度遮蔽结构完整一句（精确停在 structure.，顶底整行对齐）
+
     (
         "ev_neal2022_density",
         "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf",
@@ -404,7 +431,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [10c] Neal (2022): p.11 连通分量与高模块度 Q 完整两句（从 Accordingly 精确起笔，顶底整行对齐）
+
     (
         "ev_neal2022_comp",
         "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf",
@@ -416,7 +443,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [10d] Neal (2022): p.19 多重比较校正完整论述
+
     (
         "ev_neal2022_mtc",
         "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf",
@@ -429,7 +456,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [11a] Strona et al. (2014): p.1 完整摘要三整句（精确停在 totals.，从 Here we 完整起笔）
+
     (
         "ev_strona2014",
         "core/16_STRONA_Fast_unbiased_procedure_randomize_binary_matrices_Nature_Communications_2014.pdf",
@@ -442,7 +469,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [11b] Strona et al. (2014): p.2 共现/模块度与随机矩阵零模型完整两句（含上标 3. 与 4.）
+
     (
         "ev_strona2014_mod",
         "core/16_STRONA_Fast_unbiased_procedure_randomize_binary_matrices_Nature_Communications_2014.pdf",
@@ -455,7 +482,7 @@ EVIDENCE_SPEC = [
             ],
         },
     ),
-    # [12] Latour (1990): 扫描第 1 页，LockBits 精确标定从 In this paper 起笔至 durable whole. 句点结束
+
     (
         "ev_latour1990",
         "core/15_LATOUR_Technology_is_society_made_durable_Sociological_Review_1990.pdf",
@@ -463,15 +490,15 @@ EVIDENCE_SPEC = [
             "scan_page": 1,
             "clip": (0.055, 0.478, 0.430, 0.898),
             "rows": [
-                (0.2610, 0.4135, 0.5295, 0.5462),  # In this paper I argue that in order to
-                (0.0635, 0.4135, 0.5502, 0.5660),  # understand domination we have to turn away from an
-                (0.0635, 0.4135, 0.5702, 0.5860),  # exclusive concern with social relations and weave them into a
-                (0.0635, 0.4135, 0.5898, 0.6068),  # fabric that includes non-human actants, actants that offer the
-                (0.0635, 0.3722, 0.6105, 0.6290),  # possibility of holding society together as a durable whole.
+                (0.2610, 0.4135, 0.5295, 0.5462),
+                (0.0635, 0.4135, 0.5502, 0.5660),
+                (0.0635, 0.4135, 0.5702, 0.5860),
+                (0.0635, 0.4135, 0.5898, 0.6068),
+                (0.0635, 0.3722, 0.6105, 0.6290),
             ],
         },
     ),
-    # [13] Law (1992): p.4 第 2 节完整高亮科技社会学起源与科学实践异质工程（精准止于 resistance.）
+
     (
         "ev_law1992",
         "core/20_LAW_Notes_on_the_theory_of_the_actor_network_Systems_Practice_1992.pdf",
@@ -487,7 +514,6 @@ EVIDENCE_SPEC = [
         },
     ),
 ]
-
 
 def render_single_panel(page, pspec, zoom=3.2):
     r = page.rect
@@ -507,7 +533,12 @@ def render_single_panel(page, pspec, zoom=3.2):
             hl_rects.append(pymupdf.Rect(r.width * x0, r.height * y0, r.width * x1, r.height * y1))
     assert hl_rects, "Empty highlight rects"
 
-    if pspec.get("scan_page"):
+    if pspec.get("shrink_top") or pspec.get("shrink_bot"):
+        st = float(pspec.get("shrink_top", 0.0))
+        sb = float(pspec.get("shrink_bot", 0.0))
+        hl_rects = [pymupdf.Rect(rc.x0, rc.y0 + st, rc.x1, rc.y1 - sb) for rc in hl_rects]
+
+    if pspec.get("scan_page") or pspec.get("exact_clip"):
         clip = pymupdf.Rect(r.width * cx0, r.height * cy0, r.width * cx1, r.height * cy1)
     else:
         ky0 = min(rc.y0 for rc in hl_rects)
@@ -519,14 +550,36 @@ def render_single_panel(page, pspec, zoom=3.2):
     img = apply_pil_yellow_highlights(img, clip, hl_rects, zoom, pad_y=0.35)
     return img
 
-
 def crop_highlighted(pdf_path, spec, out_png):
     doc = pymupdf.open(pdf_path)
     page_no = spec.get("scan_page") or spec["page"]
     page = doc[page_no - 1]
 
-    if spec.get("vstack"):
-        panels = [render_single_panel(page, ps, zoom=3.2) for ps in spec["vstack"]]
+    if spec.get("hstack"):
+        panels = [
+            render_single_panel(doc[ps["page"] - 1] if ps.get("page") else page, ps, zoom=3.2)
+            for ps in spec["hstack"]
+        ]
+        h = max(im.height for im in panels)
+        sep_w = 14
+        total_w = sum(im.width for im in panels) + sep_w * (len(panels) - 1)
+        canvas = Image.new("RGB", (total_w, h), (255, 255, 255))
+        draw = ImageDraw.Draw(canvas)
+        x = 0
+        for idx, im in enumerate(panels):
+            y_off = (h - im.height) // 2
+            canvas.paste(im, (x, y_off))
+            x += im.width
+            if idx < len(panels) - 1:
+                mid_x = x + sep_w // 2
+                draw.line([(mid_x, 8), (mid_x, h - 8)], fill=(180, 185, 195), width=2)
+                x += sep_w
+        img = canvas
+    elif spec.get("vstack"):
+        panels = [
+            render_single_panel(doc[ps["page"] - 1] if ps.get("page") else page, ps, zoom=3.2)
+            for ps in spec["vstack"]
+        ]
         w = max(im.width for im in panels)
         sep_h = 10
         total_h = sum(im.height for im in panels) + sep_h * (len(panels) - 1)
@@ -549,7 +602,6 @@ def crop_highlighted(pdf_path, spec, out_png):
     doc.close()
     return page_no
 
-
 def main():
     for old_png in EVID_OUT.glob("ev_*.png"):
         old_png.unlink()
@@ -567,7 +619,6 @@ def main():
         json.dumps(evid_manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(f"\nDONE: {len(evid_manifest)}/{len(EVIDENCE_SPEC)} glyph-snapped full-sentence evidence crops generated cleanly!")
-
 
 if __name__ == "__main__":
     main()
