@@ -58,7 +58,7 @@ CODE_TOKEN_RE = re.compile(
 OUT_TOKEN_RE = re.compile(
     r'(\b(?:strat_p|p|p3|p_all|fisher)[=<]\s*\d+(?:\.\d+)?|\bp<\d+(?:\.\d+)?|'
     r'[A-Za-z0-9_/\-%\u4e00-\u9fff]+(?==)|'
-    r'\b(?:全部复核一致|数值比对通过|正文语句核对|一致|TRUE|PASS|ALL)\b|'
+    r'\b(?:全部复核一致|数值比对通过|表格数值核对|正文判断核对|正文数值泄露|一致|TRUE|PASS|ALL)\b|'
     r'[+-]?\d+(?:\.\d+)?(?:%|pp)?|'
     r'\||->|[=<>+]|[\[\]]|'
     r'\s+|[^\s|=<>+\[\]]+|.)'
@@ -219,7 +219,7 @@ def tokenize_output_line(text, is_cmd=False):
             styled.append((tok, "#DC2626" if sig else "#B45309", sig))
         elif nxt == "=":
             styled.append((tok, "#0F766E", True))
-        elif tok in ("全部复核一致", "数值比对通过", "正文语句核对", "一致", "TRUE", "PASS", "ALL"):
+        elif tok in ("全部复核一致", "数值比对通过", "表格数值核对", "正文判断核对", "正文数值泄露", "一致", "TRUE", "PASS", "ALL"):
             styled.append((tok, "#15803D", True))
         elif re.fullmatch(r'[+-]?\d+(?:\.\d+)?(?:%|pp)?', tok):
             styled.append((tok, "#D9531E", False))
@@ -254,9 +254,9 @@ def wrap_styled_tokens(tokens, max_px, cont_indent="    "):
             cur_w = indent_w
             if tok.isspace():
                 continue
-        if not cur and tw > max_px:
-            chunk = ""
-            cw = 0.0
+        if (not cur or (len(cur) == 1 and cur[0][0] == cont_indent)) and cur_w + tw > max_px:
+            chunk = cont_indent if cur else ""
+            cw = indent_w if cur else 0.0
             for ch in tok:
                 ch_w = token_width(ch, bold)
                 if chunk and cw + ch_w > max_px:
@@ -339,7 +339,8 @@ def render_code_and_output(out_png, code_header, lang_badge, code_items, cmd_lab
             for stoks in sub_lines:
                 wrapped_out.append(("cmd" if is_cmd else "txt", "", stoks))
 
-    code_body_h = max(1, len(wrapped_code)) * line_h + 22
+    n_divs = sum(1 for _, _, is_d in wrapped_code if is_d)
+    code_body_h = max(1, len(wrapped_code)) * line_h + n_divs * 8 + 22
     out_body_h = max(1, len(wrapped_out)) * line_h + 22
     gap = 14
     H = hdr_h + code_body_h + gap + hdr_h + out_body_h + 6
@@ -361,10 +362,12 @@ def render_code_and_output(out_png, code_header, lang_badge, code_items, cmd_lab
     cy = y + 11
     for row_idx, (ln, stoks, is_div) in enumerate(wrapped_code):
         if is_div:
-            draw.rectangle([4 + gutter_w + 1, cy, W - 5, cy + line_h - 1], fill="#FFFFFF")
+            draw.rectangle([4 + gutter_w + 1, cy, W - 5, cy + line_h + 3], fill="#FFFFFF")
             draw.line([(4 + gutter_w + 1, cy + 1), (W - 5, cy + 1)], fill="#CBD5E1", width=1)
-            draw.line([(4 + gutter_w + 1, cy + line_h - 2), (W - 5, cy + line_h - 2)], fill="#CBD5E1", width=1)
-            draw_mixed(draw, code_start_x, cy + 3, stoks[0][0], "#000000", FONT_BODY_EN, FONT_BODY_CN)
+            draw.line([(4 + gutter_w + 1, cy + line_h + 2), (W - 5, cy + line_h + 2)], fill="#CBD5E1", width=1)
+            draw_mixed(draw, code_start_x, cy + 4, stoks[0][0], "#000000", FONT_BODY_EN, FONT_BODY_CN)
+            cy += line_h + 8
+            continue
         else:
             if row_idx % 2 == 1:
                 draw.rectangle([4 + gutter_w + 1, cy - 2, W - 5, cy + line_h - 3], fill="#F5F8FD")
@@ -594,7 +597,7 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
         "build/r/03_translation_synergy_analysis.R、build/python/06_verify_section34.py",
         "R + Python 3",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(293, 297), (319, 326)])
-        + read_ranges("build/python/06_verify_section34.py", [(446, 460)], header_div="--- build/python/06_verify_section34.py"),
+        + read_ranges("build/python/06_verify_section34.py", [(514, 541)], header_div="--- build/python/06_verify_section34.py"),
         "Rscript build/r/03_translation_synergy_analysis.R && python build/python/06_verify_section34.py",
         sec_out["SEC43"] + "\n" + py_06_out,
     )

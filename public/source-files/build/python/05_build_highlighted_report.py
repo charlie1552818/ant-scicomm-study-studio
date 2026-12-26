@@ -306,15 +306,14 @@ def main():
     CODE_EVID_MAP = {
         "2.3": ("对应第 2.3 节与表 4：加权网络构建、强度、中心性、密度与 Louvain 划分代码及结果", "code_sec23.png"),
         "3.2": ("对应第 3.2 节与表 7、表 8：7 类合作方分组检验、46 项逐一移除与港科大单年联系检验代码及运行结果", "code_sec31.png"),
-        "4.2": ("对应第 4.2 节与独立复核：QAP 矩阵重排、子网随机拆分及 Python 94 项交叉复核代码及运行结果", "code_sec43.png"),
+        "4.1": ("对应表 10：节点强度、中心性、密度、Louvain 划分、零模型与情景指标代码及结果", "code_sec41.png"),
+        "4.2": ("对应第 4.2 节与独立复核：QAP 矩阵重排、子网随机拆分及 Python 96 项交叉复核代码及运行结果", "code_sec43.png"),
         "4.4": ("对应第 4.4 节与表 11：经费或专用设施依托检验、55 组合多重比较校正与港粤差距拆解代码及运行结果", "code_sec42.png"),
     }
     TABLE_CODE_MAP = {
-        "T_CARRIER_FAM": ("对应表 5 与表 6：非人载体分布、同项共现矩阵、Curveball 万次零模型、23436 方案枚举与同类高校内重排代码及运行结果", "code_sec32.png"),
+        "T_CARRIER_FAM": ("对应表 5 与表 6：非人载体分布、同项搭配矩阵、Curveball 万次零模型、23436 方案枚举与同类高校内重排代码及运行结果", "code_sec32.png"),
     }
-    TABLE_INLINE_CODE_MAP = {
-        "T4": ("对应第 4.1 节与表 10：节点强度、加权中介中心性、网络密度、Louvain 社群划分、载体零模型重分配与 10 情景指标代码及运行结果", "code_sec41.png"),
-    }
+    TABLE_INLINE_CODE_MAP = {}
     FIG_CODE_MAP = {
         "fig1_relational_translation.png": ("对应图 1：人类行动者协同网络布局、标签防碰撞校验与黑白出图代码及运行结果", "code_fig1.png"),
         "fig3_synergy_network.png": ("对应图 4：完整协同网络三环布局、曲弧共办连线与散点绘图代码及运行结果", "code_fig4.png"),
@@ -360,7 +359,7 @@ def main():
         if sub_num in CODE_EVID_MAP:
             title_c, fn_c = CODE_EVID_MAP[sub_num]
             if (code_evid_dir / fn_c).exists():
-                opt_h = r"[0.45\textheight]" if fn_c == "code_sec23.png" else ""
+                opt_h = r"[0.45\textheight]" if fn_c == "code_sec23.png" else (r"[0.41\textheight]" if fn_c == "code_sec41.png" else "")
                 lines.append(f"\\codecard{opt_h}{{{tex_escape(title_c)}}}{{{fn_c}}}")
                 lines.append("")
 
@@ -386,7 +385,7 @@ def main():
             elif tp == "subsection":
                 if cur_sub is not None:
                     emit_code_card(lines, cur_sub)
-                if blk["num"] in ("2.2", "2.3", "3.1", "3.3", "4.1", "4.2"):
+                if blk["num"] in ("2.2", "2.3", "3.1", "3.3", "4.1", "4.2", "4.3"):
                     lines.append(r"\FloatBarrier")
                 cur_sub = blk["num"]
                 lines.append(f"\\subsection{{{tex_escape(blk['title'])}}}")
@@ -410,6 +409,8 @@ def main():
                         blk["text"], p_keys, cite_map, evid_manifest,
                         fig_title_cn, f"evid:grp{evid_seq}", sec_label_cn, used_evids=used_evid_crops
                     ))
+                    if "高网络密度" in blk["text"]:
+                        lines.append(r"\FloatBarrier")
                     lines.append("")
                 if "澳门科普卫星项目在2020至2021年的筹备记录" in blk["text"]:
                     emit_inline_proj_cards(lines, SEC21_WINDOW_CARDS)
@@ -477,8 +478,9 @@ def main():
                 if not pair_inline and blk["file"] in FIG_CODE_MAP:
                     title_fc, fn_fc = FIG_CODE_MAP[blk["file"]]
                     if (code_evid_dir / fn_fc).exists():
+                        opt_fc = r"[0.44\textheight]" if fn_fc == "code_fig4.png" else ""
                         lines.append(r"\FloatBarrier")
-                        lines.append(f"\\codecard{{{tex_escape(title_fc)}}}{{{fn_fc}}}")
+                        lines.append(f"\\codecard{opt_fc}{{{tex_escape(title_fc)}}}{{{fn_fc}}}")
                         lines.append("")
         if cur_sub is not None:
             emit_code_card(lines, cur_sub)

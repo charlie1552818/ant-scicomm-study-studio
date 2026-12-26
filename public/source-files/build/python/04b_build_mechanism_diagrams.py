@@ -29,41 +29,41 @@ TEX_FIG_PROCESS = TEX_HEADER + r"""
 \begin{document}
 \begin{tikzpicture}[
   outer/.style={rectangle, rounded corners=11pt, draw=black, line width=0.45pt, fill=white,
-                minimum width=3.20cm, minimum height=2.20cm},
+                minimum width=3.56cm, minimum height=2.26cm},
   inner/.style={rectangle, rounded corners=8.5pt, draw=black, line width=0.40pt, fill=white,
-                text width=2.76cm, minimum height=0.92cm, align=center,
-                font=\rmfamily\fontsize{7.4pt}{10.0pt}\selectfont, text=black,
+                text width=3.18cm, minimum height=0.96cm, align=center,
+                font=\rmfamily\fontsize{7.4pt}{10.2pt}\selectfont, text=black,
                 inner xsep=3pt, inner ysep=3pt},
   steptitle/.style={font=\rmfamily\fontsize{10.0pt}{12pt}\selectfont, text=black, align=center}
 ]
-\def\stepx{3.92}
+\def\stepx{4.26}
 
 \node[outer] (o1) at (0*\stepx, 0) {};
-\node[steptitle] at ($(o1.north)+(0,-0.52cm)$) {共同任务界定};
-\node[inner] (i1) at ($(o1.south)+(0,0.62cm)$) {科普卫星、海洋科考\\工程体验与{\sffamily STEAM}};
+\node[steptitle] at ($(o1.north)+(0,-0.50cm)$) {共同任务界定};
+\node[inner] (i1) at ($(o1.south)+(0,0.64cm)$) {15项自主与31项共定\\科普卫星、科考与{\sffamily STEAM}};
 
 \node[outer] (o2) at (1*\stepx, 0) {};
-\node[steptitle] at ($(o2.north)+(0,-0.52cm)$) {资源和角色配置};
-\node[inner] (i2) at ($(o2.south)+(0,0.62cm)$) {高校知识、企业设备\\组织渠道与资金支持};
+\node[steptitle] at ($(o2.north)+(0,-0.50cm)$) {资源和角色配置};
+\node[inner] (i2) at ($(o2.south)+(0,0.64cm)$) {6类校外角色与资助\\器材类与设施类分化};
 
 \node[outer] (o3) at (2*\stepx, 0) {};
-\node[steptitle] at ($(o3.north)+(0,-0.52cm)$) {主体正式联结};
-\node[inner] (i3) at ($(o3.south)+(0,0.62cm)$) {联合主办、协办\\资助或合作协议};
+\node[steptitle] at ($(o3.north)+(0,-0.50cm)$) {主体正式联结};
+\node[inner] (i3) at ($(o3.south)+(0,0.64cm)$) {联合主办、协办协议\\跨区共办与P23桥接};
 
 \node[outer] (o4) at (3*\stepx, 0) {};
-\node[steptitle] at ($(o4.north)+(0,-0.52cm)$) {传播活动实施};
-\node[inner] (i4) at ($(o4.south)+(0,0.62cm)$) {实验展示、制作比赛\\科考研学与互动体验};
+\node[steptitle] at ($(o4.north)+(0,-0.50cm)$) {传播活动实施};
+\node[inner] (i4) at ($(o4.south)+(0,0.64cm)$) {42项实操互动与展示\\通用载体支撑类别连通};
 
 \node[outer] (o5) at (4*\stepx, 0) {};
-\node[steptitle] at ($(o5.north)+(0,-0.52cm)$) {延续与反馈};
-\node[inner] (i5) at ($(o5.south)+(0,0.62cm)$) {跨年度重复实施\\合作关系再出现};
+\node[steptitle] at ($(o5.north)+(0,-0.50cm)$) {延续与反馈};
+\node[inner] (i5) at ($(o5.south)+(0,0.64cm)$) {29项续办与伙伴延续\\经费或专用设施依托};
 
 \foreach \i/\j in {1/2, 2/3, 3/4, 4/5}{
   \path ($(o\i.east)!0.5!(o\j.west)$) coordinate (m\i);
   \filldraw[fill=arrowFill, draw=black, line width=0.45pt]
-    ($(m\i)+(-0.30cm, 0.055cm)$) -- ($(m\i)+(0.08cm, 0.055cm)$) -- ($(m\i)+(0.08cm, 0.125cm)$)
-    -- ($(m\i)+(0.31cm, 0cm)$) -- ($(m\i)+(0.08cm, -0.125cm)$) -- ($(m\i)+(0.08cm, -0.055cm)$)
-    -- ($(m\i)+(-0.30cm, -0.055cm)$) -- cycle;
+    ($(m\i)+(-0.28cm, 0.055cm)$) -- ($(m\i)+(0.08cm, 0.055cm)$) -- ($(m\i)+(0.08cm, 0.125cm)$)
+    -- ($(m\i)+(0.29cm, 0cm)$) -- ($(m\i)+(0.08cm, -0.125cm)$) -- ($(m\i)+(0.08cm, -0.055cm)$)
+    -- ($(m\i)+(-0.28cm, -0.055cm)$) -- cycle;
 }
 \end{tikzpicture}
 \end{document}
@@ -74,16 +74,16 @@ TEX_FIG_DUAL = TEX_HEADER + r"""
 \begin{tikzpicture}[
   font=\rmfamily\fontsize{9.5pt}{11.5pt}\selectfont,
   mainbox/.style={rectangle, rounded corners=15pt, draw=black, line width=0.55pt, fill=white,
-                  minimum width=8.2cm, minimum height=1.52cm, align=center, text=black,
+                  minimum width=9.4cm, minimum height=1.52cm, align=center, text=black,
                   inner xsep=10pt, inner ysep=6pt},
   pill/.style={rectangle, rounded corners=11.5pt, draw=black, line width=0.5pt, fill=white,
-               minimum width=5.45cm, minimum height=0.88cm, align=center,
-               font=\rmfamily\fontsize{9.4pt}{11.2pt}\selectfont, text=black,
-               inner xsep=6pt, inner ysep=3pt},
+               minimum width=6.30cm, minimum height=0.88cm, align=center,
+               font=\rmfamily\fontsize{9.0pt}{11.0pt}\selectfont, text=black,
+               inner xsep=7pt, inner ysep=3pt},
   botpill/.style={rectangle, rounded corners=11.5pt, draw=black, line width=0.5pt, fill=white,
-                  minimum width=5.25cm, minimum height=0.88cm, align=center,
-                  font=\rmfamily\fontsize{9.4pt}{11.2pt}\selectfont, text=black,
-                  inner xsep=6pt, inner ysep=3pt},
+                  minimum width=6.15cm, minimum height=0.88cm, align=center,
+                  font=\rmfamily\fontsize{9.0pt}{11.0pt}\selectfont, text=black,
+                  inner xsep=7pt, inner ysep=3pt},
   colbox/.style={rectangle, rounded corners=17pt, draw=black, dashed,
                  dash pattern=on 3.2pt off 2.2pt, line width=0.55pt, fill=white},
   botouter/.style={rectangle, rounded corners=18pt, draw=black, line width=0.55pt, fill=white},
@@ -92,58 +92,58 @@ TEX_FIG_DUAL = TEX_HEADER + r"""
 ]
 \node[mainbox] (top) at (0, 0) {
   {\rmfamily\bfseries\fontsize{11.5pt}{13.5pt}\selectfont 共同传播任务}\\[4pt]
-  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 航天教育、海洋科考、工程实践、{\sffamily STEAM}教育}
+  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 航天教育、海洋科考、工程实践与{\sffamily STEAM}教育}
 };
 
-\def\colx{3.95}
+\def\colx{4.32}
 \node[align=center, text=black] (lhdr) at (-\colx, -2.55) {
   {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 关系转译}\\[3pt]
-  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 异质行动者的组织联结}
+  {\rmfamily\fontsize{8.6pt}{10.4pt}\selectfont 人类行动者组织联结与网络结构}
 };
-\node[pill] (l1) at (-\colx, -3.72) {合作协议与需求对接};
-\node[pill] (l2) at (-\colx, -4.98) {主体征召与角色配置};
-\node[pill] (l3) at (-\colx, -6.24) {知识、技术与经费资源配置};
-\node[pill] (l4) at (-\colx, -7.50) {异质主体组织联结与跨地区共办};
+\node[pill] (l1) at (-\colx, -3.72) {自主设题与合作协议对接};
+\node[pill] (l2) at (-\colx, -4.98) {6类校外角色分工与资金技术投入};
+\node[pill] (l3) at (-\colx, -6.24) {节点强度集聚与7个局域社群分化};
+\node[pill] (l4) at (-\colx, -7.50) {跨法域共办与关键项目P23桥接};
 \node[colbox, inner xsep=11pt, inner ysep=10pt, fit=(lhdr)(l1)(l2)(l3)(l4)] (lbox) {};
 \node[align=center, text=black] at (lhdr) {
   {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 关系转译}\\[3pt]
-  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 异质行动者的组织联结}
+  {\rmfamily\fontsize{8.6pt}{10.4pt}\selectfont 人类行动者组织联结与网络结构}
 };
-\node[pill] at (l1) {合作协议与需求对接};
-\node[pill] at (l2) {主体征召与角色配置};
-\node[pill] at (l3) {知识、技术与经费资源配置};
-\node[pill] at (l4) {异质主体组织联结与跨地区共办};
+\node[pill] at (l1) {自主设题与合作协议对接};
+\node[pill] at (l2) {6类校外角色分工与资金技术投入};
+\node[pill] at (l3) {节点强度集聚与7个局域社群分化};
+\node[pill] at (l4) {跨法域共办与关键项目P23桥接};
 
 \node[align=center, text=black] (rhdr) at (\colx, -2.55) {
   {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 知识转译}\\[3pt]
-  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 技术中介与知识呈现}
+  {\rmfamily\fontsize{8.6pt}{10.4pt}\selectfont 非人载体中介与零模型组合分化}
 };
-\node[pill] (r1) at (\colx, -3.72) {专业科学知识与科研资源};
-\node[pill] (r2) at (\colx, -4.98) {便携器材与专用科研设施};
-\node[pill] (r3) at (\colx, -6.24) {课程设计与情境呈现};
-\node[pill] (r4) at (\colx, -7.50) {设备演示、实践操作与互动体验};
+\node[pill] (r1) at (\colx, -3.72) {科研知识情境呈现与42项实操互动};
+\node[pill] (r2) at (\colx, -4.98) {器材类与设施类显著分化且极少兼用};
+\node[pill] (r3) at (\colx, -6.24) {通用载体N02、N08、N10高中心性连通};
+\node[pill] (r4) at (\colx, -7.50) {类别共享全连通与跨校设施自有隔离};
 \node[colbox, inner xsep=11pt, inner ysep=10pt, fit=(rhdr)(r1)(r2)(r3)(r4)] (rbox) {};
 \node[align=center, text=black] at (rhdr) {
   {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 知识转译}\\[3pt]
-  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 技术中介与知识呈现}
+  {\rmfamily\fontsize{8.6pt}{10.4pt}\selectfont 非人载体中介与零模型组合分化}
 };
-\node[pill] at (r1) {专业科学知识与科研资源};
-\node[pill] at (r2) {便携器材与专用科研设施};
-\node[pill] at (r3) {课程设计与情境呈现};
-\node[pill] at (r4) {设备演示、实践操作与互动体验};
+\node[pill] at (r1) {科研知识情境呈现与42项实操互动};
+\node[pill] at (r2) {器材类与设施类显著分化且极少兼用};
+\node[pill] at (r3) {通用载体N02、N08、N10高中心性连通};
+\node[pill] at (r4) {类别共享全连通与跨校设施自有隔离};
 
 \node[mainbox] (mid) at (0, -9.95) {
   {\rmfamily\bfseries\fontsize{11.5pt}{13.5pt}\selectfont 项目实施与组织动员}\\[4pt]
-  {\rmfamily\fontsize{8.8pt}{10.5pt}\selectfont 科普课程、机器人赛事、实践工作坊、科考研学}
+  {\rmfamily\fontsize{8.2pt}{10.5pt}\selectfont 69个节点的完整网络全连通与59个节点的人类行动者网络局域分化并存}
 };
 
 \node[font=\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont, text=black] (btitle) at (0, -11.98) {持续动员与网络维系};
-\node[botpill] (b1) at (-2.95, -12.92) {项目跨年度实施与经费设施依托};
-\node[botpill] (b2) at (2.95, -12.92)  {合作伙伴重复参与与校际协同};
+\node[botpill] (b1) at (-3.40, -12.92) {经费资助或专用设施双侧依托促成续办};
+\node[botpill] (b2) at (3.40, -12.92)  {9家伙伴延续与相近载体高校共办拓展};
 \node[botouter, inner xsep=14pt, inner ysep=10pt, fit=(btitle)(b1)(b2)] (bbox) {};
 \node[font=\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont, text=black] at (btitle) {持续动员与网络维系};
-\node[botpill] at (b1) {项目跨年度实施与经费设施依托};
-\node[botpill] at (b2) {合作伙伴重复参与与校际协同};
+\node[botpill] at (b1) {经费资助或专用设施双侧依托促成续办};
+\node[botpill] at (b2) {9家伙伴延续与相近载体高校共办拓展};
 
 \draw[stem] (top.south) -- ++(0, -0.34) coordinate (sp);
 \draw[stem] (sp -| lbox.north) -- (sp -| rbox.north);

@@ -69,13 +69,13 @@ _LINE_CACHE = {}
 
 CODE_CARD_STIMULI = {
     "C01-Q05": ("./stimuli/code_sec23.png", "第 2.3 节与表 4 加权网络构建、强度、中心性、密度与 Louvain 社群划分代码及运行结果卡", 8),
-    "C01-Q12": ("./stimuli/code_sec31.png", "第 3.2 节与表 7、表 8 合作方分组检验及 46 项逐一移除代码及运行结果卡", 11),
-    "C01-Q17": ("./stimuli/code_sec32.png", "表 5 与表 6 载体共现矩阵、Curveball 万次零模型与 23436 方案枚举代码及运行结果卡", 9),
-    "C01-Q23": ("./stimuli/code_sec41.png", "第 4.1 节与表 10 节点强度、加权中介中心性、网络密度与 10 情景指标代码及运行结果卡", 15),
-    "C01-Q26": ("./stimuli/code_sec42.png", "第 4.4 节与表 11 经费或设施依托检验与 Kitagawa 差距拆解代码及运行结果卡", 18),
+    "C01-Q12": ("./stimuli/code_sec31.png", "第 3.2 节与表 7、表 8 合作方分组检验及 46 项逐一移除代码及运行结果卡", 12),
+    "C01-Q17": ("./stimuli/code_sec32.png", "表 5 与表 6 载体同项搭配矩阵、Curveball 万次零模型与 23436 方案枚举代码及运行结果卡", 9),
+    "C01-Q23": ("./stimuli/code_sec41.png", "第 4.1 节与表 10 节点强度、加权中介中心性、网络密度与情景指标代码及运行结果卡", 16),
+    "C01-Q26": ("./stimuli/code_sec42.png", "第 4.4 节与表 11 经费或设施依托检验与 Kitagawa 差距拆解代码及运行结果卡", 20),
     "C02-Q04": ("./stimuli/code_fig1.png", "图 1 人类行动者协同网络布局、标签防碰撞校验与黑白出图代码及运行结果卡", 11),
-    "C02-Q08": ("./stimuli/code_fig4.png", "图 4 完整协同网络椭圆眼状三环布局、曲弧共办连线与散点绘图代码及运行结果卡", 16),
-    "C02-Q20": ("./stimuli/code_sec43.png", "第 4.2 节 QAP 矩阵重排、子网随机拆分及 Python 94 项交叉复核代码及运行结果卡", 17),
+    "C02-Q08": ("./stimuli/code_fig4.png", "图 4 完整协同网络椭圆眼状三环布局、曲弧共办连线与散点绘图代码及运行结果卡", 17),
+    "C02-Q20": ("./stimuli/code_sec43.png", "第 4.2 节 QAP 矩阵重排、子网随机拆分及 Python 96 项交叉复核代码及运行结果卡", 18),
 }
 
 
@@ -349,8 +349,8 @@ C02_SPECS = [
     ('build/python/06_verify_section34.py', 104, 119, [105], '手写加权 Brandes 最短路径中介中心性算法', '中介中心性源码', '进阶', '函数 `betweenness(W)` 按距离升序统计经过节点的最短路径条数 `sigma`，再逆序回传依赖值 `delta`。判定邻居 `u` 是否为 `s` 到 `v` 最短路径直接前驱的条件为：', 'abs(D[s, u] + 1.0 / W[u, v] - D[s, v]) < 1e-10', ['D[s, u] + W[u, v] == D[s, v]', 'D[s, u] < D[s, v]', 'W[u, v] > W[s, v]'], '浮点加权最短路径必须用容差 `1e-10` 判定松弛紧边 `D[s, u] + 1/W[u, v] == D[s, v]`，才能准确枚举所有等长最短路径并与 igraph 核对一致。'),
     ('build/python/06_verify_section34.py', 114, 116, [115], 'Burt 结构洞限制度（Constraint）的矩阵幂两行实现', '结构洞公式', '核心', '函数 `constraint(W)` 先对邻接矩阵按行归一化得到直接投入比例矩阵 `p = W / W.sum(1, keepdims=True)`，再计算含直接与二跳间接投入的 Burt 限制度，空缺处表达式为：', '((p[i] + p[i] @ p)[W[i] > 0] ** 2).sum()', ['((p[i])[W[i] > 0] ** 2).sum()', '((p[i] @ p)[W[i] > 0]).sum()', '(1 - (p[i] ** 2).sum())'], '严格实现 Burt (1992) 公式 $C_i = \\sum_{j \\in N(i)} (p_{ij} + \\sum_q p_{iq} p_{qj})^2$，矩阵乘法 `p[i] @ p` 一步求得全部二跳间接路径投入和。'),
     ('build/python/06_verify_section34.py', 121, 129, [122], '纯 Python 组合数 `math.comb` 重现分层精确超几何卷积检验', '分层精确检验', '进阶', '`strat_p(x, y, g)` 不依赖 R 的 `dhyper`，直接用 `math.comb` 计算每层超几何分布概率质量并通过 `np.convolve` 卷积合成，空缺处的单层超几何概率公式为：', 'math.comb(K, t) * math.comb(N - K, m - t) / math.comb(N, m)', ['math.comb(N, t) / math.comb(K, m)', 'math.comb(K, m) * math.comb(N, t) / (N * K)', '(K / N) ** t * (1 - K / N) ** (m - t)'], '精确超几何分布与 R 端 `strat_exact()` 数值一致到 $10^{-6}$ 以上，彻底排除了统计包实现差异导致的结论偏差。'),
-    ('build/python/06_verify_section34.py', 222, 235, [223], '不调用 vegan 包的纯 Python Curveball 随机化实现', 'Curveball 复核', '核心', "为独立复核 R 的 `vegan::permatswap(..., 'curveball')`，脚本手写 Curveball 循环：每次随机抽两行 `a, b`，取出各自独有载体 `oa, ob`，空缺处将两者合并打乱并按原各自长度切回实现固定行列总和交换的代码为：", 'rows[a], rows[b] = common | set(pool[:len(oa)]), common | set(pool[len(oa):])', ['rows[a], rows[b] = set(pool[:len(ob)]), set(pool[len(ob):])', 'rows[a], rows[b] = common | set(oa), common | set(ob)', 'rows[a], rows[b] = rows[b], rows[a]'], '保留交集 `common`，把并集差集 `pool = oa + ob` 随机打乱后按原长度 `len(oa)` 与 `len(ob)` 切分，天然保证两行度不变且每列总数不变。'),
-    ('build/python/06_verify_section34.py', 459, 460, [460], '端到端防漂移：用重算数字拼句逐条核对 manuscript_content.py 正文', '正文防漂移', '基础', '`06_verify_section34.py` 不仅比对 94 项数值，还将 Python 独立重算出的每个数字拼装为 53 条中文句子列表 `claims`，逐句检查是否存在于 `manuscript_content.py` 渲染的第 3–4 节正文中，若出现任意遗漏或误差则以何种状态退出：', 'sys.exit(1 if fails or missing else 0)', ['sys.exit(0)', 'raise Warning("mismatch")', 'print("skip")'], '只要有任意一项数值不符或正文句未匹配，进程即返回非零退出码 `1`，从工程上保证正文数字与独立复核结果 100% 一致。'),
+    ('build/python/06_verify_section34.py', 235, 248, [243], '不调用 vegan 包的纯 Python Curveball 随机化实现', 'Curveball 复核', '核心', "为独立复核 R 的 `vegan::permatswap(..., 'curveball')`，脚本手写 Curveball 循环：每次随机抽两行 `a, b`，取出各自独有载体 `oa, ob`，空缺处将两者合并打乱并按原各自长度切回实现固定行列总和交换的代码为：", 'rows[a], rows[b] = common | set(pool[:len(oa)]), common | set(pool[len(oa):])', ['rows[a], rows[b] = set(pool[:len(ob)]), set(pool[len(ob):])', 'rows[a], rows[b] = common | set(oa), common | set(ob)', 'rows[a], rows[b] = rows[b], rows[a]'], '保留交集 `common`，把并集差集 `pool = oa + ob` 随机打乱后按原长度 `len(oa)` 与 `len(ob)` 切分，天然保证两行度不变且每列总数不变。'),
+    ('build/python/06_verify_section34.py', 535, 541, [541], '端到端防漂移：表格数值、正文判断与零泄露逐项检查', '正文防漂移', '基础', '`06_verify_section34.py` 不仅比对 96 项数值，还把统计精确值核对到表 5 至表 11 的单元格与表注中，同时检查第 3、4 节正文判断与正文数值泄露情况，若出现任意遗漏或误差则以何种状态退出：', 'sys.exit(1 if (fails or missing_t or missing_p or leaks) else 0)', ['sys.exit(0)', 'raise Warning("mismatch")', 'print("skip")'], '只要有任意一项数值不符、表格数值遗漏、正文判断缺失或正文出现小数/p 值泄露，进程即返回非零退出码 `1`，保证正文、表格与独立复核结果完全一致。'),
 ]
 
 # ==================== C03: 6 Python Data & Publishing Pipeline Scripts (22 Qs) ====================
@@ -384,15 +384,15 @@ C03_SPECS = [
         "`REF_DB` 注册全部 20 篇核心文献，包含 `neal2022`（二部投影与多重比较校正）、`strona2014`（Curveball 零模型）、`latour1990`（技术即持久社会）及 `newman2003`/`barrat2004`/`latora2001`/`blondel2008`/`lancichinetti2012` 五篇网络指标与社群计算原典，每篇均配有归档 PDF 与高亮图键 `ev_*`。",
     ),
     (
-        "build/python/manuscript_refs_and_tables.py", 342, 360, [347],
+        "build/python/manuscript_refs_and_tables.py", 396, 408, [402],
         "表 10 情景指标动态读取 `network_scenarios.csv` 的数值格式化规则", "动态制表", "基础",
         "`build_all_tables()` 读取 R 脚本生成的 `network_scenarios.csv` 组装表 10，其中节点数与联系数合并为一列，加权全局效率与模块度 Q 均保留几位小数：",
         "f\"{float(r['effw']):.3f}\", f\"{float(r['Q']):.3f}\"",
         ["f\"{float(r['effw']):.1f}\", f\"{float(r['Q']):.1f}\"", "f\"{float(r['effw']):.4f}\", f\"{float(r['Q']):.4f}\"", "str(int(r['effw'])), str(int(r['Q']))"],
-        "表 10 统一将最大连通子图占比保留 1 位小数（`%.1f`）、加权全局效率与模块度 Q 保留 3 位小数（`%.3f`），与第 4 节正文完全一致。",
+        "表 10 统一将最大连通子图占比保留 1 位小数（`%.1f`）、加权全局效率与模块度 Q 保留 3 位小数（`%.3f`），与第 4 节分析完全一致。",
     ),
     (
-        "build/python/manuscript_refs_and_tables.py", 412, 424, [415],
+        "build/python/manuscript_refs_and_tables.py", 495, 507, [500],
         "表 9 典型项目双重转译过程四案例对比表的动态配置", "动态制表", "基础",
         "`build_all_tables()` 融合原稿典型案例对比框架并补充 P23 跨地区科考船研学项目，组装 `tables[\"T_CASE\"]`（表 9），其正式表题为：",
         "典型高校科技传播项目的双重转译过程",
@@ -401,9 +401,9 @@ C03_SPECS = [
     ),
     # --- 04_build_latex_and_word.py (4 Qs) ---
     ('build/python/04_build_latex_and_word.py', 54, 66, [55], 'Word 上标引文连续序号折叠算法 `format_num_ranges()`', '引文排版', '基础', '为符合中文期刊连续引用自动合并为 `[1-3]`、相邻两篇保持 `[1,2]` 的规范，`format_num_ranges()` 在连续区间结束时判断起止跨度，空缺处的条件表达式为：', 'f"{start}-{prev}" if prev - start >= 2 else (f"{start},{prev}" if prev == start + 1 else f"{start}")', ['f"{start}-{prev}" if prev > start else f"{start}"', 'f"{start},{prev}" if prev - start >= 2 else f"{start}"', 'f"{start}..{prev}"'], '当连续编号跨度达到 3 篇及以上（`prev - start >= 2`）时合并为连字符区间，相邻 2 篇用逗号分隔，单篇输出单个数字。'),
-    ('build/python/04_build_latex_and_word.py', 79, 93, [80], '三稿发布前的自动写作规范守门器 `run_quality_audits()`', '质量守门源码', '核心', '脚本在生成 LaTeX 与 Word 前扫描全部标题、摘要、正文与图表注，利用两条正则表达式自动排查禁止标点与禁用表述（含不规范的“人—物”连字符写法），空缺处的正则 `defensive_re` 为：', 're.compile(r"而非|不是[^。；，]{0,20}而是|并非|并不是|基线|擅长|人[—\\-–]物")', ['re.compile(r"但是|然而|因此|所以")', 're.compile(r"[A-Za-z]+")', 're.compile(r"[0-9]+\\.[0-9]+")'], '`strict=True` 时若命中任何违规括号、禁用词、未引用文献或缺失 PDF 均立即中止构建，保障成稿用语严谨统一。'),
-    ('build/python/04_build_latex_and_word.py', 145, 155, [149], 'LaTeX 转义与统计量斜体 p 自动排版规则', 'LaTeX 排版', '基础', '`tex_escape()` 在转义特殊字符与数学符号后，使用预编译正则 `P_RE` 将正文中的统计量 `p` 自动转换为规范斜体，空缺处的替换语句为：', 'P_RE.sub(r"\\\\textit{p}", s)', ['s.replace("p", r"\\textit{p}")', 'P_RE.sub(r"\\\\textbf{p}", s)', 'P_RE.sub(r"$P$", s)'], '使用前瞻后顾正则 `(?<![A-Za-z\\\\])p(?=[=<值])` 只匹配独立统计量 p，不会误伤英文单词或 LaTeX 命令中的字母 p。'),
-    ('build/python/04_build_latex_and_word.py', 241, 254, [242], '单栏原稿版式中附表 A1 跨页 longtable 的防溢出列宽预算', '附表排版', '基础', '在沿用原稿 A4 单栏 3.17 cm 左右页边距的排版下，可用版心宽度为 14.66 cm，扣除 7 列间隔后 `make_tex_appendix_longtable()` 按比例分配列宽，空缺处的纯列宽预算表达式为：', 'widths_cm = [round(13.55 * w, 2) for w in tbl["widths"]]', ['widths_cm = [round(18.0 * w, 2) for w in tbl["widths"]]', 'widths_cm = [2.5 for _ in tbl["widths"]]', 'widths_cm = [round(10.0 * w, 2) for w in tbl["widths"]]'], '将纯列宽总预算精确控制在 13.55 cm 并配合 2.2 pt 列内边距，确保 46 行跨页长表完整对齐左右页边距且没有任何行溢出。'),
+    ('build/python/04_build_latex_and_word.py', 79, 93, [80], '三稿发布前的自动写作规范守门器 `run_quality_audits()`', '质量守门源码', '核心', '脚本在生成 LaTeX 与 Word 前扫描全部标题、摘要、正文与图表注，利用正则表达式自动排查禁止标点与禁用表述（含不规范的“人—物”连字符写法），空缺处的正则 `defensive_re` 为：', 're.compile(r"而非|不是[^。；，]{0,20}而是|并非|并不是|基线|擅长|人[—\\-–]物")', ['re.compile(r"但是|然而|因此|所以")', 're.compile(r"[A-Za-z]+")', 're.compile(r"[0-9]+\\.[0-9]+")'], '`strict=True` 时若命中任何违规括号、禁用词、正文数值泄露、未引用文献或缺失 PDF 均立即中止构建，保障成稿用语严谨统一。'),
+    ('build/python/04_build_latex_and_word.py', 162, 173, [167], 'LaTeX 转义与统计量斜体 p 自动排版规则', 'LaTeX 排版', '基础', '`tex_escape()` 在转义特殊字符与数学符号后，使用预编译正则 `P_RE` 将统计量 `p` 自动转换为规范斜体，空缺处的替换语句为：', 'P_RE.sub(r"\\\\textit{p}", s)', ['s.replace("p", r"\\textit{p}")', 'P_RE.sub(r"\\\\textbf{p}", s)', 'P_RE.sub(r"$P$", s)'], '使用前瞻后顾正则 `(?<![A-Za-z\\\\])p(?=[=<值])` 只匹配独立统计量 p，不会误伤英文单词或 LaTeX 命令中的字母 p。'),
+    ('build/python/04_build_latex_and_word.py', 263, 276, [270], '单栏原稿版式中附表 A1 跨页 longtable 的防溢出列宽预算', '附表排版', '基础', '在沿用原稿 A4 单栏 3.17 cm 左右页边距的排版下，可用版心宽度为 14.66 cm，扣除 7 列间隔后 `make_tex_appendix_longtable()` 按比例分配列宽，空缺处的纯列宽预算表达式为：', 'widths_cm = [round(13.55 * w, 2) for w in tbl["widths"]]', ['widths_cm = [round(18.0 * w, 2) for w in tbl["widths"]]', 'widths_cm = [2.5 for _ in tbl["widths"]]', 'widths_cm = [round(10.0 * w, 2) for w in tbl["widths"]]'], '将纯列宽总预算精确控制在 13.55 cm 并配合 2.2 pt 列内边距，确保 46 行跨页长表完整对齐左右页边距且没有任何行溢出。'),
     # --- 05_build_highlighted_report.py (2 Qs) ---
     ('build/python/05_build_highlighted_report.py', 28, 41, [29], '报告文献图注自动截取精确引用子句的函数', '报告构建源码', '基础', '为让研究报告中每张文献高亮截图下方准确显示对应正文原句，`extract_body_quote_for_key()` 按中文句号与分号拆分段落，再搜索精确引文键，空缺处的子句切分正则为：', 're.split(r"(?<=[。；])", raw_para_text)', ['re.split(r"[，、]", raw_para_text)', 'raw_para_text.split(" ")', 're.findall(r"\\[@[^\\]]+\\]", raw_para_text)'], '使用正后行断言 `(?<=[。；])` 保留句末标点并定位包含 `@key` 的完整子句，再清除 `[@...]` 标记形成干净引文图注。'),
     ('build/python/05_build_highlighted_report.py', 193, 215, [194], '同一文献按术语与语境精确匹配不同高亮截图的解析函数', '分节映射', '核心', '同一篇原典在引言、方法与第 3–4 节支撑不同术语与论点（如 `neal2022` 同时支撑二部投影、高网络密度、连通分支与多重比较校正）。`05_build_highlighted_report.py` 定义了 `resolve_evid_key()` 按段落语境自动分流对应的高亮截图，空缺处当段落出现“高网络密度”或“高密度”时返回哪张截图键：', 'return "ev_neal2022_density"', ['return "ev_neal2022"', 'return "ev_neal2022_comp"', 'return "ev_neal2022_mtc"'], '`resolve_evid_key()` 确保 15 篇核心文献的全部 24 张高亮截图精准一一嵌入报告对应段落，且脚本末尾断言无一遗漏。'),
