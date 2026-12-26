@@ -40,12 +40,20 @@ PROJ_DIR = REPORT_FIG_DIR / "projects"
 MAIN_FIG_DIR = BASE_DIR / "build" / "latex" / "journal" / "figures"
 
 CODE_EVID_MAP = {
-    "2.3": ("对应第 2.3 节与表 3：加权网络构建、节点强度、加权中介中心性、网络密度、Louvain 社群划分与精确分层检验代码及运行结果", "code_sec23.png"),
-    "3.1": ("对应第 3.1 节与表 4、表 5：7 类合作方分组检验、46 项逐一移除与港科大单年联系检验代码及运行结果", "code_sec31.png"),
-    "3.2": ("对应第 3.2 节与表 6、表 7：Curveball 万次零模型检验、23436 方案枚举与同类高校内零模型重排代码及运行结果", "code_sec32.png"),
-    "4.1": ("对应第 4.1 节与表 9、图 4：节点强度、加权中介中心性、网络密度、Louvain 社群划分、载体零模型重分配与 10 情景指标代码及运行结果", "code_sec41.png"),
-    "4.2": ("对应第 4.2 节与表 10：经费或专用设施依托检验、55 组合多重比较校正与港粤差距拆解代码及运行结果", "code_sec42.png"),
-    "4.3": ("对应第 4.3 节与独立复核：QAP 矩阵重排、子网随机拆分及 Python 94 项交叉复核代码及运行结果", "code_sec43.png"),
+    "2.3": ("对应第 2.3 节与表 4：加权网络构建、节点强度、加权中介中心性、网络密度、Louvain 社群划分与精确分层检验代码及运行结果", "code_sec23.png"),
+    "3.2": ("对应第 3.2 节与表 7、表 8：7 类合作方分组检验、46 项逐一移除与港科大单年联系检验代码及运行结果", "code_sec31.png"),
+    "4.2": ("对应第 4.2 节与独立复核：QAP 矩阵重排、子网随机拆分及 Python 94 项交叉复核代码及运行结果", "code_sec43.png"),
+    "4.4": ("对应第 4.4 节与表 11：经费或专用设施依托检验、55 组合多重比较校正与港粤差距拆解代码及运行结果", "code_sec42.png"),
+}
+TABLE_CODE_MAP = {
+    "T_CARRIER_FAM": ("对应表 5 与表 6：非人载体分布、同项共现矩阵、Curveball 万次零模型、23436 方案枚举与同类高校内重排代码及运行结果", "code_sec32.png"),
+    "T4": ("对应第 4.1 节与表 10：节点强度、加权中介中心性、网络密度、Louvain 社群划分、载体零模型重分配与 10 情景指标代码及运行结果", "code_sec41.png"),
+}
+FIG_CODE_MAP = {
+    "fig1_relational_translation.png": ("对应图 1：人类行动者协同网络布局、标签防碰撞校验与黑白出图代码及运行结果", "code_fig1.png"),
+    "fig_process_translation.png": ("对应图 2：高校科技传播行动者网络转译过程矢量绘图代码及编译结果", "code_fig2.png"),
+    "fig_dual_mechanism.png": ("对应图 3：双重转译与关系维系机制矢量绘图代码及编译结果", "code_fig3.png"),
+    "fig3_synergy_network.png": ("对应图 4：完整协同网络三环布局、曲弧共办连线与散点绘图代码及运行结果", "code_fig4.png"),
 }
 
 CLEAN_FALLBACK_EXCERPTS = {
@@ -219,10 +227,7 @@ def add_evid_group_word(doc, raw_para_text, cite_keys, cite_map, evid_manifest):
         sp.paragraph_format.space_after = Pt(4)
 
 
-def add_code_card_word(doc, sub_num):
-    if sub_num not in CODE_EVID_MAP:
-        return
-    title_c, fn_c = CODE_EVID_MAP[sub_num]
+def add_code_card_pair_word(doc, title_c, fn_c):
     img_path = CODE_DIR / fn_c
     if not img_path.exists():
         return
@@ -245,6 +250,13 @@ def add_code_card_word(doc, sub_num):
     sp = doc.add_paragraph()
     sp.paragraph_format.space_before = Pt(0)
     sp.paragraph_format.space_after = Pt(4)
+
+
+def add_code_card_word(doc, sub_num):
+    if sub_num not in CODE_EVID_MAP:
+        return
+    title_c, fn_c = CODE_EVID_MAP[sub_num]
+    add_code_card_pair_word(doc, title_c, fn_c)
 
 
 def fill_inline_proj_cell(cell, pid, fn_p, hdr_text, url_raw, img_w_cm=6.5):
@@ -388,7 +400,6 @@ def add_report_part1_body(doc, tables, cite_map, evid_manifest):
                     if k not in p_keys:
                         p_keys.append(k)
             if p_keys:
-                p_keys.sort(key=lambda k: cite_map[k])
                 add_evid_group_word(doc, blk["text"], p_keys, cite_map, evid_manifest)
             if "澳门科普卫星项目在2020至2021年的筹备记录" in blk["text"]:
                 add_inline_proj_group_word(doc, sec21_window_specs)
@@ -396,6 +407,8 @@ def add_report_part1_body(doc, tables, cite_map, evid_manifest):
                 add_inline_proj_group_word(doc, sec21_cross_specs)
         elif tp == "table":
             b04.add_three_line_table(doc, tables[blk["key"]], total_width_cm=14.66)
+            if blk["key"] in TABLE_CODE_MAP:
+                add_code_card_pair_word(doc, *TABLE_CODE_MAP[blk["key"]])
         elif tp == "figure":
             fig_num += 1
             img_path = MAIN_FIG_DIR / blk["file"]
@@ -421,6 +434,8 @@ def add_report_part1_body(doc, tables, cite_map, evid_manifest):
                 pfn.paragraph_format.line_spacing = 1.15
                 b04.set_run_font(pfn.add_run("注："), "宋体", "Times New Roman", size_pt=9.5, bold=True)
                 b04.set_run_font(pfn.add_run(blk["note"][2:]), "宋体", "Times New Roman", size_pt=9.5)
+            if blk["file"] in FIG_CODE_MAP:
+                add_code_card_pair_word(doc, *FIG_CODE_MAP[blk["file"]])
     if cur_sub is not None:
         add_code_card_word(doc, cur_sub)
 

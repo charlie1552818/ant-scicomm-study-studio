@@ -1,5 +1,6 @@
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -34,7 +35,9 @@ CORE_FUNCS = {
     "tapply", "outer", "bitwAnd", "bitwOr", "bitwShiftR", "data.frame", "matrix",
     "write_graph", "write.csv", "set.seed", "setNames", "do.call", "unlist",
     "rowSums", "colSums", "rowMeans", "upper.tri", "which", "ifelse", "factor",
-    "sub", "exit", "print",
+    "sub", "exit", "print", "ggraph", "ggplot", "create_layout", "geom_edge_link",
+    "geom_node_point", "geom_label", "geom_segment", "geom_path", "geom_point",
+    "geom_text", "coord_cartesian", "coord_equal", "save_fig", "compile_diagram",
 }
 UPPER_SYMS = {
     "NSIM", "SEED", "NPERM", "KIT", "SITE", "GEN", "M", "A", "B", "W", "R",
@@ -406,7 +409,14 @@ def render_code_and_output(out_png, code_header, lang_badge, code_items, cmd_lab
 
 
 def main():
-    r_02_out = run_cmd(["Rscript", "build/r/02_network_analysis.R"], BASE_DIR)
+    rscript_bin = shutil.which("Rscript")
+    if not rscript_bin:
+        cand = sorted(pathlib.Path(r"C:\Program Files\R").glob("*/bin/Rscript.exe"), reverse=True)
+        assert cand, "Rscript executable not found"
+        rscript_bin = str(cand[0])
+    r_02_out = run_cmd([rscript_bin, "build/r/02_network_analysis.R"], BASE_DIR)
+    r_04_out = run_cmd([rscript_bin, "build/r/04_generate_figures.R"], BASE_DIR)
+    py_04b_out = run_cmd([sys.executable, "build/python/04b_build_mechanism_diagrams.py"], BASE_DIR)
     py_06_out = run_cmd([sys.executable, "build/python/06_verify_section34.py"], BASE_DIR)
 
     r_dump = r'''
@@ -438,6 +448,11 @@ cat(sprintf("Second impact: %s -> LCC=%.1f%% (drop %.1fpp) | HKUST 2024 1-yr dro
     pk$id[2], pk$lcc_pct[2], pk$drop[2], R$p23_one_year$lcc_pct, R$p23_one_year$comp))
 
 cat("===SEC32===\n")
+cp <- rd("carrier_profile.csv")
+cat("Carrier profile (Table 5): ", paste(sprintf("%s=%d(%d/%d)", cp$code, cp$n, cp$li, cp$zh), collapse=" "), "\n", sep="")
+cpr <- rd("carrier_pairs.csv")
+sigp <- cpr[abs(cpr$z) >= 2.0, ]
+cat("Co-occ |z|>=2 (Table 5): ", paste(sprintf("%s-%s=%d(z=%+.2f)", sigp$a, sigp$b, sigp$obs, sigp$z), collapse=", "), "\n", sep="")
 fc <- rd("family_counts.csv")
 for (i in seq_len(nrow(fc))) {
   cat(sprintf("ROW\t%s\t| obs=%2d | null_mean=%5.2f | 95%%CI=[%4.1f, %4.1f] | p=%.4f\n",
@@ -500,7 +515,7 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
         tf.write(r_dump)
         tmp_r = pathlib.Path(tf.name)
     try:
-        r_sections_raw = run_cmd(["Rscript", str(tmp_r)], BASE_DIR)
+        r_sections_raw = run_cmd([rscript_bin, str(tmp_r)], BASE_DIR)
     finally:
         tmp_r.unlink(missing_ok=True)
 
@@ -534,11 +549,53 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
 
     render_code_and_output(
         OUT_DIR / "code_sec32.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R，第 184–223 行",
+        "核心代码：build/r/03_translation_synergy_analysis.R，第 184–233 行",
         "R / vegan Curveball",
-        read_ranges("build/r/03_translation_synergy_analysis.R", [(184, 223)]),
+        read_ranges("build/r/03_translation_synergy_analysis.R", [(184, 233)]),
         "Rscript build/r/03_translation_synergy_analysis.R",
         sec_out["SEC32"],
+    )
+
+    r_04_lines = [ln for ln in r_04_out.splitlines() if ln.strip() and not ln.startswith("Warning") and not re.match(r"^\d+:", ln)]
+    f1_out = "\n".join([ln for ln in r_04_lines if "FIG1" in ln or "Published-style" in ln])
+    f4_out = "\n".join([ln for ln in r_04_lines if "FIG3A" in ln or "Published-style" in ln])
+    p2_out = "\n".join([ln for ln in py_04b_out.splitlines() if "fig_process_translation" in ln])
+    p3_out = "\n".join([ln for ln in py_04b_out.splitlines() if "fig_dual_mechanism" in ln])
+
+    render_code_and_output(
+        OUT_DIR / "code_fig1.png",
+        "绘图代码：build/r/04_generate_figures.R，第 87–111、140–161 行",
+        "R / ggraph",
+        read_ranges("build/r/04_generate_figures.R", [(87, 111), (140, 161)]),
+        "Rscript build/r/04_generate_figures.R",
+        f1_out,
+    )
+
+    render_code_and_output(
+        OUT_DIR / "code_fig2.png",
+        "绘图代码：build/python/04b_build_mechanism_diagrams.py，第 28–67、165–180 行",
+        "Python / TikZ",
+        read_ranges("build/python/04b_build_mechanism_diagrams.py", [(28, 67), (165, 180)]),
+        "python build/python/04b_build_mechanism_diagrams.py",
+        p2_out,
+    )
+
+    render_code_and_output(
+        OUT_DIR / "code_fig3.png",
+        "绘图代码：build/python/04b_build_mechanism_diagrams.py，第 72–95、140–161 行",
+        "Python / TikZ",
+        read_ranges("build/python/04b_build_mechanism_diagrams.py", [(72, 95), (140, 161)]),
+        "python build/python/04b_build_mechanism_diagrams.py",
+        p3_out,
+    )
+
+    render_code_and_output(
+        OUT_DIR / "code_fig4.png",
+        "绘图代码：build/r/04_generate_figures.R，第 180–194、261–293、326–349 行",
+        "R / ggplot2",
+        read_ranges("build/r/04_generate_figures.R", [(180, 194), (261, 293), (326, 349)]),
+        "Rscript build/r/04_generate_figures.R",
+        f4_out,
     )
 
     render_code_and_output(

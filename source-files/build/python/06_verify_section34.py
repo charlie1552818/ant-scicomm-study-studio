@@ -303,10 +303,10 @@ bf, cn = betweenness(Wf), constraint(Wf.astype(float))
 same("完整网络中介中心性前三", {names[i] for i in np.argsort(-bf)[:3]}, set(GEN))
 same("完整网络限制度最低三个", {names[i] for i in np.argsort(cn)[:3]}, set(GEN))
 psite = strat_p(site, multi, strata)
-claims += [f"得到由{net['full']['n']}个节点、{net['full']['m']}条连边组成的完整协同网络，简称完整网络",
-           f"去除非人载体后网络密度降至{net['human']['m'] * 2 / (net['human']['n'] * (net['human']['n'] - 1)):.3f}、平均节点强度降至{Wh.sum(1).mean():.2f}、最大连通子图占比降至{net['human']['lcc']:.1f}%、平均通达水平由{net['full']['effw']:.3f}降至{net['human']['effw']:.3f}",
+claims += [f"得到由{net['full']['n']}个节点、{net['full']['m']}条联系组成的完整协同网络，简称完整网络",
+           f"去除非人载体后网络密度降至{net['human']['m'] * 2 / (net['human']['n'] * (net['human']['n'] - 1)):.3f}、平均节点强度降至{Wh.sum(1).mean():.2f}、最大连通子图占比降至{net['human']['lcc']:.1f}%、加权全局效率由{net['full']['effw']:.3f}降至{net['human']['effw']:.3f}",
            f"单独加入{'、'.join(rejoin)}中任意一类", f"网络退回{co_}个分支、最大连通子图占{100 * lo / len(Wo):.1f}%",
-           f"实际平均通达水平高于零模型均值{100 * gain:.1f}%，{pv(R['rewire']['eff']['p'])}",
+           f"实际加权全局效率高于零模型均值{100 * gain:.1f}%，{pv(R['rewire']['eff']['p'])}",
            f"N02、N04、N08、N10四类载体各有{nuni(use(['N10']))}所高校使用",
            f"经费资助与设施类载体分别涉及{nuni(fund)}所与{nuni(site)}所高校，合并考察有经费或专用设施的项目涉及{nuni(anchor)}所高校，跨年占比高出{diff(anchor):.1f}个百分点，{pv(strat_p(anchor, multi, strata))}"]
 
@@ -418,7 +418,7 @@ for k, W in scen.items():
     check("情景效率 " + k, eff(W), SCEN[k]["effw"])
 T4 = build_all_tables()["T4"]["rows"]
 for k, r in zip(scen, T4):
-    same("表9 " + r[0], [re.sub(r"\s*/\s*", " / ", c) for c in r[1:7]], row[k])
+    same("表10 " + r[0], [re.sub(r"\s*/\s*", " / ", c) for c in r[1:7]], row[k])
 e_ = lambda k: eff(scen[k])
 split = lambda s: 100 * comps(sub(s))[0] / (A[s].sum(0) > 0).sum()
 sm, ss = split(multi == 1), split(multi == 0)
@@ -439,9 +439,9 @@ share = lambda v: 100 * (proj(A, v) * Xm).sum() / proj(A, v).sum()
 ce, cw = 100 * Xm.sum() / (Wh > 0).sum(), share(w)
 sr = np.array([share(rng.permutation(w)) for _ in range(5000)])
 check("跨法域权重占比p值", (np.abs(sr - sr.mean()) >= abs(cw - sr.mean())).mean(), R["crossw"]["p"], .03)
-claims += [f"移除通用类载体后完整网络仍保持连通，平均通达水平下降{100 * (1 - e_('完整网络移除N10、N08、N02') / e_('完整协同网络')):.1f}%；移除银行与慈善基金等{len(fin)}家金融与公益机构后人类网络分支增至{row['人网移除6家金融与公益机构'][4]}个",
-           f"仅移除P23一项即令分支增至{row['人网移除P23一个项目'][4]}个、平均通达水平下降{100 * (1 - e_('人网移除P23一个项目') / e_('去除非人行动者')):.1f}%",
-           f"跨年子网最大连通子图占比高于单年子网的{sm:.1f}%对{ss:.1f}%、跨地区连边边权占比低于条数占比的{cw:.1f}%对{ce:.1f}%两项表面差异，经随机拆分与权重重排检验均无统计支持，分别为{pv(R['split']['p'])}与{pv(R['crossw']['p'])}"]
+claims += [f"移除通用类载体后完整网络仍保持连通，加权全局效率下降{100 * (1 - e_('完整网络移除N10、N08、N02') / e_('完整协同网络')):.1f}%；移除银行与慈善基金等{len(fin)}家金融与公益机构后人类行动者网络分支增至{row['人网移除6家金融与公益机构'][4]}个",
+           f"仅移除P23一项即令分支增至{row['人网移除P23一个项目'][4]}个、加权全局效率下降{100 * (1 - e_('人网移除P23一个项目') / e_('去除非人行动者')):.1f}%",
+           f"跨年子网最大连通子图占比高于单年子网的{sm:.1f}%对{ss:.1f}%、跨地区联系的权重占比低于条数占比的{cw:.1f}%对{ce:.1f}%两项表面差异，经随机拆分与权重重排检验均无统计支持，分别为{pv(R['split']['p'])}与{pv(R['crossw']['p'])}"]
 
 sec, text = None, ""
 for b in BLOCKS:
