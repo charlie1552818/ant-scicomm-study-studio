@@ -26,20 +26,30 @@ HL_RE = re.compile(r"\[\[HL:(.*?)\]\]", re.S)
 P_RE = re.compile(r"(?<![A-Za-z\\])p(?=[=<值])")
 BLACK_RGB = (0x00, 0x00, 0x00)
 
-def extract_citation_order(blocks):
+def extract_citation_order(blocks, tables=None):
+    if tables is None:
+        tables = build_all_tables()
     order = []
     seen = set()
     for blk in blocks:
-        if blk["type"] != "para":
-            continue
-        for m in CITE_RE.finditer(blk["text"]):
-            keys = [k.strip().lstrip("@") for k in m.group(1).split(";")]
-            for k in keys:
-                if k not in REF_DB:
-                    raise KeyError(f"Unknown citation key: {k}")
-                if k not in seen:
-                    seen.add(k)
-                    order.append(k)
+        texts = []
+        if blk["type"] == "para":
+            texts.append(blk["text"])
+        elif blk["type"] == "table" and blk["key"] in tables:
+            tbl = tables[blk["key"]]
+            for row in tbl.get("rows", []):
+                texts.extend(str(c) for c in row)
+            if tbl.get("note"):
+                texts.append(str(tbl["note"]))
+        for txt in texts:
+            for m in CITE_RE.finditer(txt):
+                keys = [k.strip().lstrip("@") for k in m.group(1).split(";")]
+                for k in keys:
+                    if k not in REF_DB:
+                        raise KeyError(f"Unknown citation key: {k}")
+                    if k not in seen:
+                        seen.add(k)
+                        order.append(k)
     return order, {k: i + 1 for i, k in enumerate(order)}
 
 def format_num_ranges(nums):
@@ -218,11 +228,11 @@ def make_tex_table(tbl, label_key, rows_override=None, title_override=None, show
         is_total = (label_key == "T2" and ri == len(rows) - 1)
         if is_total:
             lines.append(r"\midrule")
-            lines.append(" & ".join(f"\\textbf{{{tex_escape(c)}}}" for c in row) + r" \\")
+            lines.append(" & ".join(f"\\textbf{{{render_para_tex(str(c), sup_cite=True)}}}" for c in row) + r" \\")
         elif ri in bold_rows:
-            lines.append(" & ".join(f"\\textbf{{{tex_escape(c)}}}" for c in row) + r" \\")
+            lines.append(" & ".join(f"\\textbf{{{render_para_tex(str(c), sup_cite=True)}}}" for c in row) + r" \\")
         else:
-            lines.append(" & ".join(tex_escape(c) for c in row) + r" \\")
+            lines.append(" & ".join(render_para_tex(str(c), sup_cite=True) for c in row) + r" \\")
         if ri in midrules_after:
             lines.append(r"\midrule")
     lines.append(r"\bottomrule")
@@ -610,7 +620,7 @@ def set_cell_margins(cell, top=50, bottom=50, left=60, right=60):
         tcMar.append(el)
     tcPr.append(tcMar)
 
-def add_three_line_table(doc, tbl, total_width_cm=14.66):
+def add_three_line_table(doc, tbl, total_width_cm=14.66, cite_map=None):
     pc = doc.add_paragraph()
     pc.alignment = WD_ALIGN_PARAGRAPH.CENTER
     pc.paragraph_format.space_before = Pt(8)
@@ -687,7 +697,22 @@ def add_three_line_table(doc, tbl, total_width_cm=14.66):
             p.paragraph_format.space_after = Pt(0)
             if keep_whole or is_last:
                 p.paragraph_format.keep_with_next = True
-            set_run_font(p.add_run(str(val)), "宋体", "Times New Roman", size_pt=font_sz, bold=is_bold_row)
+            cell_str = str(val)
+            if cite_map is not None and CITE_RE.search(cell_str):
+                parts = re.split(r"(\[@[^\]]+\])", cell_str)
+                for part in parts:
+                    if not part:
+                        continue
+                    mc = CITE_RE.fullmatch(part)
+                    if mc:
+                        ks = [k.strip().lstrip("@") for k in mc.group(1).split(";")]
+                        rc = p.add_run(format_num_ranges([cite_map[k] for k in ks]))
+                        rc.font.superscript = True
+                        set_run_font(rc, "宋体", "Times New Roman", size_pt=font_sz, bold=is_bold_row)
+                    else:
+                        set_run_font(p.add_run(part), "宋体", "Times New Roman", size_pt=font_sz, bold=is_bold_row)
+            else:
+                set_run_font(p.add_run(cell_str), "宋体", "Times New Roman", size_pt=font_sz, bold=is_bold_row)
 
     if tbl.get("note"):
         pn = doc.add_paragraph()
@@ -839,7 +864,7 @@ def build_word(metadata, blocks, tables, cite_order, cite_map):
         elif tp == "para":
             add_para_with_cites(doc, blk["text"], cite_map, size_pt=12.0, fli_pt=24.0, line_spacing=1.25)
         elif tp == "table":
-            add_three_line_table(doc, tables[blk["key"]], total_width_cm=14.66)
+            add_three_line_table(doc, tables[blk["key"]], total_width_cm=14.66, cite_map=cite_map)
         elif tp == "figure":
             fig_num += 1
             img_path = FIG_DIR / blk["file"]

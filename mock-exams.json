@@ -10,17 +10,17 @@
     "codePaperCount": 3,
     "referencePaperCount": 10,
     "lecturePaperCount": 3,
-    "totalQuestions": 578,
+    "totalQuestions": 577,
     "typeCounts": {
-      "挖空选择题": 531,
+      "挖空选择题": 530,
       "开放测量与补充题": 6,
       "单选题": 22,
       "多选题": 5,
       "文献分析题": 9,
       "推导与计算题": 5
     },
-    "totalEvidenceImages": 511,
-    "totalStimulusImages": 67,
+    "totalEvidenceImages": 510,
+    "totalStimulusImages": 66,
     "totalSourceFiles": 15,
     "revisedSentenceCoverage": 155,
     "uniqueDocsCited": 29
@@ -54,7 +54,7 @@
       "authors": "匿名改写稿（11 校 46 项）",
       "venue": "沿用原稿 A4 单栏黑体加宋体版式，24 页",
       "totalPages": 24,
-      "sizeKb": 3706,
+      "sizeKb": 3705,
       "pdfUrl": "./docs/main/manuscript_latex.pdf",
       "sourceNote": "新版 11 校 46 项定稿：采用与原稿一致的 A4 单栏黑体加宋体版式，融入加权网络结构特征重构双重转译机制，含 4 幅黑白期刊图（扁外椭圆加立内椭圆眼状协同网络图 4a 与原稿风格两幅机理框图）、11 张三线表、附表 A1 与 20 篇核心文献。",
       "paperIds": [
@@ -78,11 +78,11 @@
       "group": "manuscript",
       "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏高亮研究报告）",
       "authors": "匿名研究报告（11 校 46 项）",
-      "venue": "沿用原稿单栏版式带 20 篇原件 32 张高亮图、8 张彩色代码结果卡与 43 张高校官网截图，47 页",
+      "venue": "沿用原稿单栏版式带 20 篇原件 31 张高亮图、8 张白底多彩代码结果卡与 43 张高校官网截图，47 页",
       "totalPages": 47,
-      "sizeKb": 31031,
+      "sizeKb": 30804,
       "pdfUrl": "./docs/main/manuscript_report.pdf",
-      "sourceNote": "新版同源研究报告，采用原稿 A4 单栏黑体加宋体版式，嵌入全部 20 篇核心文献的 32 张原文黄色高亮截图、8 张彩色语法高亮代码与运行结果卡（含核心统计检验与图 1、图 4 绘图代码卡）、4 幅黑白图、11 张三线表及附录 A 全部 46 项高校官网核对卡。",
+      "sourceNote": "新版同源研究报告，采用原稿 A4 单栏黑体加宋体版式，嵌入全部 20 篇核心文献的 31 张原文黄色高亮截图、8 张白底多彩代码与运行结果卡（含核心统计检验与图 1、图 4 绘图代码卡）、4 幅黑白图、11 张三线表及附录 A 全部 46 项高校官网核对卡。",
       "paperIds": [
         19
       ]
@@ -504,7 +504,7 @@
       "fileName": "manuscript_content.py",
       "title": "三稿同源正文信源与启动断言模块",
       "language": "python",
-      "lineCount": 694,
+      "lineCount": 685,
       "sizeKb": 66,
       "url": "./source-files/build/python/manuscript_content.py",
       "paperIds": [
@@ -517,7 +517,7 @@
       "title": "19 篇核心文献注册表与全部三线表动态生成模块",
       "language": "python",
       "lineCount": 458,
-      "sizeKb": 27,
+      "sizeKb": 28,
       "url": "./source-files/build/python/manuscript_refs_and_tables.py",
       "paperIds": [
         22
@@ -528,8 +528,8 @@
       "fileName": "04_build_latex_and_word.py",
       "title": "原稿单栏版式 LaTeX 与 Word 同源排版及规范检查脚本",
       "language": "python",
-      "lineCount": 902,
-      "sizeKb": 40,
+      "lineCount": 927,
+      "sizeKb": 41,
       "url": "./source-files/build/python/04_build_latex_and_word.py",
       "paperIds": [
         22
@@ -552,8 +552,8 @@
       "fileName": "05_build_highlighted_report.py",
       "title": "原稿单栏版式高亮研究报告与 46 项官网截图自动拼装脚本",
       "language": "python",
-      "lineCount": 579,
-      "sizeKb": 28,
+      "lineCount": 603,
+      "sizeKb": 29,
       "url": "./source-files/build/python/05_build_highlighted_report.py",
       "paperIds": [
         22
@@ -564,7 +564,7 @@
       "fileName": "05a_crop_evidence_and_terms.py",
       "title": "本地文献 PDF 原文黄色高亮防断字裁切引擎",
       "language": "python",
-      "lineCount": 811,
+      "lineCount": 799,
       "sizeKb": 29,
       "url": "./source-files/build/python/05a_crop_evidence_and_terms.py",
       "paperIds": [
@@ -576,8 +576,8 @@
       "fileName": "05b_render_code_evidence.py",
       "title": "核心分析代码彩色语法高亮与运行结果卡片渲染脚本",
       "language": "python",
-      "lineCount": 631,
-      "sizeKb": 27,
+      "lineCount": 604,
+      "sizeKb": 25,
       "url": "./source-files/build/python/05b_render_code_evidence.py",
       "paperIds": [
         22
@@ -612,8 +612,8 @@
       "fileName": "manuscript_journal.tex",
       "title": "新版单栏 XeLaTeX 完整源文件",
       "language": "latex",
-      "lineCount": 734,
-      "sizeKb": 90,
+      "lineCount": 732,
+      "sizeKb": 89,
       "url": "./source-files/build/latex/journal/manuscript_journal.tex",
       "paperIds": [
         9,
@@ -1484,16 +1484,16 @@
       "refNum": null,
       "group": "manuscript",
       "track": "文献高亮图挖空",
-      "title": "报告全部 32 张文献原文高亮截图读图挖空卷",
-      "subtitle": "每题题干直接内嵌报告版全部 32 张核心文献黄色高亮原图，逐一核对正文论断、网络指标原典、计算规则与术语依据",
-      "authors": "新版高亮研究报告 48 页 · 20 篇核心文献",
-      "venue": "32 张文献高亮原图 · 32 题全覆盖",
+      "title": "报告全部 31 张文献原文高亮截图读图挖空卷",
+      "subtitle": "每题题干直接内嵌报告版全部 31 张核心文献黄色高亮原图，逐一核对正文论断、网络指标原典、计算规则与术语依据",
+      "authors": "新版高亮研究报告 47 页 · 20 篇核心文献",
+      "venue": "31 张文献高亮原图 · 31 题全覆盖",
       "totalPages": 47,
       "docCode": "M_REPORT",
       "pdfUrl": "./docs/main/manuscript_report.pdf",
       "themeTag": "术语溯源与原图判读",
-      "questionCount": 32,
-      "mcqCount": 32,
+      "questionCount": 31,
+      "mcqCount": 31,
       "openCount": 0,
       "questionIds": [
         "V11-Q01",
@@ -1526,8 +1526,7 @@
         "V11-Q28",
         "V11-Q29",
         "V11-Q30",
-        "V11-Q31",
-        "V11-Q32"
+        "V11-Q31"
       ]
     },
     {
@@ -18264,14 +18263,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 7,
+          "page": 8,
           "totalPages": 24,
           "section": "第 2.3 节 资料编码、过程追踪与加权网络 · S066",
           "quote": "通过比较三种网络在最大连通子图占比、连通分支数、网络密度、平均节点强度、平均通达水平与Louvain社群划分模块度Q上的变化，其中平均通达水平为所有节点对间加权最短距离倒数的均值，模块度Q通过200次Louvain迭代最大化社群内连边密集度求得，并进一步对比单年度与跨年度项目子网以及定向移除特定机构、共办联系或关键载体后的连通变化，考察高校科技传播网络的协同特征。",
           "whyRelevant": "对应句号 S066 原文高亮段落，核对填空项「200次Louvain迭代最大化社群内连边密集度」的准确上下文。",
           "imageUrl": "./excerpts/V02-Q25_ev1_9268d48843.png",
           "imageWidth": 1187,
-          "imageHeight": 556,
+          "imageHeight": 523,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -18280,7 +18279,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 7,
+        "page": 8,
         "label": "位置跳回 · 改写稿第 7 页 · S066",
         "section": "第 2.3 节 资料编码、过程追踪与加权网络"
       }
@@ -18323,14 +18322,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 8,
+          "page": 7,
           "totalPages": 24,
           "section": "第 3 节 转译机制导语 · S067",
           "quote": "转译将分散行动者征召入同一项目。",
           "whyRelevant": "对应句号 S067 原文高亮段落，核对填空项「转译将分散行动者征召入同一项目」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q01_ev1_08a8a67e31.png",
           "imageWidth": 1187,
-          "imageHeight": 726,
+          "imageHeight": 386,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -18339,7 +18338,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 8,
+        "page": 7,
         "label": "位置跳回 · 改写稿第 8 页 · S067",
         "section": "第 3 节 转译机制导语"
       }
@@ -18382,14 +18381,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 8,
+          "page": 7,
           "totalPages": 24,
           "section": "第 3 节 转译机制导语 · S068",
           "quote": "以下沿关系转译与知识转译两个维度，分别考察校外组织参与、非人载体组合及项目跨年开展情况，其中46项中有29项跨年实施。",
           "whyRelevant": "对应句号 S068 原文高亮段落，核对填空项「46项中有29项跨年实施」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q02_ev1_89353bc9e7.png",
           "imageWidth": 1187,
-          "imageHeight": 726,
+          "imageHeight": 518,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -18398,7 +18397,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 8,
+        "page": 7,
         "label": "位置跳回 · 改写稿第 8 页 · S068",
         "section": "第 3 节 转译机制导语"
       }
@@ -18413,7 +18412,7 @@
       "moduleTag": "第 3 节 · 检验方法",
       "sectionTag": "第 3 节 转译机制导语 · S069",
       "difficulty": "核心",
-      "stemMarkdown": "依据新版定稿 第 3 节 转译机制导语 第 8 页原文句子 S069，填入空缺处的准确内容为：\n\n> 两类载体同项共现受出现频次影响，采用固定行列总数的【 ______ 】作检验；组间比例差在同地区同高校类型内作精确分组检验。",
+      "stemMarkdown": "依据新版定稿 第 3 节 转译机制导语 第 9 页原文句子 S069，填入空缺处的准确内容为：\n\n> 两类载体同项共现受出现频次影响，采用固定行列总数的【 ______ 】作检验；组间比例差在同地区同高校类型内作精确分组检验。",
       "options": [
         {
           "key": "A",
@@ -18435,20 +18434,20 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**正确答案：A** —— `Curveball算法构建1万次零模型`\n\n1. **原文完整还原**：两类载体同项共现受出现频次影响，采用固定行列总数的Curveball算法构建1万次零模型作检验；组间比例差在同地区同高校类型内作精确分组检验。\n2. **考点与辨析**：针对二部投影频次影响，采用 Strona et al. (2014) 的固定行列总数 Curveball 算法构建 1 万次零模型检验。\n3. **精确回溯**：对应新版单栏稿第 8 页 第 3 节 转译机制导语，点击上方「位置跳回」按钮可直接打开原件该页对照上下文。",
+      "answerMarkdown": "**正确答案：A** —— `Curveball算法构建1万次零模型`\n\n1. **原文完整还原**：两类载体同项共现受出现频次影响，采用固定行列总数的Curveball算法构建1万次零模型作检验；组间比例差在同地区同高校类型内作精确分组检验。\n2. **考点与辨析**：针对二部投影频次影响，采用 Strona et al. (2014) 的固定行列总数 Curveball 算法构建 1 万次零模型检验。\n3. **精确回溯**：对应新版单栏稿第 9 页 第 3 节 转译机制导语，点击上方「位置跳回」按钮可直接打开原件该页对照上下文。",
       "evidence": [
         {
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 8,
+          "page": 9,
           "totalPages": 24,
           "section": "第 3 节 转译机制导语 · S069",
           "quote": "两类载体同项共现受出现频次影响，采用固定行列总数的Curveball算法构建1万次零模型作检验；组间比例差在同地区同高校类型内作精确分组检验。",
           "whyRelevant": "对应句号 S069 原文高亮段落，核对填空项「Curveball算法构建1万次零模型」的准确上下文。",
-          "imageUrl": "./excerpts/V03-Q03_ev1_2c81bcd6ce.png",
+          "imageUrl": "./excerpts/V03-Q03_ev1_4d3272dd97.png",
           "imageWidth": 1187,
-          "imageHeight": 726,
+          "imageHeight": 460,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -18457,8 +18456,8 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 8,
-        "label": "位置跳回 · 改写稿第 8 页 · S069",
+        "page": 9,
+        "label": "位置跳回 · 改写稿第 9 页 · S069",
         "section": "第 3 节 转译机制导语"
       }
     },
@@ -18500,7 +18499,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 10,
+          "page": 9,
           "totalPages": 24,
           "section": "第 3.1 节 关系转译中的组织联结与合作延续 · S070",
           "quote": "第一，共同议题的提出主要依托两类渠道，校外机构则据此通过差异化角色配置进入项目。",
@@ -18516,7 +18515,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 10,
+        "page": 9,
         "label": "位置跳回 · 改写稿第 9 页 · S070",
         "section": "第 3.1 节 关系转译中的组织联结与合作延续"
       }
@@ -18559,7 +18558,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 10,
+          "page": 9,
           "totalPages": 24,
           "section": "第 3.1 节 关系转译中的组织联结与合作延续 · S071",
           "quote": "全样本中15项由高校依托自有重点实验室、工程中心、标本馆或暑期科学课程自主设题，另31项由高校与校外机构围绕公共科普节点、专项资助计划或合作备忘录共同界定传播任务。",
@@ -18575,7 +18574,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 10,
+        "page": 9,
         "label": "位置跳回 · 改写稿第 9 页 · S071",
         "section": "第 3.1 节 关系转译中的组织联结与合作延续"
       }
@@ -18625,7 +18624,7 @@
           "whyRelevant": "对应句号 S072 原文高亮段落，核对填空项「有校外伙伴的31项共涉及48家机构，通过联合主办、协办、课程实施、技术支持与资金资助形成差异化角色分工，其中39家仅出现在一个项目中」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q06_ev1_b95d28d3d2.png",
           "imageWidth": 1187,
-          "imageHeight": 1336,
+          "imageHeight": 709,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -18684,7 +18683,7 @@
           "whyRelevant": "对应句号 S073 原文高亮段落，核对填空项「13家行业与教育社团承担中小学受众联络与赛事推广」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q07_ev1_053dde3ab3.png",
           "imageWidth": 1187,
-          "imageHeight": 1227,
+          "imageHeight": 709,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -18743,7 +18742,7 @@
           "whyRelevant": "对应句号 S074 原文高亮段落，核对填空项「仅中国银行香港、深圳市科学技术协会、澳门中华教育会和澳门天主教学校联会4家服务两所高校且均限同一地区」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q08_ev1_90c17f96f5.png",
           "imageWidth": 1187,
-          "imageHeight": 1047,
+          "imageHeight": 631,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -18802,7 +18801,7 @@
           "whyRelevant": "对应句号 S075 原文高亮段落，核对填空项「经由项目共办相连的有6对，其中5对跨越粤港澳地区」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q09_ev1_ccf0cdbf83.png",
           "imageWidth": 1187,
-          "imageHeight": 974,
+          "imageHeight": 558,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -18913,14 +18912,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 10,
+          "page": 11,
           "totalPages": 24,
           "section": "第 3.1 节 关系转译中的组织联结与合作延续 · S077",
           "quote": "按机构性质划分的6类合作方及经费资助方逐类检验均未达到显著水平，见表4。",
           "whyRelevant": "对应句号 S077 原文高亮段落，核对填空项「按机构性质划分的6类合作方及经费资助方逐类检验均未达到显著水平」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q11_ev1_7db3731701.png",
           "imageWidth": 1187,
-          "imageHeight": 612,
+          "imageHeight": 286,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -18929,7 +18928,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 10,
+        "page": 11,
         "label": "位置跳回 · 改写稿第 10 页 · S077",
         "section": "第 3.1 节 关系转译中的组织联结与合作延续"
       }
@@ -18972,14 +18971,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 10,
+          "page": 11,
           "totalPages": 24,
           "section": "第 3.1 节 关系转译中的组织联结与合作延续 · S078",
           "quote": "获得经费资助的13项有11项跨年开展，占84.6%，高于其余33项的54.5%，但分组检验未达显著水平，p=0.636；31项合作项目的伙伴数量与持续年数亦未见显著关联，p=0.288。",
           "whyRelevant": "对应句号 S078 原文高亮段落，核对填空项「获得经费资助的13项有11项跨年开展，占84.6%，高于其余33项的54.5%，但分组检验未达显著水平，p=0.636；31项合作项目的伙伴数量与持续年数亦未见显著关联，p=0.288」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q12_ev1_d6dc82df83.png",
           "imageWidth": 1187,
-          "imageHeight": 575,
+          "imageHeight": 286,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -18988,7 +18987,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 10,
+        "page": 11,
         "label": "位置跳回 · 改写稿第 10 页 · S078",
         "section": "第 3.1 节 关系转译中的组织联结与合作延续"
       }
@@ -19031,14 +19030,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 10,
+          "page": 11,
           "totalPages": 24,
           "section": "第 3.1 节 关系转译中的组织联结与合作延续 · S079",
           "quote": "资助来源存在明显地区差异：香港17项中有9项、澳门8项中有3项获得资助，主要依托慈善信托、银行及特区基金，而广东21项中仅有“中山大学”号科考船研学P23获教育部交流计划资助。",
           "whyRelevant": "对应句号 S079 原文高亮段落，核对填空项「香港17项中有9项、澳门8项中有3项获得资助，主要依托慈善信托、银行及特区基金，而广东21项中仅有“中山大学”号科考船研学P23获教育部交流计划资助」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q13_ev1_fd1a9ccf43.png",
           "imageWidth": 1187,
-          "imageHeight": 504,
+          "imageHeight": 555,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -19047,7 +19046,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 10,
+        "page": 11,
         "label": "位置跳回 · 改写稿第 10 页 · S079",
         "section": "第 3.1 节 关系转译中的组织联结与合作延续"
       }
@@ -19090,14 +19089,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 10,
+          "page": 11,
           "totalPages": 24,
           "section": "第 3.1 节 关系转译中的组织联结与合作延续 · S080",
           "quote": "第三，人类网络的整体连通高度依赖个别枢纽项目。",
           "whyRelevant": "对应句号 S080 原文高亮段落，核对填空项「人类网络的整体连通高度依赖个别枢纽项目」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q14_ev1_f670fb31b4.png",
           "imageWidth": 1187,
-          "imageHeight": 465,
+          "imageHeight": 499,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -19106,7 +19105,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 10,
+        "page": 11,
         "label": "位置跳回 · 改写稿第 10 页 · S080",
         "section": "第 3.1 节 关系转译中的组织联结与合作延续"
       }
@@ -19149,14 +19148,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 10,
+          "page": 11,
           "totalPages": 24,
           "section": "第 3.1 节 关系转译中的组织联结与合作延续 · S081",
           "quote": "由59个人类行动者构成的网络中，最大连通子图占比为81.4%。",
           "whyRelevant": "对应句号 S081 原文高亮段落，核对填空项「最大连通子图占比为81.4%」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q15_ev1_8a2076827d.png",
           "imageWidth": 1187,
-          "imageHeight": 427,
+          "imageHeight": 516,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -19165,7 +19164,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 10,
+        "page": 11,
         "label": "位置跳回 · 改写稿第 10 页 · S081",
         "section": "第 3.1 节 关系转译中的组织联结与合作延续"
       }
@@ -19208,14 +19207,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 10,
+          "page": 11,
           "totalPages": 24,
           "section": "第 3.1 节 关系转译中的组织联结与合作延续 · S082",
           "quote": "逐一移除46项可见，24项退出不影响连通比例，唯独P23移除后该比例骤降至35.6%、分支由3个增至6个，见表5。",
           "whyRelevant": "对应句号 S082 原文高亮段落，核对填空项「24项退出不影响连通比例，唯独P23移除后该比例骤降至35.6%、分支由3个增至6个」的准确上下文。",
           "imageUrl": "./excerpts/V03-Q16_ev1_e68ebcedbc.png",
           "imageWidth": 1187,
-          "imageHeight": 391,
+          "imageHeight": 422,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -19224,7 +19223,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 10,
+        "page": 11,
         "label": "位置跳回 · 改写稿第 10 页 · S082",
         "section": "第 3.1 节 关系转译中的组织联结与合作延续"
       }
@@ -19333,7 +19332,7 @@
           "whyRelevant": "对应句号 S084 原文高亮段落，核对填空项「具名呈现、实操互动与载体分工实质介入传播行动」的准确上下文。",
           "imageUrl": "./excerpts/V04-Q01_ev1_ec1882a9c2.png",
           "imageWidth": 1187,
-          "imageHeight": 1128,
+          "imageHeight": 1112,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -19392,7 +19391,7 @@
           "whyRelevant": "对应句号 S085 原文高亮段落，核对填空项「46项样本均披露了具名技术或科研设施载体，其中42项设置了操作体验、实践活动或现场互动环节」的准确上下文。",
           "imageUrl": "./excerpts/V04-Q02_ev1_e132811b96.png",
           "imageWidth": 1187,
-          "imageHeight": 1092,
+          "imageHeight": 1076,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -19621,7 +19620,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 9,
+          "page": 8,
           "totalPages": 24,
           "section": "第 3.2 节 知识转译中的技术载体与组合分化 · S089",
           "quote": "第二，高网络密度容易遮蔽真实的载体组合结构。",
@@ -19637,7 +19636,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 9,
+        "page": 8,
         "label": "位置跳回 · 改写稿第 8 页 · S089",
         "section": "第 3.2 节 知识转译中的技术载体与组合分化"
       }
@@ -19680,7 +19679,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 9,
+          "page": 8,
           "totalPages": 24,
           "section": "第 3.2 节 知识转译中的技术载体与组合分化 · S090",
           "quote": "由10类载体构成的非人网络密度为0.844，即45对载体中有38对曾同项出现，但零模型检验显示仅凭各自出现频次就会有约41对共现，95%区间为38至44对，实际值恰处区间下限。",
@@ -19696,7 +19695,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 9,
+        "page": 8,
         "label": "位置跳回 · 改写稿第 8 页 · S090",
         "section": "第 3.2 节 知识转译中的技术载体与组合分化"
       }
@@ -19739,14 +19738,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 9,
+          "page": 8,
           "totalPages": 24,
           "section": "第 3.2 节 知识转译中的技术载体与组合分化 · S091",
           "quote": "分类较粗且高频载体偏多时密度自然偏高，载体搭配规律须依据实际共现与零模型期望的偏离加以判读。",
           "whyRelevant": "对应句号 S091 原文高亮段落，核对填空项「实际共现与零模型期望的偏离」的准确上下文。",
           "imageUrl": "./excerpts/V04-Q08_ev1_71638c76b2.png",
           "imageWidth": 1187,
-          "imageHeight": 605,
+          "imageHeight": 463,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -19755,7 +19754,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 9,
+        "page": 8,
         "label": "位置跳回 · 改写稿第 9 页 · S091",
         "section": "第 3.2 节 知识转译中的技术载体与组合分化"
       }
@@ -19798,14 +19797,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 9,
+          "page": 8,
           "totalPages": 24,
           "section": "第 3.2 节 知识转译中的技术载体与组合分化 · S092",
           "quote": "第三，专用设施类项目的跨年比例更高，但单一维度证据尚不充分。",
           "whyRelevant": "对应句号 S092 原文高亮段落，核对填空项「专用设施类项目的跨年比例更高，但单一维度证据尚不充分」的准确上下文。",
           "imageUrl": "./excerpts/V04-Q09_ev1_71708b84f1.png",
           "imageWidth": 1187,
-          "imageHeight": 462,
+          "imageHeight": 391,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -19814,7 +19813,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 9,
+        "page": 8,
         "label": "位置跳回 · 改写稿第 9 页 · S092",
         "section": "第 3.2 节 知识转译中的技术载体与组合分化"
       }
@@ -19857,14 +19856,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 9,
+          "page": 8,
           "totalPages": 24,
           "section": "第 3.2 节 知识转译中的技术载体与组合分化 · S093",
           "quote": "未获资助的项目中，仅用设施类的14项有11项跨年开展，仅用器材类的15项有5项，分组检验未达显著水平，p=0.158；仅用器材类而获资助的6项有5项跨年。",
           "whyRelevant": "对应句号 S093 原文高亮段落，核对填空项「未获资助的项目中，仅用设施类的14项有11项跨年开展，仅用器材类的15项有5项，分组检验未达显著水平，p=0.158；仅用器材类而获资助的6项有5项跨年」的准确上下文。",
           "imageUrl": "./excerpts/V04-Q10_ev1_84d4ab3cf9.png",
           "imageWidth": 1187,
-          "imageHeight": 462,
+          "imageHeight": 391,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -19873,7 +19872,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 9,
+        "page": 8,
         "label": "位置跳回 · 改写稿第 9 页 · S093",
         "section": "第 3.2 节 知识转译中的技术载体与组合分化"
       }
@@ -20093,7 +20092,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 13,
+          "page": 12,
           "totalPages": 24,
           "section": "第 3.3 节 典型项目的双重转译过程 · S097",
           "quote": "另一类合作则通过教育需求对接、外部资源支持或跨地区多校共办形成：广东工业大学面向香港中学生的科创工作坊P03通过前期接洽实现技术讲解与设备操作结合；香港理工大学“机械花”STEAM项目P15由高校提供课程、教育组织参与协调、金融机构资助并连续实施；中山大学“中山大学”号科考船研学P23则整合三地高校、专项资助与海洋科考设施持续开展。",
@@ -20109,7 +20108,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 13,
+        "page": 12,
         "label": "位置跳回 · 改写稿第 12 页 · S097",
         "section": "第 3.3 节 典型项目的双重转译过程"
       }
@@ -20329,7 +20328,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 15,
+          "page": 14,
           "totalPages": 24,
           "section": "第 4 节 双重转译机制与协同特征导语 · S101",
           "quote": "将两侧行动者纳入同一加权网络，得到由69个节点、365条连边组成的完整协同网络，简称完整网络，见图4a。",
@@ -20345,7 +20344,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 15,
+        "page": 14,
         "label": "位置跳回 · 改写稿第 14 页 · S101",
         "section": "第 4 节 双重转译机制与协同特征导语"
       }
@@ -20395,7 +20394,7 @@
           "whyRelevant": "对应句号 S102 原文高亮段落，核对填空项「网络连通来源、持续动员依托条件及跨法域校际合作薄弱环节」的准确上下文。",
           "imageUrl": "./excerpts/V05-Q03_ev1_57270da70c.png",
           "imageWidth": 1187,
-          "imageHeight": 855,
+          "imageHeight": 799,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -20447,7 +20446,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 15,
+          "page": 14,
           "totalPages": 24,
           "section": "第 4.1 节 网络连通的来源与协同结构特征 · S103",
           "quote": "完整网络的全部节点彼此连通，网络密度为0.156、平均节点强度为38.61、Louvain社群划分分为4个社群且模块度Q为0.287；去除非人载体后网络密度降至0.068、平均节点强度降至10.58、最大连通子图占比降至81.4%、平均通达水平由1.919降至0.611，社群则分化为7个按地区与共办界定的局域群组且模块度升至0.646，见表9。",
@@ -20463,7 +20462,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 15,
+        "page": 14,
         "label": "位置跳回 · 改写稿第 14 页 · S103",
         "section": "第 4.1 节 网络连通的来源与协同结构特征"
       }
@@ -20506,7 +20505,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 15,
+          "page": 14,
           "totalPages": 24,
           "section": "第 4.1 节 网络连通的来源与协同结构特征 · S104",
           "quote": "这一连通主要源于按类别归并的编码结构：将载体组合随机重分配2000次后网络仍全部连通，单独加入N02、N03、N04、N08、N10中任意一类即可联结全部分支，而按使用高校拆分载体节点后网络退回3个分支、最大连通子图占77.6%。",
@@ -20522,7 +20521,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 15,
+        "page": 14,
         "label": "位置跳回 · 改写稿第 14 页 · S104",
         "section": "第 4.1 节 网络连通的来源与协同结构特征"
       }
@@ -20631,7 +20630,7 @@
           "whyRelevant": "对应句号 S106 原文高亮段落，核对填空项「涉及高校较多的载体与项目跨年持续并无必然对应」的准确上下文。",
           "imageUrl": "./excerpts/V05-Q07_ev1_c114ad938c.png",
           "imageWidth": 1187,
-          "imageHeight": 607,
+          "imageHeight": 590,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -20690,7 +20689,7 @@
           "whyRelevant": "对应句号 S107 原文高亮段落，核对填空项「中山大学0.344、香港科技大学0.316与香港大学0.295居前」的准确上下文。",
           "imageUrl": "./excerpts/V05-Q08_ev1_cba815ec58.png",
           "imageWidth": 1187,
-          "imageHeight": 570,
+          "imageHeight": 553,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -20860,7 +20859,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 18,
+          "page": 17,
           "totalPages": 24,
           "section": "第 4.2 节 异质主体的持续动员与依托条件 · S110",
           "quote": "高校科技传播的合作关系延续体现为传播任务的跨年度持续实施与外部合作伙伴的重复参与。",
@@ -20876,7 +20875,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 18,
+        "page": 17,
         "label": "位置跳回 · 改写稿第 17 页 · S110",
         "section": "第 4.2 节 异质主体的持续动员与依托条件"
       }
@@ -20926,7 +20925,7 @@
           "whyRelevant": "对应句号 S111 原文高亮段落，核对填空项「两者皆无的17项仅29.4%跨年开展，具备任一条件的有依托项目29项中有24项跨年开展，占82.8%，分组检验p=0.032」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q02_ev1_72ecd3690d.png",
           "imageWidth": 1187,
-          "imageHeight": 521,
+          "imageHeight": 345,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -20985,7 +20984,7 @@
           "whyRelevant": "对应句号 S112 原文高亮段落，核对填空项「单看一类时具备另一类条件的项目会进入对照组而缩小差距，这一关联须整合两侧行动者方可显现，并与拉图尔关于非人行动者维系社会持久性的判断方向一致」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q03_ev1_a1a62e9d13.png",
           "imageWidth": 1187,
-          "imageHeight": 484,
+          "imageHeight": 345,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21044,7 +21043,7 @@
           "whyRelevant": "对应句号 S113 原文高亮段落，核对填空项「按三次主检验作多重比较校正后p=0.041，纳入全部55种组合校正后p=0.325；逐校剔除后方向保持不变，p值在0.020至0.121之间，改变设施范围后p值在0.044至0.387之间」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q04_ev1_b2a3e5f666.png",
           "imageWidth": 1187,
-          "imageHeight": 471,
+          "imageHeight": 439,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21103,7 +21102,7 @@
           "whyRelevant": "对应句号 S114 原文高亮段落，核对填空项「地区跨年差距与有依托项目占比高度对应」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q05_ev1_a994a54340.png",
           "imageWidth": 1187,
-          "imageHeight": 479,
+          "imageHeight": 638,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21162,7 +21161,7 @@
           "whyRelevant": "对应句号 S115 原文高亮段落，核对填空项「香港项目跨年占比较广东高34.7个百分点，其中23.9个百分点对应有依托项目占比差异：香港17项中有14项有依托，广东21项中仅7项且全部跨年开展」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q06_ev1_12f591f8e1.png",
           "imageWidth": 1187,
-          "imageHeight": 479,
+          "imageHeight": 638,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21221,7 +21220,7 @@
           "whyRelevant": "对应句号 S116 原文高亮段落，核对填空项「公开记录完整度亦会影响组间差距」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q07_ev1_4fa9d6bc50.png",
           "imageWidth": 1187,
-          "imageHeight": 384,
+          "imageHeight": 542,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21280,7 +21279,7 @@
           "whyRelevant": "对应句号 S117 原文高亮段落，核对填空项「校正了5个项目的年份编码，无依托项目跨年占比由11.8%升至29.4%，有依托项目保持82.8%，检验p值由0.003升至0.032」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q08_ev1_13dd627333.png",
           "imageWidth": 1187,
-          "imageHeight": 384,
+          "imageHeight": 542,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21332,14 +21331,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 19,
+          "page": 18,
           "totalPages": 24,
           "section": "第 4.2 节 异质主体的持续动员与依托条件 · S118",
           "quote": "在可访问官网的其余41项中，有依托与无依托项目查到2026年续办记录的比例方向一致但未达显著水平，p=0.322。",
           "whyRelevant": "对应句号 S118 原文高亮段落，核对填空项「在可访问官网的其余41项中，有依托与无依托项目查到2026年续办记录的比例方向一致但未达显著水平，p=0.322」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q09_ev1_20f58c8d30.png",
           "imageWidth": 1187,
-          "imageHeight": 346,
+          "imageHeight": 440,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21348,7 +21347,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 19,
+        "page": 18,
         "label": "位置跳回 · 改写稿第 17 页 · S118",
         "section": "第 4.2 节 异质主体的持续动员与依托条件"
       }
@@ -21391,14 +21390,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 16,
+          "page": 15,
           "totalPages": 24,
           "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节 · S119",
           "quote": "载体结构相近的高校之间大多未见合作。",
           "whyRelevant": "对应句号 S119 原文高亮段落，核对填空项「载体结构相近的高校之间大多未见合作」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q10_ev1_47585c0d12.png",
           "imageWidth": 1187,
-          "imageHeight": 776,
+          "imageHeight": 407,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21407,7 +21406,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 16,
+        "page": 15,
         "label": "位置跳回 · 改写稿第 16 页 · S119",
         "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节"
       }
@@ -21450,14 +21449,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 16,
+          "page": 15,
           "totalPages": 24,
           "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节 · S120",
           "quote": "将共办或共有校外机构均计为合作共得9对；按10类载体频次向量夹角计算高校相近度后，居前四分之一的14对中仅3对存在合作，相近度与合作的相关系数为0.20，1万次矩阵行列同步重排检验结果为p=0.166。",
           "whyRelevant": "对应句号 S120 原文高亮段落，核对填空项「将共办或共有校外机构均计为合作共得9对；按10类载体频次向量夹角计算高校相近度后，居前四分之一的14对中仅3对存在合作，相近度与合作的相关系数为0.20，1万次矩阵行列同步重排检验结果为p=0.166」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q11_ev1_2e5d4db423.png",
           "imageWidth": 1187,
-          "imageHeight": 776,
+          "imageHeight": 407,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21466,7 +21465,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 16,
+        "page": 15,
         "label": "位置跳回 · 改写稿第 16 页 · S120",
         "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节"
       }
@@ -21568,7 +21567,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 17,
+          "page": 16,
           "totalPages": 24,
           "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节 · S122",
           "quote": "11对相近未合作配对中有8对跨越粤港澳地区，其中5对涉及澳门大学，可为拓展共办提供线索。",
@@ -21584,7 +21583,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 17,
+        "page": 16,
         "label": "位置跳回 · 改写稿第 16 页 · S122",
         "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节"
       }
@@ -21627,7 +21626,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 17,
+          "page": 16,
           "totalPages": 24,
           "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节 · S123",
           "quote": "协同网络的薄弱之处集中体现于对P23一个项目的依赖，见表9。",
@@ -21643,7 +21642,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 17,
+        "page": 16,
         "label": "位置跳回 · 改写稿第 16 页 · S123",
         "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节"
       }
@@ -21686,7 +21685,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 17,
+          "page": 16,
           "totalPages": 24,
           "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节 · S124",
           "quote": "移除通用类载体后完整网络仍保持连通，平均通达水平下降26.7%；移除银行与慈善基金等6家金融与公益机构后人类网络分支增至4个；而仅移除P23一项即令分支增至6个、平均通达水平下降49.1%，损失大于移除表中任何一类机构。",
@@ -21702,7 +21701,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 17,
+        "page": 16,
         "label": "位置跳回 · 改写稿第 16 页 · S124",
         "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节"
       }
@@ -21752,7 +21751,7 @@
           "whyRelevant": "对应句号 S125 原文高亮段落，核对填空项「跨年子网最大连通子图占比高于单年子网的52.3%对25.9%、跨地区连边边权占比低于条数占比的19.6%对22.4%两项表面差异，经随机拆分与权重重排检验均无统计支持，分别为p=0.641与p=0.638」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q16_ev1_98b4248f4a.png",
           "imageWidth": 1187,
-          "imageHeight": 485,
+          "imageHeight": 270,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21811,7 +21810,7 @@
           "whyRelevant": "对应句号 S126 原文高亮段落，核对填空项「经由共办形成的跨地区高校合作仅有5对，全部来自P05、P23与P35三项；其中仅P23同时具备经费资助、专用设施与跨地区共办并持续4年，独自贡献了3对跨地区高校联系，其余2对均出自单年项目」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q17_ev1_ad2604008c.png",
           "imageWidth": 1187,
-          "imageHeight": 1346,
+          "imageHeight": 1191,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21870,7 +21869,7 @@
           "whyRelevant": "对应句号 S127 原文高亮段落，核对填空项「上述结果基于46项同期公开资料的横向比较，载体分组与依托条件均为资料归纳所得，因果方向与外推效力尚待更大规模纵向样本检验」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q18_ev1_450d193901.png",
           "imageWidth": 1187,
-          "imageHeight": 581,
+          "imageHeight": 408,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -22106,7 +22105,7 @@
           "whyRelevant": "对应句号 S131 原文高亮段落，核对填空项「策划、合作确认、资源准备、活动实施、反馈及续办」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q04_ev1_da98af3c44.png",
           "imageWidth": 1187,
-          "imageHeight": 642,
+          "imageHeight": 641,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -22165,7 +22164,7 @@
           "whyRelevant": "对应句号 S132 原文高亮段落，核对填空项「便于对各年名称有所调整的持续项目实现连续追溯」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q05_ev1_9badefdbc6.png",
           "imageWidth": 1187,
-          "imageHeight": 726,
+          "imageHeight": 944,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -22224,7 +22223,7 @@
           "whyRelevant": "对应句号 S133 原文高亮段落，核对填空项「各方的主办或协办身份、受众流动与材料发布责任」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q06_ev1_37fb71546d.png",
           "imageWidth": 1187,
-          "imageHeight": 654,
+          "imageHeight": 871,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -22453,14 +22452,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 20,
+          "page": 19,
           "totalPages": 24,
           "section": "第 5.2 节 主体协同：角色分工与持续动员 · S137",
           "quote": "对延续性项目，宜建立年度实施计划、设备与课程交接记录，实现项目组织经验的积累与传承。",
           "whyRelevant": "对应句号 S137 原文高亮段落，核对填空项「年度实施计划、设备与课程交接记录」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q10_ev1_26b46bbbe3.png",
           "imageWidth": 1187,
-          "imageHeight": 342,
+          "imageHeight": 458,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -22469,7 +22468,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 20,
+        "page": 19,
         "label": "位置跳回 · 改写稿第 20 页 · S137",
         "section": "第 5.2 节 主体协同：角色分工与持续动员"
       }
@@ -22512,14 +22511,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 20,
+          "page": 19,
           "totalPages": 24,
           "section": "第 5.2 节 主体协同：角色分工与持续动员 · S138",
           "quote": "前文9家重复参与的校外机构以及经费资助与专用设施检验结果表明，伙伴持续参与与稳定的资源依托是观察网络维系的重要维度。",
           "whyRelevant": "对应句号 S138 原文高亮段落，核对填空项「前文9家重复参与的校外机构以及经费资助与专用设施检验结果」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q11_ev1_7212eaef72.png",
           "imageWidth": 1187,
-          "imageHeight": 342,
+          "imageHeight": 441,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -22528,7 +22527,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 20,
+        "page": 19,
         "label": "位置跳回 · 改写稿第 18 页 · S138",
         "section": "第 5.2 节 主体协同：角色分工与持续动员"
       }
@@ -22571,14 +22570,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 20,
+          "page": 19,
           "totalPages": 24,
           "section": "第 5.2 节 主体协同：角色分工与持续动员 · S139",
           "quote": "合作评价不宜仅统计签约单位或参会人数，还可跟踪伙伴再次参与情况、实际资源投入、项目课程的重复实施及组织角色调整，并面向载体结构相近而合作空白的跨地区高校配对拓展常态化联合共办，降低区域网络对个别枢纽项目的单一依赖。",
           "whyRelevant": "对应句号 S139 原文高亮段落，核对填空项「面向载体结构相近而合作空白的跨地区高校配对拓展常态化联合共办」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q12_ev1_ffddebd931.png",
           "imageWidth": 1187,
-          "imageHeight": 976,
+          "imageHeight": 368,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -22587,7 +22586,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 20,
+        "page": 19,
         "label": "位置跳回 · 改写稿第 20 页 · S139",
         "section": "第 5.2 节 主体协同：角色分工与持续动员"
       }
@@ -23050,7 +23049,7 @@
           "whyRelevant": "对应句号 S147 原文高亮段落，核对填空项「内容编码、描述性统计、组织关系分析、纵向事件追踪、加权网络分析与零模型检验」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q20_ev1_f7c3c4a924.png",
           "imageWidth": 1187,
-          "imageHeight": 639,
+          "imageHeight": 837,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -23109,7 +23108,7 @@
           "whyRelevant": "对应句号 S148 原文高亮段落，核对填空项「依托关系转译与知识转译的相互衔接」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q21_ev1_ac25c78451.png",
           "imageWidth": 1187,
-          "imageHeight": 396,
+          "imageHeight": 595,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -23227,7 +23226,7 @@
           "whyRelevant": "对应句号 S150 原文高亮段落，核对填空项「合作协议驱动、教育需求对接、外部资源支持与跨地区多校共办」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q23_ev1_998986839a.png",
           "imageWidth": 1187,
-          "imageHeight": 757,
+          "imageHeight": 412,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -23286,7 +23285,7 @@
           "whyRelevant": "对应句号 S151 原文高亮段落，核对填空项「技术中介、异质主体联结与稳定依托共同制约网络运行」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q24_ev1_a2288ed607.png",
           "imageWidth": 1187,
-          "imageHeight": 922,
+          "imageHeight": 744,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -23522,7 +23521,7 @@
           "whyRelevant": "对应句号 S155 原文高亮段落，核对填空项「结合项目负责人访谈、校际合作协议文本与更长周期纵向追踪」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q28_ev1_24ed1b804c.png",
           "imageWidth": 1187,
-          "imageHeight": 524,
+          "imageHeight": 528,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -24205,7 +24204,7 @@
           "docCode": "M_LATEX",
           "page": 8,
           "width": 1418,
-          "height": 786
+          "height": 792
         }
       ],
       "jumpBack": {
@@ -24230,11 +24229,11 @@
       "options": [
         {
           "key": "A",
-          "text": "边权原值"
+          "text": "权重倒数"
         },
         {
           "key": "B",
-          "text": "联系权重倒数"
+          "text": "边权原值"
         },
         {
           "key": "C",
@@ -24246,22 +24245,22 @@
         }
       ],
       "answerKeys": [
-        "B"
+        "A"
       ],
-      "answerMarkdown": "**正确答案：B**（`联系权重倒数`）\n\n1. **图表读数与机理核对**：表 4 第 3 行与第 5 行均明确标出“以联系权重倒数为边长，取任意两个节点之间最短路径距离倒数的均值”与“按权重倒数算归一化加权中介中心性与联系约束”。\n2. **原文位置跳回**：该素材截取自新版期刊稿第 8 页，点击「位置跳回」可对照该页完整正文上下文。",
+      "answerMarkdown": "**正确答案：A**（`权重倒数`）\n\n1. **图表读数与机理核对**：表 4 第 3 行与第 5 行均明确标出“以权重倒数为边长求任意两节点之间最短路径距离倒数的均值”与“按权重倒数算归一化加权中介中心性与联系约束”。\n2. **原文位置跳回**：该素材截取自新版期刊稿第 8 页，点击「位置跳回」可对照该页完整正文上下文。",
       "evidence": [
         {
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 7,
+          "page": 8,
           "totalPages": 24,
           "section": "T_NET · 期刊稿 p.8",
-          "quote": "以联系权重倒数为边长，取任意两个节点之间最短路径距离倒数的均值。",
-          "whyRelevant": "定位新版期刊稿第 8 页对应图表位置，核对填空值「联系权重倒数」。",
-          "imageUrl": "./excerpts/V08-Q11_ev1_9efb84dffc.png",
+          "quote": "以权重倒数为边长求任意两节点之间最短路径距离倒数的均值。",
+          "whyRelevant": "定位新版期刊稿第 8 页对应图表位置，核对填空值「权重倒数」。",
+          "imageUrl": "./excerpts/V08-Q11_ev1_81f9d61bae.png",
           "imageWidth": 1187,
-          "imageHeight": 492,
+          "imageHeight": 422,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -24273,13 +24272,13 @@
           "docCode": "M_LATEX",
           "page": 8,
           "width": 1418,
-          "height": 786
+          "height": 792
         }
       ],
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 7,
+        "page": 8,
         "label": "位置跳回 · 期刊稿第 8 页（T_NET）",
         "section": "表 4 加权行动者网络测度指标与计算规则（新版单栏稿第 8 页截取）"
       }
@@ -24341,7 +24340,7 @@
           "docCode": "M_LATEX",
           "page": 8,
           "width": 1418,
-          "height": 786
+          "height": 792
         }
       ],
       "jumpBack": {
@@ -25009,7 +25008,7 @@
           "whyRelevant": "定位新版期刊稿第 20 页对应图表位置，核对填空值「P03 香港林大辉中学科创工作坊（2024、2026，权 2）」。",
           "imageUrl": "./excerpts/V08-Q22_ev1_307080e978.png",
           "imageWidth": 1187,
-          "imageHeight": 400,
+          "imageHeight": 578,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25077,7 +25076,7 @@
           "whyRelevant": "定位新版期刊稿第 20 页对应图表位置，核对填空值「N02、N10」。",
           "imageUrl": "./excerpts/V08-Q23_ev1_ce146bd415.png",
           "imageWidth": 1187,
-          "imageHeight": 897,
+          "imageHeight": 1081,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25145,7 +25144,7 @@
           "whyRelevant": "定位新版期刊稿第 20 页对应图表位置，核对填空值「N05、N06、N08」。",
           "imageUrl": "./excerpts/V08-Q24_ev1_0c923b6249.png",
           "imageWidth": 1187,
-          "imageHeight": 872,
+          "imageHeight": 1056,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25213,7 +25212,7 @@
           "whyRelevant": "定位新版期刊稿第 22 页对应图表位置，核对填空值「N06（与 N01、N02、N03、N04、N10 共 6 类）」。",
           "imageUrl": "./excerpts/V08-Q25_ev1_20fb95ce56.png",
           "imageWidth": 1187,
-          "imageHeight": 852,
+          "imageHeight": 1050,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25281,7 +25280,7 @@
           "whyRelevant": "定位新版期刊稿第 22 页对应图表位置，核对填空值「P43（2022—2023，权 1）与 P46（2025—2026，权 2）」。",
           "imageUrl": "./excerpts/V08-Q26_ev1_28561c3213.png",
           "imageWidth": 1187,
-          "imageHeight": 754,
+          "imageHeight": 952,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25342,14 +25341,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 11,
+          "page": 10,
           "totalPages": 24,
           "section": "F1 · 期刊稿 p.11",
           "quote": "图 1 人类行动者协同网络：粗黑实线为科考船研学项目 P23 形成的联系。",
           "whyRelevant": "定位新版期刊稿第 11 页对应图表位置，核对填空值「科考船研学项目 P23」。",
           "imageUrl": "./excerpts/V09-Q01_ev1_a7e1c3772d.png",
           "imageWidth": 1187,
-          "imageHeight": 433,
+          "imageHeight": 622,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25367,7 +25366,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 11,
+        "page": 10,
         "label": "位置跳回 · 期刊稿第 11 页（F1）",
         "section": "图 1 人类行动者协同网络（宋体纯黑白，新版单栏稿第 11 页）"
       }
@@ -25410,14 +25409,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 11,
+          "page": 10,
           "totalPages": 24,
           "section": "F1 · 期刊稿 p.11",
           "quote": "参加过两所高校牵头项目的 4 家机构各自合作的两所高校均在同一地区。",
           "whyRelevant": "定位新版期刊稿第 11 页对应图表位置，核对填空值「每个菱形节点仅连接同一灰度档位（同一地区）的两所样本高校」。",
           "imageUrl": "./excerpts/V09-Q02_ev1_7273dae83e.png",
           "imageWidth": 1187,
-          "imageHeight": 433,
+          "imageHeight": 622,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25435,7 +25434,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 11,
+        "page": 10,
         "label": "位置跳回 · 期刊稿第 11 页（F1）",
         "section": "图 1 人类行动者协同网络（宋体纯黑白，新版单栏稿第 11 页）"
       }
@@ -25614,14 +25613,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 12,
+          "page": 11,
           "totalPages": 24,
           "section": "T_KEYSTONE · 期刊稿 p.12",
           "quote": "逐一移除46项可见，24项退出不影响连通比例，唯独P23移除后该比例骤降至35.6%、分支由3个增至6个，见表5。",
           "whyRelevant": "定位新版期刊稿第 12 页对应图表位置，核对填空值「P23 科考船港澳研学」。",
           "imageUrl": "./excerpts/V09-Q05_ev1_97e397eca0.png",
           "imageWidth": 1187,
-          "imageHeight": 381,
+          "imageHeight": 625,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25639,7 +25638,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 12,
+        "page": 11,
         "label": "位置跳回 · 期刊稿第 12 页（T_KEYSTONE）",
         "section": "表 8 单一项目移除对人类行动者网络连通的影响（新版单栏稿第 12 页截取）"
       }
@@ -25689,7 +25688,7 @@
           "whyRelevant": "定位新版期刊稿第 12 页对应图表位置，核对填空值「P35 大湾区行星科学外展（香港大学牵头）」。",
           "imageUrl": "./excerpts/V09-Q06_ev1_84ea04b3d5.png",
           "imageWidth": 1187,
-          "imageHeight": 581,
+          "imageHeight": 625,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25825,7 +25824,7 @@
           "whyRelevant": "定位新版期刊稿第 9 页对应图表位置，核对填空值「设施类（行）与器材类（列）的跨组交叉区域」。",
           "imageUrl": "./excerpts/V09-Q08_ev1_e60cef58dc.png",
           "imageWidth": 1187,
-          "imageHeight": 492,
+          "imageHeight": 649,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -26641,7 +26640,7 @@
           "whyRelevant": "定位新版期刊稿第 16 页对应图表位置，核对填空值「涉及高校数量较多的合作方类别，未必对应更高的项目跨年开展比例」。",
           "imageUrl": "./excerpts/V09-Q20_ev1_878c3c04c6.png",
           "imageWidth": 1187,
-          "imageHeight": 607,
+          "imageHeight": 590,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -27091,14 +27090,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 17,
+          "page": 16,
           "totalPages": 24,
           "section": "第 4.3 节 薄弱环节",
           "quote": "而仅移除P23一项即令分支增至6个、平均通达水平下降49.1%，损失大于移除表中任何一类机构。",
           "whyRelevant": "为第 5 章去单点依赖路径提供最核心的量化依据。",
           "imageUrl": "./excerpts/V10-Q01_ev1_2daa7e607b.png",
           "imageWidth": 1187,
-          "imageHeight": 485,
+          "imageHeight": 389,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -27106,7 +27105,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 17,
+        "page": 16,
         "label": "位置跳回 · 期刊稿第 15 页（4.3）",
         "section": "第 4.3 节 薄弱环节"
       }
@@ -27137,7 +27136,7 @@
           "whyRelevant": "为广东高校补充经费与专用设施依托条件提供量化依据。",
           "imageUrl": "./excerpts/V10-Q02_ev1_b3699ee8ae.png",
           "imageWidth": 1187,
-          "imageHeight": 384,
+          "imageHeight": 542,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -27176,7 +27175,7 @@
           "whyRelevant": "说明从“同类载体共现”走向“跨校设施实质共用”的改进空间。",
           "imageUrl": "./excerpts/V10-Q03_ev1_c293a095e4.png",
           "imageWidth": 1187,
-          "imageHeight": 830,
+          "imageHeight": 692,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -27254,7 +27253,7 @@
           "whyRelevant": "剖析共线识别障碍并提出定向补样策略。",
           "imageUrl": "./excerpts/V10-Q05_ev1_0991c18688.png",
           "imageWidth": 1187,
-          "imageHeight": 420,
+          "imageHeight": 652,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -28128,74 +28127,6 @@
       "paperCode": "V11",
       "num": 13,
       "type": "挖空选择题",
-      "title": "读佐证图 ev_neal2022：二部关系投影为何易将偶然共现误判为强关联",
-      "moduleTag": "术语佐证 · R10",
-      "sectionTag": "ev_neal2022 · R10 p.7",
-      "difficulty": "核心",
-      "stemMarkdown": "阅读题干所附文献 [8] Neal (2022) 第 7 页高亮截图 `ev_neal2022.png`，作者以作者—论文二部网为例说明：若两位作者各自发文很多，或单篇论文包含极多作者，那么观察到二者出现在同一作者名单中很可能只是 【 ______ 】，并不特别值得注意。",
-      "options": [
-        {
-          "key": "A",
-          "text": "必然存在跨学科突破（guaranteed breakthrough）"
-        },
-        {
-          "key": "B",
-          "text": "纯粹出于偶然（just by chance）"
-        },
-        {
-          "key": "C",
-          "text": "证明二者存在行政隶属（administrative subordination）"
-        },
-        {
-          "key": "D",
-          "text": "意味着网络完全无权（unweighted network）"
-        }
-      ],
-      "answerKeys": [
-        "B"
-      ],
-      "answerMarkdown": "**正确答案：B**（`纯粹出于偶然（just by chance）`）\n\n1. **术语原图依据**：截图高亮两句核心直觉，直接佐证正文第 3 节导语“载体共现由项目与载体的二部关系投影得到，连边多少受项目与载体出现次数影响”。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R10 第 7 页对照完整段落。",
-      "evidence": [
-        {
-          "sourceKind": "reference",
-          "docCode": "R10",
-          "docTitle": "backbone: An R package to extract network backbones",
-          "page": 7,
-          "totalPages": 24,
-          "section": "R10 第 7 页 · ev_neal2022.png",
-          "quote": "if two authors each wrote many papers, it is likely they would have co-authored a few just by chance; if a paper has many authors, then observing that two people are both on the author list is not particularly noteworthy.",
-          "whyRelevant": "定位本地核心文献 R10 第 7 页原件，核对报告佐证图 `ev_neal2022.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q13_ev1_9a8ffeba8d.png",
-          "imageWidth": 1220,
-          "imageHeight": 418,
-          "pdfUrl": "./docs/refs/R10_neal_2022_backbone_r_package.pdf",
-          "matchStatus": "exact"
-        }
-      ],
-      "stemImages": [
-        {
-          "imageUrl": "./stimuli/ev_neal2022.png",
-          "caption": "报告文献原文高亮佐证图 ev_neal2022.png（源自本地核心文献 R10 第 7 页）",
-          "docCode": "R10",
-          "page": 7,
-          "width": 1257,
-          "height": 643
-        }
-      ],
-      "jumpBack": {
-        "kind": "pdf",
-        "docCode": "R10",
-        "page": 7,
-        "label": "位置跳回 · R10 原件第 7 页",
-        "section": "报告佐证图 ev_neal2022.png"
-      }
-    },
-    {
-      "id": "V11-Q14",
-      "paperId": 19,
-      "paperCode": "V11",
-      "num": 14,
-      "type": "挖空选择题",
       "title": "读佐证图 ev_neal2022_density：加权原始网络高密度如何遮蔽真实结构",
       "moduleTag": "术语佐证 · R10",
       "sectionTag": "ev_neal2022_density · R10 p.6",
@@ -28233,7 +28164,7 @@
           "section": "R10 第 6 页 · ev_neal2022_density.png",
           "quote": "The weighted original network is shown in the left panel of Fig 3, which highlights that the network's high density obscures any particular structure.",
           "whyRelevant": "定位本地核心文献 R10 第 6 页原件，核对报告佐证图 `ev_neal2022_density.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q14_ev1_c6f4e30cb9.png",
+          "imageUrl": "./excerpts/V11-Q13_ev1_c6f4e30cb9.png",
           "imageWidth": 1220,
           "imageHeight": 911,
           "pdfUrl": "./docs/refs/R10_neal_2022_backbone_r_package.pdf",
@@ -28259,10 +28190,10 @@
       }
     },
     {
-      "id": "V11-Q15",
+      "id": "V11-Q14",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 15,
+      "num": 14,
       "type": "挖空选择题",
       "title": "读佐证图 ev_neal2022_comp：连通分支与模块度 Q 的联合判读依据",
       "moduleTag": "术语佐证 · R10",
@@ -28272,11 +28203,11 @@
       "options": [
         {
           "key": "A",
-          "text": "连通分支（connected component）"
+          "text": "回归斜率（regression slope）"
         },
         {
           "key": "B",
-          "text": "回归斜率（regression slope）"
+          "text": "连通分支（connected component）"
         },
         {
           "key": "C",
@@ -28288,9 +28219,9 @@
         }
       ],
       "answerKeys": [
-        "A"
+        "B"
       ],
-      "answerMarkdown": "**正确答案：A**（`连通分支（connected component）`）\n\n1. **术语原图依据**：新增的 `ev_neal2022_comp.png` 高亮 `connected component` 与 `modularity (Q = 0.47)`，为正文第 1.3、2.2 与 4.1 节同时使用“连通分支 / 最大连通子图”和“模块度 Q”提供直接原典依据。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R10 第 11 页对照完整段落。",
+      "answerMarkdown": "**正确答案：B**（`连通分支（connected component）`）\n\n1. **术语原图依据**：新增的 `ev_neal2022_comp.png` 高亮 `connected component` 与 `modularity (Q = 0.47)`，为正文第 1.3、2.2 与 4.1 节同时使用“连通分支 / 最大连通子图”和“模块度 Q”提供直接原典依据。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R10 第 11 页对照完整段落。",
       "evidence": [
         {
           "sourceKind": "reference",
@@ -28301,7 +28232,7 @@
           "section": "R10 第 11 页 · ev_neal2022_comp.png",
           "quote": "all the Senators are connected in a single component. Moreover, this connected component clearly illustrates the known partisan polarization of the US Senate, which is confirmed by the network's high modularity (Q = 0.47).",
           "whyRelevant": "定位本地核心文献 R10 第 11 页原件，核对报告佐证图 `ev_neal2022_comp.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q15_ev1_1708abad3a.png",
+          "imageUrl": "./excerpts/V11-Q14_ev1_1708abad3a.png",
           "imageWidth": 1220,
           "imageHeight": 392,
           "pdfUrl": "./docs/refs/R10_neal_2022_backbone_r_package.pdf",
@@ -28327,10 +28258,10 @@
       }
     },
     {
-      "id": "V11-Q16",
+      "id": "V11-Q15",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 16,
+      "num": 15,
       "type": "挖空选择题",
       "title": "读佐证图 ev_neal2022_mtc：多重比较校正如何控制反复检验的错误膨胀",
       "moduleTag": "术语佐证 · R10",
@@ -28369,7 +28300,7 @@
           "section": "R10 第 19 页 · ev_neal2022_mtc.png",
           "quote": "Performing a Multiple Test Correction (MTC), which involves adjusting the computed p-values, is necessary to control for this error inflation.",
           "whyRelevant": "定位本地核心文献 R10 第 19 页原件，核对报告佐证图 `ev_neal2022_mtc.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q16_ev1_39b1df4c1c.png",
+          "imageUrl": "./excerpts/V11-Q15_ev1_39b1df4c1c.png",
           "imageWidth": 1220,
           "imageHeight": 918,
           "pdfUrl": "./docs/refs/R10_neal_2022_backbone_r_package.pdf",
@@ -28395,10 +28326,10 @@
       }
     },
     {
-      "id": "V11-Q17",
+      "id": "V11-Q16",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 17,
+      "num": 16,
       "type": "挖空选择题",
       "title": "读高亮图 ev_ye2020：粤港澳大湾区创新要素集聚与跨制度协同障碍",
       "moduleTag": "文献依据 · R14",
@@ -28437,7 +28368,7 @@
           "section": "R14 第 1 页 · ev_ye2020.png",
           "quote": "由于粤港澳一体化的制度障碍以及巨大的区域内部差距，粤港澳大湾区的创新发展还存在创新要素聚而不联、创新要素流动不畅、体制机制转换对接困难等现实挑战。",
           "whyRelevant": "定位本地核心文献 R14 第 1 页原件，核对报告佐证图 `ev_ye2020.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q17_ev1_4bd9949460.png",
+          "imageUrl": "./excerpts/V11-Q16_ev1_4bd9949460.png",
           "imageWidth": 1187,
           "imageHeight": 1078,
           "pdfUrl": "./docs/refs/R14_ye_2020_gba_innovation_center.pdf",
@@ -28463,10 +28394,10 @@
       }
     },
     {
-      "id": "V11-Q18",
+      "id": "V11-Q17",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 18,
+      "num": 17,
       "type": "挖空选择题",
       "title": "读高亮图 ev_li2024_venue：粤港澳大湾区科普场馆建设发展分析",
       "moduleTag": "文献依据 · R01",
@@ -28476,11 +28407,11 @@
       "options": [
         {
           "key": "A",
-          "text": "科普场馆建设发展"
+          "text": "中小学升学考试政策"
         },
         {
           "key": "B",
-          "text": "中小学升学考试政策"
+          "text": "科普场馆建设发展"
         },
         {
           "key": "C",
@@ -28492,9 +28423,9 @@
         }
       ],
       "answerKeys": [
-        "A"
+        "B"
       ],
-      "answerMarkdown": "**正确答案：A**（`科普场馆建设发展`）\n\n1. **术语原图依据**：截图高亮完整摘要，直接支撑第 1.1 节关于粤港澳大湾区科普场馆建设的文献脉络。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R01 第 1 页对照完整段落。",
+      "answerMarkdown": "**正确答案：B**（`科普场馆建设发展`）\n\n1. **术语原图依据**：截图高亮完整摘要，直接支撑第 1.1 节关于粤港澳大湾区科普场馆建设的文献脉络。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R01 第 1 页对照完整段落。",
       "evidence": [
         {
           "sourceKind": "reference",
@@ -28505,7 +28436,7 @@
           "section": "R01 第 1 页 · ev_li2024_venue.png",
           "quote": "本文通过对粤港澳大湾区科普场馆建设发展及区域科技馆协同创新实践的分析，探讨科普资源共建共享取得的社会效益。",
           "whyRelevant": "定位本地核心文献 R01 第 1 页原件，核对报告佐证图 `ev_li2024_venue.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q18_ev1_347d37d9db.png",
+          "imageUrl": "./excerpts/V11-Q17_ev1_347d37d9db.png",
           "imageWidth": 1230,
           "imageHeight": 435,
           "pdfUrl": "./docs/refs/R01_li_2024_gba_science_museums.pdf",
@@ -28531,10 +28462,10 @@
       }
     },
     {
-      "id": "V11-Q19",
+      "id": "V11-Q18",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 19,
+      "num": 18,
       "type": "挖空选择题",
       "title": "读高亮图 ev_zheng2021：数字化科普资源丰富促进优势资源共建共享",
       "moduleTag": "文献依据 · R12",
@@ -28552,17 +28483,17 @@
         },
         {
           "key": "C",
-          "text": "数字科普资源"
+          "text": "单一门票收入"
         },
         {
           "key": "D",
-          "text": "单一门票收入"
+          "text": "数字科普资源"
         }
       ],
       "answerKeys": [
-        "C"
+        "D"
       ],
-      "answerMarkdown": "**正确答案：C**（`数字科普资源`）\n\n1. **术语原图依据**：截图高亮第 4 页右栏两条完整成效句，直接支撑引言与第 1.1 节关于数字化传播与优势科普资源共建共享的论述。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R12 第 4 页对照完整段落。",
+      "answerMarkdown": "**正确答案：D**（`数字科普资源`）\n\n1. **术语原图依据**：截图高亮第 4 页右栏两条完整成效句，直接支撑引言与第 1.1 节关于数字化传播与优势科普资源共建共享的论述。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R12 第 4 页对照完整段落。",
       "evidence": [
         {
           "sourceKind": "reference",
@@ -28573,7 +28504,7 @@
           "section": "R12 第 4 页 · ev_zheng2021.png",
           "quote": "三是数字科普资源日益丰富，促进了优势科普资源共建共享。",
           "whyRelevant": "定位本地核心文献 R12 第 4 页原件，核对报告佐证图 `ev_zheng2021.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q19_ev1_962a0079bb.png",
+          "imageUrl": "./excerpts/V11-Q18_ev1_962a0079bb.png",
           "imageWidth": 1306,
           "imageHeight": 352,
           "pdfUrl": "./docs/refs/R12_zheng_2021_high_quality_scipop.pdf",
@@ -28599,10 +28530,10 @@
       }
     },
     {
-      "id": "V11-Q20",
+      "id": "V11-Q19",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 20,
+      "num": 19,
       "type": "挖空选择题",
       "title": "读高亮图 ev_zheng2021_uni：政策鼓励下高校科研机构与企业推进平台共建",
       "moduleTag": "文献依据 · R12",
@@ -28616,11 +28547,11 @@
         },
         {
           "key": "B",
-          "text": "科普平台共建"
+          "text": "科研人员脱离教学"
         },
         {
           "key": "C",
-          "text": "科研人员脱离教学"
+          "text": "科普平台共建"
         },
         {
           "key": "D",
@@ -28628,9 +28559,9 @@
         }
       ],
       "answerKeys": [
-        "B"
+        "C"
       ],
-      "answerMarkdown": "**正确答案：B**（`科普平台共建`）\n\n1. **术语原图依据**：截图完整连接第 5 页左栏底与右栏顶的续接句，支撑第 1.1 节关于高校通过多元合作与社会资源联结开展科技传播的论述。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R12 第 5 页对照完整段落。",
+      "answerMarkdown": "**正确答案：C**（`科普平台共建`）\n\n1. **术语原图依据**：截图完整连接第 5 页左栏底与右栏顶的续接句，支撑第 1.1 节关于高校通过多元合作与社会资源联结开展科技传播的论述。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R12 第 5 页对照完整段落。",
       "evidence": [
         {
           "sourceKind": "reference",
@@ -28641,7 +28572,7 @@
           "section": "R12 第 5 页 · ev_zheng2021_uni.png",
           "quote": "在相关政策鼓励下，更多高等院校、科研机构、企业等积极推动科普平台共建、科普资源共享。",
           "whyRelevant": "定位本地核心文献 R12 第 5 页原件，核对报告佐证图 `ev_zheng2021_uni.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q20_ev1_41c88b324d.png",
+          "imageUrl": "./excerpts/V11-Q19_ev1_41c88b324d.png",
           "imageWidth": 1306,
           "imageHeight": 1461,
           "pdfUrl": "./docs/refs/R12_zheng_2021_high_quality_scipop.pdf",
@@ -28667,10 +28598,10 @@
       }
     },
     {
-      "id": "V11-Q21",
+      "id": "V11-Q20",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 21,
+      "num": 20,
       "type": "挖空选择题",
       "title": "读高亮图 ev_xie2023：提升高校教师科普意愿的多维因素与资源开发建议",
       "moduleTag": "文献依据 · R11",
@@ -28709,7 +28640,7 @@
           "section": "R11 第 1 页 · ev_xie2023.png",
           "quote": "高校教师拥有丰富科研积累并在科普中发挥独具优势的作用，研究提出开发高校科普资源等建议。",
           "whyRelevant": "定位本地核心文献 R11 第 1 页原件，核对报告佐证图 `ev_xie2023.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q21_ev1_2ff7250d25.png",
+          "imageUrl": "./excerpts/V11-Q20_ev1_2ff7250d25.png",
           "imageWidth": 1187,
           "imageHeight": 467,
           "pdfUrl": "./docs/refs/R11_xie_2023_university_teachers_scipop.pdf",
@@ -28735,10 +28666,10 @@
       }
     },
     {
-      "id": "V11-Q22",
+      "id": "V11-Q21",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 22,
+      "num": 21,
       "type": "挖空选择题",
       "title": "读高亮图 ev_xie2023_lab：高校实验室科技资源科普化成为研究热点",
       "moduleTag": "文献依据 · R11",
@@ -28752,21 +28683,21 @@
         },
         {
           "key": "B",
-          "text": "高校招生宣传娱乐化"
+          "text": "高校实验室科技资源科普化"
         },
         {
           "key": "C",
-          "text": "高校后勤服务外包化"
+          "text": "高校招生宣传娱乐化"
         },
         {
           "key": "D",
-          "text": "高校实验室科技资源科普化"
+          "text": "高校后勤服务外包化"
         }
       ],
       "answerKeys": [
-        "D"
+        "B"
       ],
-      "answerMarkdown": "**正确答案：D**（`高校实验室科技资源科普化`）\n\n1. **术语原图依据**：截图高亮第 2 页 1.1 节完整两句，直接支撑第 1.1 节关于高校通过实验室开放等形式将专业科研资源向社会呈现的论述。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R11 第 2 页对照完整段落。",
+      "answerMarkdown": "**正确答案：B**（`高校实验室科技资源科普化`）\n\n1. **术语原图依据**：截图高亮第 2 页 1.1 节完整两句，直接支撑第 1.1 节关于高校通过实验室开放等形式将专业科研资源向社会呈现的论述。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R11 第 2 页对照完整段落。",
       "evidence": [
         {
           "sourceKind": "reference",
@@ -28777,7 +28708,7 @@
           "section": "R11 第 2 页 · ev_xie2023_lab.png",
           "quote": "目前研究认为，推动高校实验室科技资源科普化已成为科普研究中的热点。",
           "whyRelevant": "定位本地核心文献 R11 第 2 页原件，核对报告佐证图 `ev_xie2023_lab.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q22_ev1_2187be64f2.png",
+          "imageUrl": "./excerpts/V11-Q21_ev1_2187be64f2.png",
           "imageWidth": 1187,
           "imageHeight": 1379,
           "pdfUrl": "./docs/refs/R11_xie_2023_university_teachers_scipop.pdf",
@@ -28803,10 +28734,10 @@
       }
     },
     {
-      "id": "V11-Q23",
+      "id": "V11-Q22",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 23,
+      "num": 22,
       "type": "挖空选择题",
       "title": "读高亮图 ev_lu2022_venue：十四五规划对实体科技馆建设发展的指导意义",
       "moduleTag": "文献依据 · R03",
@@ -28845,7 +28776,7 @@
           "section": "R03 第 1 页 · ev_lu2022_venue.png",
           "quote": "《现代科技馆体系发展“十四五”规划》对实体科技馆的建设发展具有重要的指导意义和现实作用。",
           "whyRelevant": "定位本地核心文献 R03 第 1 页原件，核对报告佐证图 `ev_lu2022_venue.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q23_ev1_62a7d6dbe3.png",
+          "imageUrl": "./excerpts/V11-Q22_ev1_62a7d6dbe3.png",
           "imageWidth": 1079,
           "imageHeight": 454,
           "pdfUrl": "./docs/refs/R03_lu_2022_high_quality_exhibition.pdf",
@@ -28871,10 +28802,10 @@
       }
     },
     {
-      "id": "V11-Q24",
+      "id": "V11-Q23",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 24,
+      "num": 23,
       "type": "挖空选择题",
       "title": "读高亮图 ev_law1992：行动者网络理论源于科技社会学与异质工程视角",
       "moduleTag": "文献依据 · R13",
@@ -28884,15 +28815,15 @@
       "options": [
         {
           "key": "A",
-          "text": "异质工程"
-        },
-        {
-          "key": "B",
           "text": "纯语言修辞"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "单一行政指令"
+        },
+        {
+          "key": "C",
+          "text": "异质工程"
         },
         {
           "key": "D",
@@ -28900,9 +28831,9 @@
         }
       ],
       "answerKeys": [
-        "A"
+        "C"
       ],
-      "answerMarkdown": "**正确答案：A**（`异质工程`）\n\n1. **术语原图依据**：截图完整高亮 Law (1992) 第 4 页第 2 节四段核心句子，直接支撑第 1.2 节关于拉图尔、卡龙和劳发展行动者网络理论、重视科技实践中人类与非人要素相互关联的论述。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R13 第 4 页对照完整段落。",
+      "answerMarkdown": "**正确答案：C**（`异质工程`）\n\n1. **术语原图依据**：截图完整高亮 Law (1992) 第 4 页第 2 节四段核心句子，直接支撑第 1.2 节关于拉图尔、卡龙和劳发展行动者网络理论、重视科技实践中人类与非人要素相互关联的论述。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R13 第 4 页对照完整段落。",
       "evidence": [
         {
           "sourceKind": "reference",
@@ -28913,7 +28844,7 @@
           "section": "R13 第 4 页 · ev_law1992.png",
           "quote": "Actor-network authors started out in the sociology of science and technology... scientific knowledge is a product of heterogeneous engineering combining social and technical materials.",
           "whyRelevant": "定位本地核心文献 R13 第 4 页原件，核对报告佐证图 `ev_law1992.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q24_ev1_61de7e252f.png",
+          "imageUrl": "./excerpts/V11-Q23_ev1_61de7e252f.png",
           "imageWidth": 1187,
           "imageHeight": 1423,
           "pdfUrl": "./docs/refs/R13_law_1992_notes_on_ant.pdf",
@@ -28939,10 +28870,10 @@
       }
     },
     {
-      "id": "V11-Q25",
+      "id": "V11-Q24",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 25,
+      "num": 24,
       "type": "挖空选择题",
       "title": "读高亮图 ev_jiang2025：行动者网络视角下的具体实践与协作网络建构",
       "moduleTag": "文献依据 · R15",
@@ -28952,15 +28883,15 @@
       "options": [
         {
           "key": "A",
-          "text": "单一行政命令"
+          "text": "具体实践"
         },
         {
           "key": "B",
-          "text": "封闭问卷访谈"
+          "text": "单一行政命令"
         },
         {
           "key": "C",
-          "text": "具体实践"
+          "text": "封闭问卷访谈"
         },
         {
           "key": "D",
@@ -28968,9 +28899,9 @@
         }
       ],
       "answerKeys": [
-        "C"
+        "A"
       ],
-      "answerMarkdown": "**正确答案：C**（`具体实践`）\n\n1. **术语原图依据**：左栏高亮第 2 页关于行动者网络理论分析具体实践与转译过程的论述，右栏高亮第 11 页关于形成协作网络的核心结论，直接佐证正文引言第 3 段。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R15 第 2 页对照完整段落。",
+      "answerMarkdown": "**正确答案：A**（`具体实践`）\n\n1. **术语原图依据**：左栏高亮第 2 页关于行动者网络理论分析具体实践与转译过程的论述，右栏高亮第 11 页关于形成协作网络的核心结论，直接佐证正文引言第 3 段。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R15 第 2 页对照完整段落。",
       "evidence": [
         {
           "sourceKind": "reference",
@@ -28981,7 +28912,7 @@
           "section": "R15 第 2 页 · ev_jiang2025.png",
           "quote": "行动者网络理论强调协作网络是在具体实践中经由行动者间的联结与转译逐步生成的。",
           "whyRelevant": "定位本地核心文献 R15 第 2 页原件，核对报告佐证图 `ev_jiang2025.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q25_ev1_78f4afcd7c.png",
+          "imageUrl": "./excerpts/V11-Q24_ev1_78f4afcd7c.png",
           "imageWidth": 1221,
           "imageHeight": 744,
           "pdfUrl": "./docs/refs/R15_jiang_2025_ant_rural_cluster.pdf",
@@ -29007,10 +28938,10 @@
       }
     },
     {
-      "id": "V11-Q26",
+      "id": "V11-Q25",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 26,
+      "num": 25,
       "type": "挖空选择题",
       "title": "读高亮图 ev_newman2003：连通分支与最大连通子图（giant component）原典定义",
       "moduleTag": "网络指标原典 · R16",
@@ -29049,7 +28980,7 @@
           "section": "R16 第 19 页 · ev_newman2003.png",
           "quote": "In some networks there is a giant component whose size scales as a finite fraction of the graph in the limit of large graph size.",
           "whyRelevant": "定位本地核心文献 R16 第 19 页原件，核对报告佐证图 `ev_newman2003.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q26_ev1_9a8d3ed8db.png",
+          "imageUrl": "./excerpts/V11-Q25_ev1_9a8d3ed8db.png",
           "imageWidth": 1220,
           "imageHeight": 414,
           "pdfUrl": "./docs/refs/R16_newman_2003_complex_networks.pdf",
@@ -29075,10 +29006,10 @@
       }
     },
     {
-      "id": "V11-Q27",
+      "id": "V11-Q26",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 27,
+      "num": 26,
       "type": "挖空选择题",
       "title": "读高亮图 ev_barrat2004：加权网络节点强度 $s_i$ 的数学定义",
       "moduleTag": "网络指标原典 · R17",
@@ -29117,7 +29048,7 @@
           "section": "R17 第 3 页 · ev_barrat2004.png",
           "quote": "This quantity measures the strength of vertices in terms of the total weight of their connections and is a natural generalization of the connectivity.",
           "whyRelevant": "定位本地核心文献 R17 第 3 页原件，核对报告佐证图 `ev_barrat2004.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q27_ev1_d7255d18a6.png",
+          "imageUrl": "./excerpts/V11-Q26_ev1_d7255d18a6.png",
           "imageWidth": 1220,
           "imageHeight": 1418,
           "pdfUrl": "./docs/refs/R17_barrat_2004_weighted_networks.pdf",
@@ -29143,10 +29074,10 @@
       }
     },
     {
-      "id": "V11-Q28",
+      "id": "V11-Q27",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 28,
+      "num": 27,
       "type": "挖空选择题",
       "title": "读高亮图 ev_latora2001：全局效率 $E(G)$ 适用于加权与非连通网络的优势",
       "moduleTag": "网络指标原典 · R18",
@@ -29156,15 +29087,15 @@
       "options": [
         {
           "key": "A",
-          "text": "仅限完全连通的无权树图（complete unweighted trees）"
+          "text": "非连通网络（disconnected graphs）"
         },
         {
           "key": "B",
-          "text": "仅限节点数固定的规则晶格（regular lattices）"
+          "text": "仅限完全连通的无权树图（complete unweighted trees）"
         },
         {
           "key": "C",
-          "text": "非连通网络（disconnected graphs）"
+          "text": "仅限节点数固定的规则晶格（regular lattices）"
         },
         {
           "key": "D",
@@ -29172,9 +29103,9 @@
         }
       ],
       "answerKeys": [
-        "C"
+        "A"
       ],
-      "answerMarkdown": "**正确答案：C**（`非连通网络（disconnected graphs）`）\n\n1. **术语原图依据**：当两节点间不存在路径时 $d_{ij} = \\infty$ 且 $1/d_{ij} = 0$，因此 $E(G)$ 可直接比较完整网络与去除非人行动者后的多分支断裂网络，直接支撑第 2.3 节加权全局效率定义。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R18 第 2 页对照完整段落。",
+      "answerMarkdown": "**正确答案：A**（`非连通网络（disconnected graphs）`）\n\n1. **术语原图依据**：当两节点间不存在路径时 $d_{ij} = \\infty$ 且 $1/d_{ij} = 0$，因此 $E(G)$ 可直接比较完整网络与去除非人行动者后的多分支断裂网络，直接支撑第 2.3 节加权全局效率定义。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R18 第 2 页对照完整段落。",
       "evidence": [
         {
           "sourceKind": "reference",
@@ -29185,7 +29116,7 @@
           "section": "R18 第 2 页 · ev_latora2001.png",
           "quote": "The definition of efficiency E(G) applies to both weighted and unweighted graphs, including disconnected networks.",
           "whyRelevant": "定位本地核心文献 R18 第 2 页原件，核对报告佐证图 `ev_latora2001.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q28_ev1_a0fcf50492.png",
+          "imageUrl": "./excerpts/V11-Q27_ev1_a0fcf50492.png",
           "imageWidth": 1220,
           "imageHeight": 1371,
           "pdfUrl": "./docs/refs/R18_latora_2001_global_efficiency.pdf",
@@ -29211,10 +29142,10 @@
       }
     },
     {
-      "id": "V11-Q29",
+      "id": "V11-Q28",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 29,
+      "num": 28,
       "type": "挖空选择题",
       "title": "读高亮图 ev_blondel2008：Louvain 算法对加权网络模块度 $Q$ 的两阶段迭代最大化",
       "moduleTag": "网络指标原典 · R19",
@@ -29228,11 +29159,11 @@
         },
         {
           "key": "B",
-          "text": "两阶段迭代（two phases repeated iteratively）"
+          "text": "固定行列总和置换（fixed-margin binary swap）"
         },
         {
           "key": "C",
-          "text": "固定行列总和置换（fixed-margin binary swap）"
+          "text": "两阶段迭代（two phases repeated iteratively）"
         },
         {
           "key": "D",
@@ -29240,9 +29171,9 @@
         }
       ],
       "answerKeys": [
-        "B"
+        "C"
       ],
-      "answerMarkdown": "**正确答案：B**（`两阶段迭代（two phases repeated iteratively）`）\n\n1. **术语原图依据**：截图完整呈现第 2 页加权模块度 $Q$ 公式与第 4 页两阶段迭代算法描述，直接支撑第 2.3 节与表 4 采用 200 次 Louvain 迭代最大化模块度 $Q$ 的计算规则。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R19 第 2 页对照完整段落。",
+      "answerMarkdown": "**正确答案：C**（`两阶段迭代（two phases repeated iteratively）`）\n\n1. **术语原图依据**：截图完整呈现第 2 页加权模块度 $Q$ 公式与第 4 页两阶段迭代算法描述，直接支撑第 2.3 节与表 4 采用 200 次 Louvain 迭代最大化模块度 $Q$ 的计算规则。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R19 第 2 页对照完整段落。",
       "evidence": [
         {
           "sourceKind": "reference",
@@ -29253,7 +29184,7 @@
           "section": "R19 第 2 页 · ev_blondel2008.png",
           "quote": "In the case of weighted networks, modularity Q measures the density of links inside communities as compared to links between communities, optimized via two phases repeated iteratively.",
           "whyRelevant": "定位本地核心文献 R19 第 2 页原件，核对报告佐证图 `ev_blondel2008.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q29_ev1_f8d4f6755e.png",
+          "imageUrl": "./excerpts/V11-Q28_ev1_f8d4f6755e.png",
           "imageWidth": 1220,
           "imageHeight": 731,
           "pdfUrl": "./docs/refs/R19_blondel_2008_louvain_communities.pdf",
@@ -29279,10 +29210,10 @@
       }
     },
     {
-      "id": "V11-Q30",
+      "id": "V11-Q29",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 30,
+      "num": 29,
       "type": "挖空选择题",
       "title": "读高亮图 ev_latora2001_formula：加权全局效率公式 $E(G)$ 的倒数距离均值构造",
       "moduleTag": "网络计算原典 · R18",
@@ -29292,25 +29223,25 @@
       "options": [
         {
           "key": "A",
-          "text": "$N^2$"
+          "text": "$N(N-1)$"
         },
         {
           "key": "B",
-          "text": "$2m$"
+          "text": "$N^2$"
         },
         {
           "key": "C",
-          "text": "$N-1$"
+          "text": "$2m$"
         },
         {
           "key": "D",
-          "text": "$N(N-1)$"
+          "text": "$N-1$"
         }
       ],
       "answerKeys": [
-        "D"
+        "A"
       ],
-      "answerMarkdown": "**正确答案：D**（`$N(N-1)$`）\n\n1. **术语原图依据**：截图完整高亮第 2 页定义句与 Eq.(1)，直接佐证第 2.3 节加权全局效率以联系权重倒数为边长、取任意两个节点之间最短路径距离倒数的均值的计算规则。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R18 第 2 页对照完整段落。",
+      "answerMarkdown": "**正确答案：A**（`$N(N-1)$`）\n\n1. **术语原图依据**：截图完整高亮第 2 页定义句与 Eq.(1)，直接佐证第 2.3 节加权全局效率以联系权重倒数为边长、取任意两个节点之间最短路径距离倒数的均值的计算规则。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R18 第 2 页对照完整段落。",
       "evidence": [
         {
           "sourceKind": "reference",
@@ -29321,7 +29252,7 @@
           "section": "R18 第 2 页 · ev_latora2001_formula.png",
           "quote": "The efficiency e_ij in the communication between vertex i and j is inversely proportional to the shortest path length d_ij, and the average efficiency E(G) averages 1/d_ij over all N(N-1) node pairs.",
           "whyRelevant": "定位本地核心文献 R18 第 2 页原件，核对报告佐证图 `ev_latora2001_formula.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q30_ev1_d49f5385bf.png",
+          "imageUrl": "./excerpts/V11-Q29_ev1_d49f5385bf.png",
           "imageWidth": 1220,
           "imageHeight": 762,
           "pdfUrl": "./docs/refs/R18_latora_2001_global_efficiency.pdf",
@@ -29347,10 +29278,10 @@
       }
     },
     {
-      "id": "V11-Q31",
+      "id": "V11-Q30",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 31,
+      "num": 30,
       "type": "挖空选择题",
       "title": "读高亮图 ev_blondel2008_order：Louvain 局部极值停止条件与节点遍历顺序依赖",
       "moduleTag": "网络计算原典 · R19",
@@ -29360,11 +29291,11 @@
       "options": [
         {
           "key": "A",
-          "text": "网络总边权绝对量级（total edge weight magnitude）"
+          "text": "节点被考察的遍历顺序（the order in which the nodes are considered）"
         },
         {
           "key": "B",
-          "text": "节点被考察的遍历顺序（the order in which the nodes are considered）"
+          "text": "网络总边权绝对量级（total edge weight magnitude）"
         },
         {
           "key": "C",
@@ -29376,9 +29307,9 @@
         }
       ],
       "answerKeys": [
-        "B"
+        "A"
       ],
-      "answerMarkdown": "**正确答案：B**（`节点被考察的遍历顺序（the order in which the nodes are considered）`）\n\n1. **术语原图依据**：正因 Louvain 单次运行的输出依赖节点顺序并可能停在局部极大值，第 2.3 节采用 200 次随机顺序迭代来稳定寻优。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R19 第 4 页对照完整段落。",
+      "answerMarkdown": "**正确答案：A**（`节点被考察的遍历顺序（the order in which the nodes are considered）`）\n\n1. **术语原图依据**：正因 Louvain 单次运行的输出依赖节点顺序并可能停在局部极大值，第 2.3 节采用 200 次随机顺序迭代来稳定寻优。\n2. **原件位置跳回**：点击「位置跳回」可直接打开本地核心文献 R19 第 4 页对照完整段落。",
       "evidence": [
         {
           "sourceKind": "reference",
@@ -29389,7 +29320,7 @@
           "section": "R19 第 4 页 · ev_blondel2008_order.png",
           "quote": "This first phase stops when a local maxima of the modularity is attained. One should also note that the output of the algorithm depends on the order in which the nodes are considered.",
           "whyRelevant": "定位本地核心文献 R19 第 4 页原件，核对报告佐证图 `ev_blondel2008_order.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q31_ev1_f160557a9d.png",
+          "imageUrl": "./excerpts/V11-Q30_ev1_f160557a9d.png",
           "imageWidth": 1220,
           "imageHeight": 597,
           "pdfUrl": "./docs/refs/R19_blondel_2008_louvain_communities.pdf",
@@ -29415,10 +29346,10 @@
       }
     },
     {
-      "id": "V11-Q32",
+      "id": "V11-Q31",
       "paperId": 19,
       "paperCode": "V11",
-      "num": 32,
+      "num": 31,
       "type": "挖空选择题",
       "title": "读高亮图 ev_lancichinetti2012：Louvain 多次运行选取最大模块度划分的文献依据",
       "moduleTag": "网络计算原典 · R20",
@@ -29457,7 +29388,7 @@
           "section": "R20 第 5 页 · ev_lancichinetti2012.png",
           "quote": "As 'best' partition for Louvain, SA and Clauset et al. we take the one with largest modularity. This sounds like the most natural choice, since such methods aim at maximizing modularity.",
           "whyRelevant": "定位本地核心文献 R20 第 5 页原件，核对报告佐证图 `ev_lancichinetti2012.png` 的完整上下文。",
-          "imageUrl": "./excerpts/V11-Q32_ev1_9446da75f1.png",
+          "imageUrl": "./excerpts/V11-Q31_ev1_9446da75f1.png",
           "imageWidth": 1220,
           "imageHeight": 1368,
           "pdfUrl": "./docs/refs/R20_lancichinetti_2012_consensus_clustering.pdf",
@@ -32724,9 +32655,9 @@
       "type": "挖空选择题",
       "title": "结构化图块中的 `word_move` 排版位移指令",
       "moduleTag": "双稿协同排版",
-      "sectionTag": "manuscript_content.py · L507–L516",
+      "sectionTag": "manuscript_content.py · L500–L509",
       "difficulty": "基础",
-      "stemMarkdown": "在 LaTeX 中图表通过浮动体自动定位，而 Word 稿需避免图表跨页截断段落。`manuscript_content.py` 在图 4（`fig3_synergy_network.png`）块上配置了哪一控制键，指示 Word 构建器微调块顺序：\n\n源码定位：`build/python/manuscript_content.py` 第 L507–L516 行\n\n```python\n    },\n    {\"type\": \"table\", \"key\": \"T4\"},\n    {\n        \"type\": \"figure\",\n        \"file\": \"fig3_synergy_network.png\",\n        【 ______ 】\n        \"caption\": \"协同网络及各类行动者的涉及范围\",\n        \"note\": \"注：a中内环为10类载体，中环为11所样本高校，外环为48家校外机构，黑色实心菱形为提供资金的机构，含政府部门与企业；粗黑实线为高校共办，虚线、深灰实线与浅灰点线分别为高校与器材类、设施类及通用类载体的联系，其余灰线为校外机构联系，N01至N10的名称见表5；b中横轴为牵头项目涉及该类行动者的样本高校数，共11所，纵轴为有与没有该类行动者的项目跨年开展占比之差，经费或设施指两者至少有其一的项目，横坐标相同且相互重叠的标记左右错开。\",\n        \"width_tex\": r\"0.98\\textwidth\",\n    },\n```",
+      "stemMarkdown": "在 LaTeX 中图表通过浮动体自动定位，而 Word 稿需避免图表跨页截断段落。`manuscript_content.py` 在图 4（`fig3_synergy_network.png`）块上配置了哪一控制键，指示 Word 构建器微调块顺序：\n\n源码定位：`build/python/manuscript_content.py` 第 L500–L509 行\n\n```python\n    {\n        \"type\": \"figure\",\n        \"file\": \"fig3_synergy_network.png\",\n        【 ______ 】\n        \"caption\": \"协同网络及各类行动者的涉及范围\",\n        \"note\": \"注：a中内环为10类载体，中环为11所样本高校，外环为48家校外机构，黑色实心菱形为提供资金的机构，含政府部门与企业；粗黑实线为高校共办，虚线、深灰实线与浅灰点线分别为高校与器材类、设施类及通用类载体的联系，其余灰线为校外机构联系，N01至N10的名称见表5；b中横轴为牵头项目涉及该类行动者的样本高校数，共11所，纵轴为有与没有该类行动者的项目跨年开展占比之差，经费或设施指两者至少有其一的项目，横坐标相同且相互重叠的标记左右错开。\",\n        \"width_tex\": r\"0.98\\textwidth\",\n    },\n    {\"type\": \"subsection\", \"num\": \"4.2\", \"title\": \"跨法域主体的组织协同机制\"},\n    {\n```",
       "options": [
         {
           "key": "A",
@@ -32748,28 +32679,28 @@
       "answerKeys": [
         "D"
       ],
-      "answerMarkdown": "**正确答案：D**（`\"word_move\": 3,`）\n\n1. **源码解析**：通过 `word_move: 3` 让 `04_build_latex_and_word.py` 的 `word_order()` 在单栏 Word 中将图与对应解读段落紧邻排布，而不影响 LaTeX 浮动流。\n2. **源码位置跳回**：点击「位置跳回」打开 `manuscript_content.py`，自动滚动并高亮第 L507–L516 行查看完整上下文。",
+      "answerMarkdown": "**正确答案：D**（`\"word_move\": 3,`）\n\n1. **源码解析**：通过 `word_move: 3` 让 `04_build_latex_and_word.py` 的 `word_order()` 在单栏 Word 中将图与对应解读段落紧邻排布，而不影响 LaTeX 浮动流。\n2. **源码位置跳回**：点击「位置跳回」打开 `manuscript_content.py`，自动滚动并高亮第 L500–L509 行查看完整上下文。",
       "evidence": [],
       "jumpBack": {
         "kind": "code",
         "filePath": "build/python/manuscript_content.py",
         "fileTitle": "manuscript_content.py · 三稿同源正文信源与断言校验模块",
         "language": "python",
-        "startLine": 507,
-        "endLine": 516,
+        "startLine": 500,
+        "endLine": 509,
         "highlightLines": [
-          512
+          503
         ],
-        "label": "位置跳回 · manuscript_content.py L507–L516"
+        "label": "位置跳回 · manuscript_content.py L500–L509"
       },
       "codeJump": {
         "filePath": "build/python/manuscript_content.py",
         "fileTitle": "manuscript_content.py · 三稿同源正文信源与断言校验模块",
         "language": "python",
-        "startLine": 507,
-        "endLine": 516,
+        "startLine": 500,
+        "endLine": 509,
         "highlightLines": [
-          512
+          503
         ],
         "whyRelevant": "通过 `word_move: 3` 让 `04_build_latex_and_word.py` 的 `word_order()` 在单栏 Word 中将图与对应解读段落紧邻排布，而不影响 LaTeX 浮动流。"
       }
@@ -32782,9 +32713,9 @@
       "type": "挖空选择题",
       "title": "第 5 章优化路径沿用原稿正文架构",
       "moduleTag": "章节架构",
-      "sectionTag": "manuscript_content.py · L595–L605",
+      "sectionTag": "manuscript_content.py · L587–L596",
       "difficulty": "基础",
-      "stemMarkdown": "依据沿用原稿第 5 章框架并结合 11 校 46 项实证结果完成改写的要求，`manuscript_content.py` 注册的一级标题块为：\n\n源码定位：`build/python/manuscript_content.py` 第 L595–L605 行\n\n```python\n            \"上述结果基于46项同期公开资料的横向比较，载体分组与依托条件均为资料归纳所得，因果方向与外推效力尚待更大规模纵向样本检验。\"\n        ),\n    },\n\n    【 ______ 】,\n    {\n        \"type\": \"para\",\n        \"text\": (\n            \"从11所高校的46项项目及加权网络分析结果来看，传播实践虽然已形成技术展示、组织共办、外部支持与跨年续办等协同形式，但同时暴露出公开记录格式不一、人类行动者网络局域聚群并单点依赖P23、器材类与设施类载体割裂以及广东高校稳定资源依托偏少等结构短板。\"\n            \"直接回应上述定量诊断，高校科技传播网络的优化可围绕项目管理档案、多枢纽主体协同、跨校载体复用与分层评价展开，进一步完善项目化协同治理体系。\"\n        ),\n```",
+      "stemMarkdown": "依据沿用原稿第 5 章框架并结合 11 校 46 项实证结果完成改写的要求，`manuscript_content.py` 注册的一级标题块为：\n\n源码定位：`build/python/manuscript_content.py` 第 L587–L596 行\n\n```python\n        ),\n    },\n\n    【 ______ 】,\n    {\n        \"type\": \"para\",\n        \"text\": (\n            \"从11所高校的46项项目及加权网络分析结果来看，传播实践虽然已形成技术展示、组织共办、外部支持与跨年续办等协同形式，但同时暴露出公开记录格式不一、人类行动者网络局域聚群并单点依赖P23、器材类与设施类载体割裂以及广东高校稳定资源依托偏少等结构短板。\"\n            \"直接回应上述定量诊断，高校科技传播网络的优化可围绕项目管理档案、多枢纽主体协同、跨校载体复用与分层评价展开，进一步完善项目化协同治理体系。\"\n        ),\n```",
       "options": [
         {
           "key": "A",
@@ -32806,28 +32737,28 @@
       "answerKeys": [
         "B"
       ],
-      "answerMarkdown": "**正确答案：B**（`{\"type\": \"section\", \"num\": \"5\", \"title\": \"科技传播行动者网络的优化路径\"}`）\n\n1. **源码解析**：第 5 章沿用原稿制度协同、主体协同、资源与评价协同三小节结构，在 LaTeX、报告和 Word 中统一输出。\n2. **源码位置跳回**：点击「位置跳回」打开 `manuscript_content.py`，自动滚动并高亮第 L595–L605 行查看完整上下文。",
+      "answerMarkdown": "**正确答案：B**（`{\"type\": \"section\", \"num\": \"5\", \"title\": \"科技传播行动者网络的优化路径\"}`）\n\n1. **源码解析**：第 5 章沿用原稿制度协同、主体协同、资源与评价协同三小节结构，在 LaTeX、报告和 Word 中统一输出。\n2. **源码位置跳回**：点击「位置跳回」打开 `manuscript_content.py`，自动滚动并高亮第 L587–L596 行查看完整上下文。",
       "evidence": [],
       "jumpBack": {
         "kind": "code",
         "filePath": "build/python/manuscript_content.py",
         "fileTitle": "manuscript_content.py · 三稿同源正文信源与断言校验模块",
         "language": "python",
-        "startLine": 595,
-        "endLine": 605,
+        "startLine": 587,
+        "endLine": 596,
         "highlightLines": [
-          599
+          590
         ],
-        "label": "位置跳回 · manuscript_content.py L595–L605"
+        "label": "位置跳回 · manuscript_content.py L587–L596"
       },
       "codeJump": {
         "filePath": "build/python/manuscript_content.py",
         "fileTitle": "manuscript_content.py · 三稿同源正文信源与断言校验模块",
         "language": "python",
-        "startLine": 595,
-        "endLine": 605,
+        "startLine": 587,
+        "endLine": 596,
         "highlightLines": [
-          599
+          590
         ],
         "whyRelevant": "第 5 章沿用原稿制度协同、主体协同、资源与评价协同三小节结构，在 LaTeX、报告和 Word 中统一输出。"
       }
@@ -32842,7 +32773,7 @@
       "moduleTag": "文献信源",
       "sectionTag": "manuscript_refs_and_tables.py · L22–L84",
       "difficulty": "基础",
-      "stemMarkdown": "`manuscript_refs_and_tables.py` 中的 `REF_DB` 严格 1 对 1 映射 `reference/core/` 中的浏览器归档 PDF，新版引入的二部投影与多重比较校正方法文献键为：\n\n源码定位：`build/python/manuscript_refs_and_tables.py` 第 L22–L84 行\n\n```python\n        \"pdf\": \"core/01_李邱荔_粤港澳大湾区科普资源的共建共享实践探索_科技与金融_2024.pdf\",\n        \"evid_key\": \"ev_li2024\",\n    },\n    \"zheng2021\": {\n        \"bib\": \"郑念,王唯滢.建设高质量科普体系服务构建新发展格局——中国科协九大以来我国科普事业发展成就巡礼[J].科技导报,2021,39(10):25-33.\",\n        \"pdf\": \"core/19_郑念_王唯滢_建设高质量科普体系服务构建新发展格局_科技导报_2021.pdf\",\n        \"evid_key\": \"ev_zheng2021\",\n    },\n    \"xie2023\": {\n        \"bib\": \"谢起慧,李苏蕊,韩宇珊,等.如何提升高校教师的科普意愿：环境、资源、成本与满足感[J].科普研究,2023,18(01):60-69.\",\n        \"pdf\": \"core/18_谢起慧等_如何提升高校教师的科普意愿_科普研究_2023.pdf\",\n        \"evid_key\": \"ev_xie2023\",\n    },\n    \"qiu2024\": {\n        \"bib\": \"邱银忠,张娜,卢昱,等.“政产学研用”五位一体的科技馆大科普协同创新实践[J].广东科技,2024,33(04):90-93.\",\n        \"pdf\": \"core/02_邱银忠等_政产学研用五位一体科技馆大科普协同创新实践_广东科技_2024.pdf\",\n        \"evid_key\": \"ev_qiu2024\",\n    },\n    \"lu2022\": {\n        \"bib\": \"卢金贵,邱银忠,胡华,等.高质量展览创新助力现代科技馆体系建设——以广东科学中心展览研发创新实践为例[J].自然科学博物馆研究,2022,7(01):39-43+111.\",\n        \"pdf\": \"core/03_卢金贵等_高质量展览创新助力现代科技馆体系建设_自然科学博物馆研究_2022.pdf\",\n        \"evid_key\": \"ev_lu2022\",\n    },\n    \"zhangn2023\": {\n        \"bib\": \"张娜,邱银忠,宋晓阳,等.大科普生态系统构建模式与机制：广东科学中心创新实践视角[J].科技管理研究,2023,43(14):234-240.\",\n        \"pdf\": \"core/07_张娜等_大科普生态系统构建模式与机制_科技管理研究_2023.pdf\",\n        \"evid_key\": \"ev_zhangn2023\",\n    },\n    \"deng2016\": {\n        \"bib\": \"邓理峰,涂胜彬.青年学生的核电认知、态度及核电科普偏好——基于广州大学城的调查[J].科普研究,2016,11(01):69-74+81+99-100.\",\n        \"pdf\": \"core/08_邓理峰_涂胜彬_青年学生的核电认知态度及核电科普偏好_科普研究_2016.pdf\",\n        \"evid_key\": \"ev_deng2016\",\n    },\n    \"aka2025\": {\n        \"bib\": \"AKA K G. Actor-network theory-based applications in sustainability: a systematic literature review[J]. Cleaner Production Letters, 2025, 8: 100084.\",\n        \"pdf\": \"core/10_AKA_Actor_network_theory_sustainability_systematic_review_CPL_2025.pdf\",\n        \"evid_key\": \"ev_aka2025\",\n    },\n    \"callon1986\": {\n        \"bib\": \"CALLON M. The sociology of an actor-network: the case of the electric vehicle[M]//CALLON M, LAW J, RIP A. Mapping the Dynamics of Science and Technology. London: Macmillan Press, 1986: 19-34.\",\n        \"pdf\": \"core/14_CALLON_Sociology_of_an_actor_network_electric_vehicle_1986.pdf\",\n        \"evid_key\": \"ev_callon1986_ev\",\n    },\n    \"jiang2025\": {\n        \"bib\": \"江一帆,武前波,黄琴诗.行动者网络视角下乡村片区化发展及其空间生产机制——以杭州市小古城村为例[J].热带地理,2025,45(09):1591-1604.\",\n        \"pdf\": \"core/22_江一帆等_行动者网络视角下乡村片区化发展及其空间生产机制_热带地理_2025.pdf\",\n        \"evid_key\": \"ev_jiang2025\",\n    },\n    【 ______ 】: {\n        \"bib\": \"NEAL Z P. backbone: an R package to extract network backbones[J]. PLOS ONE, 2022, 17(5): e0269137.\",\n        \"pdf\": \"core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf\",\n        \"evid_key\": \"ev_neal2022\",\n    },\n    \"strona2014\": {\n        \"bib\": \"STRONA G, NAPPO D, BOCCACCI F, et al. A fast and unbiased procedure to randomize ecological binary matrices with fixed row and column totals[J]. Nature Communications, 2014, 5: 4114.\",\n        \"pdf\": \"core/16_STRONA_Fast_unbiased_procedure_randomize_binary_matrices_Nature_Communications_2014.pdf\",\n        \"evid_key\": \"ev_strona2014\",\n    },\n    \"latour1990\": {\n        \"bib\": \"LATOUR B. Technology is society made durable[J]. The Sociological Review, 1990, 38(S1): 103-131.\",\n        \"pdf\": \"core/15_LATOUR_Technology_is_society_made_durable_Sociological_Review_1990.pdf\",\n        \"evid_key\": \"ev_latour1990\",\n    },\n```",
+      "stemMarkdown": "`manuscript_refs_and_tables.py` 中的 `REF_DB` 严格 1 对 1 映射 `reference/core/` 中的浏览器归档 PDF，新版引入的二部投影与多重比较校正方法文献键为：\n\n源码定位：`build/python/manuscript_refs_and_tables.py` 第 L22–L84 行\n\n```python\n        \"pdf\": \"core/01_李邱荔_粤港澳大湾区科普资源的共建共享实践探索_科技与金融_2024.pdf\",\n        \"evid_key\": \"ev_li2024\",\n    },\n    \"zheng2021\": {\n        \"bib\": \"郑念,王唯滢.建设高质量科普体系服务构建新发展格局——中国科协九大以来我国科普事业发展成就巡礼[J].科技导报,2021,39(10):25-33.\",\n        \"pdf\": \"core/19_郑念_王唯滢_建设高质量科普体系服务构建新发展格局_科技导报_2021.pdf\",\n        \"evid_key\": \"ev_zheng2021\",\n    },\n    \"xie2023\": {\n        \"bib\": \"谢起慧,李苏蕊,韩宇珊,等.如何提升高校教师的科普意愿：环境、资源、成本与满足感[J].科普研究,2023,18(01):60-69.\",\n        \"pdf\": \"core/18_谢起慧等_如何提升高校教师的科普意愿_科普研究_2023.pdf\",\n        \"evid_key\": \"ev_xie2023\",\n    },\n    \"qiu2024\": {\n        \"bib\": \"邱银忠,张娜,卢昱,等.“政产学研用”五位一体的科技馆大科普协同创新实践[J].广东科技,2024,33(04):90-93.\",\n        \"pdf\": \"core/02_邱银忠等_政产学研用五位一体科技馆大科普协同创新实践_广东科技_2024.pdf\",\n        \"evid_key\": \"ev_qiu2024\",\n    },\n    \"lu2022\": {\n        \"bib\": \"卢金贵,邱银忠,胡华,等.高质量展览创新助力现代科技馆体系建设——以广东科学中心展览研发创新实践为例[J].自然科学博物馆研究,2022,7(01):39-43+111.\",\n        \"pdf\": \"core/03_卢金贵等_高质量展览创新助力现代科技馆体系建设_自然科学博物馆研究_2022.pdf\",\n        \"evid_key\": \"ev_lu2022\",\n    },\n    \"zhangn2023\": {\n        \"bib\": \"张娜,邱银忠,宋晓阳,等.大科普生态系统构建模式与机制：广东科学中心创新实践视角[J].科技管理研究,2023,43(14):234-240.\",\n        \"pdf\": \"core/07_张娜等_大科普生态系统构建模式与机制_科技管理研究_2023.pdf\",\n        \"evid_key\": \"ev_zhangn2023\",\n    },\n    \"deng2016\": {\n        \"bib\": \"邓理峰,涂胜彬.青年学生的核电认知、态度及核电科普偏好——基于广州大学城的调查[J].科普研究,2016,11(01):69-74+81+99-100.\",\n        \"pdf\": \"core/08_邓理峰_涂胜彬_青年学生的核电认知态度及核电科普偏好_科普研究_2016.pdf\",\n        \"evid_key\": \"ev_deng2016\",\n    },\n    \"aka2025\": {\n        \"bib\": \"AKA K G. Actor-network theory-based applications in sustainability: a systematic literature review[J]. Cleaner Production Letters, 2025, 8: 100084.\",\n        \"pdf\": \"core/10_AKA_Actor_network_theory_sustainability_systematic_review_CPL_2025.pdf\",\n        \"evid_key\": \"ev_aka2025\",\n    },\n    \"callon1986\": {\n        \"bib\": \"CALLON M. The sociology of an actor-network: the case of the electric vehicle[M]//CALLON M, LAW J, RIP A. Mapping the Dynamics of Science and Technology. London: Macmillan Press, 1986: 19-34.\",\n        \"pdf\": \"core/14_CALLON_Sociology_of_an_actor_network_electric_vehicle_1986.pdf\",\n        \"evid_key\": \"ev_callon1986_ev\",\n    },\n    \"jiang2025\": {\n        \"bib\": \"江一帆,武前波,黄琴诗.行动者网络视角下乡村片区化发展及其空间生产机制——以杭州市小古城村为例[J].热带地理,2025,45(09):1591-1604.\",\n        \"pdf\": \"core/22_江一帆等_行动者网络视角下乡村片区化发展及其空间生产机制_热带地理_2025.pdf\",\n        \"evid_key\": \"ev_jiang2025\",\n    },\n    【 ______ 】: {\n        \"bib\": \"NEAL Z P. backbone: an R package to extract network backbones[J]. PLOS ONE, 2022, 17(5): e0269137.\",\n        \"pdf\": \"core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf\",\n        \"evid_key\": \"ev_neal2022_density\",\n    },\n    \"strona2014\": {\n        \"bib\": \"STRONA G, NAPPO D, BOCCACCI F, et al. A fast and unbiased procedure to randomize ecological binary matrices with fixed row and column totals[J]. Nature Communications, 2014, 5: 4114.\",\n        \"pdf\": \"core/16_STRONA_Fast_unbiased_procedure_randomize_binary_matrices_Nature_Communications_2014.pdf\",\n        \"evid_key\": \"ev_strona2014\",\n    },\n    \"latour1990\": {\n        \"bib\": \"LATOUR B. Technology is society made durable[J]. The Sociological Review, 1990, 38(S1): 103-131.\",\n        \"pdf\": \"core/15_LATOUR_Technology_is_society_made_durable_Sociological_Review_1990.pdf\",\n        \"evid_key\": \"ev_latour1990\",\n    },\n```",
       "options": [
         {
           "key": "A",
@@ -33020,7 +32951,7 @@
       "moduleTag": "引文排版",
       "sectionTag": "04_build_latex_and_word.py · L54–L66",
       "difficulty": "基础",
-      "stemMarkdown": "为符合中文期刊连续引用自动合并为 `[1-3]`、相邻两篇保持 `[1,2]` 的规范，`format_num_ranges()` 在连续区间结束时判断起止跨度，空缺处的条件表达式为：\n\n源码定位：`build/python/04_build_latex_and_word.py` 第 L54–L66 行\n\n```python\n            start = prev = n\n    ranges.append(【 ______ 】)\n    return \"[\" + \",\".join(ranges) + \"]\"\n\ndef run_quality_audits(metadata, blocks, tables, cite_order, strict=False):\n    prose_items = [\n        (\"title_cn\", metadata[\"title_cn\"]),\n        (\"abstract_cn\", metadata[\"abstract_cn\"]),\n    ]\n    for idx, b in enumerate(blocks):\n        if b[\"type\"] == \"para\":\n            prose_items.append((f\"para#{idx}\", b[\"text\"]))\n        elif b[\"type\"] in (\"section\", \"subsection\", \"appendix_heading\"):\n```",
+      "stemMarkdown": "为符合中文期刊连续引用自动合并为 `[1-3]`、相邻两篇保持 `[1,2]` 的规范，`format_num_ranges()` 在连续区间结束时判断起止跨度，空缺处的条件表达式为：\n\n源码定位：`build/python/04_build_latex_and_word.py` 第 L54–L66 行\n\n```python\n\ndef format_num_ranges(nums):\n    nums = sorted(set(nums))\n    ranges = []\n    start = prev = nums[0]\n    for n in nums[1:]:\n        if n == prev + 1:\n            prev = n\n        else:\n            ranges.append(【 ______ 】)\n            start = prev = n\n    ranges.append(f\"{start}-{prev}\" if prev - start >= 2 else (f\"{start},{prev}\" if prev == start + 1 else f\"{start}\"))\n    return \"[\" + \",\".join(ranges) + \"]\"\n```",
       "options": [
         {
           "key": "A",
@@ -33078,7 +33009,7 @@
       "moduleTag": "质量守门源码",
       "sectionTag": "04_build_latex_and_word.py · L79–L93",
       "difficulty": "核心",
-      "stemMarkdown": "脚本在生成 LaTeX 与 Word 前扫描全部标题、摘要、正文与图表注，利用两条正则表达式自动排查禁止标点与禁用表述（含不规范的“人—物”连字符写法），空缺处的正则 `defensive_re` 为：\n\n源码定位：`build/python/04_build_latex_and_word.py` 第 L79–L93 行\n\n```python\n    forbidden_punct_re = re.compile(r\"[()（）【】]\")\n    defensive_re = 【 ______ 】\n    punct_hits = []\n    defensive_hits = []\n    for loc, txt in prose_items:\n        txt_no_cite = HL_RE.sub(r\"\\1\", CITE_RE.sub(\"\", txt))\n        txt_no_en_paren = english_term_paren_re.sub(\"\", txt_no_cite)\n        m_p = forbidden_punct_re.findall(txt_no_en_paren)\n        if m_p:\n            punct_hits.append((loc, m_p, txt_no_cite[:90]))\n        m_d = defensive_re.findall(txt_no_cite)\n        if m_d:\n            defensive_hits.append((loc, m_d, txt_no_cite[:90]))\n\n    strip_re = re.compile(r\"\\[@[^\\]]+\\]|\\[\\[HL:|\\]\\]|\\s+\")\n```",
+      "stemMarkdown": "脚本在生成 LaTeX 与 Word 前扫描全部标题、摘要、正文与图表注，利用两条正则表达式自动排查禁止标点与禁用表述（含不规范的“人—物”连字符写法），空缺处的正则 `defensive_re` 为：\n\n源码定位：`build/python/04_build_latex_and_word.py` 第 L79–L93 行\n\n```python\n            prose_items.append((f\"fig_cap#{idx}\", b[\"caption\"]))\n            if b.get(\"note\"):\n                prose_items.append((f\"fig_note#{idx}\", b[\"note\"]))\n\n    for tk, tbl in tables.items():\n        prose_items.append((f\"tab_{tk}_title\", tbl[\"title\"]))\n        if tbl.get(\"note\"):\n            prose_items.append((f\"tab_{tk}_note\", tbl[\"note\"]))\n\n    english_term_paren_re = re.compile(r\"[（(][A-Za-z0-9\\s\\-–—,/·，;:.]+[）)]\")\n    forbidden_punct_re = re.compile(r\"[()（）【】]\")\n    defensive_re = 【 ______ 】\n    punct_hits = []\n    defensive_hits = []\n    for loc, txt in prose_items:\n```",
       "options": [
         {
           "key": "A",
@@ -33134,9 +33065,9 @@
       "type": "挖空选择题",
       "title": "LaTeX 转义与统计量斜体 p 自动排版规则",
       "moduleTag": "LaTeX 排版",
-      "sectionTag": "04_build_latex_and_word.py · L138–L148",
+      "sectionTag": "04_build_latex_and_word.py · L145–L155",
       "difficulty": "基础",
-      "stemMarkdown": "`tex_escape()` 在转义特殊字符与数学符号后，使用预编译正则 `P_RE` 将正文中的统计量 `p` 自动转换为规范斜体，空缺处的替换语句为：\n\n源码定位：`build/python/04_build_latex_and_word.py` 第 L138–L148 行\n\n```python\n    s = s.replace(\"×\", r\"$\\times$\")\n    s = 【 ______ 】\n    return s\n\ndef _render_cites_tex(text, sup_cite=True):\n    parts = []\n    pos = 0\n    for m in CITE_RE.finditer(text):\n        seg = text[pos:m.start()]\n        if seg:\n            parts.append(tex_escape(seg))\n```",
+      "stemMarkdown": "`tex_escape()` 在转义特殊字符与数学符号后，使用预编译正则 `P_RE` 将正文中的统计量 `p` 自动转换为规范斜体，空缺处的替换语句为：\n\n源码定位：`build/python/04_build_latex_and_word.py` 第 L145–L155 行\n\n```python\n    s = s.replace(\"φ\", r\"$\\varphi$\")\n    s = s.replace(\"≥\", r\"$\\ge$\")\n    s = s.replace(\"≤\", r\"$\\le$\")\n    s = s.replace(\"×\", r\"$\\times$\")\n    s = 【 ______ 】\n    return s\n\ndef _render_cites_tex(text, sup_cite=True):\n    parts = []\n    pos = 0\n    for m in CITE_RE.finditer(text):\n```",
       "options": [
         {
           "key": "A",
@@ -33158,28 +33089,28 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**正确答案：A**（`P_RE.sub(r\"\\\\textit{p}\", s)`）\n\n1. **源码解析**：使用前瞻后顾正则 `(?<![A-Za-z\\\\])p(?=[=<值])` 只匹配独立统计量 p，不会误伤英文单词或 LaTeX 命令中的字母 p。\n2. **源码位置跳回**：点击「位置跳回」打开 `04_build_latex_and_word.py`，自动滚动并高亮第 L138–L148 行查看完整上下文。",
+      "answerMarkdown": "**正确答案：A**（`P_RE.sub(r\"\\\\textit{p}\", s)`）\n\n1. **源码解析**：使用前瞻后顾正则 `(?<![A-Za-z\\\\])p(?=[=<值])` 只匹配独立统计量 p，不会误伤英文单词或 LaTeX 命令中的字母 p。\n2. **源码位置跳回**：点击「位置跳回」打开 `04_build_latex_and_word.py`，自动滚动并高亮第 L145–L155 行查看完整上下文。",
       "evidence": [],
       "jumpBack": {
         "kind": "code",
         "filePath": "build/python/04_build_latex_and_word.py",
         "fileTitle": "04_build_latex_and_word.py · 期刊 LaTeX 与 Word 双稿同源构建脚本",
         "language": "python",
-        "startLine": 138,
-        "endLine": 148,
+        "startLine": 145,
+        "endLine": 155,
         "highlightLines": [
-          139
+          149
         ],
-        "label": "位置跳回 · 04_build_latex_and_word.py L138–L148"
+        "label": "位置跳回 · 04_build_latex_and_word.py L145–L155"
       },
       "codeJump": {
         "filePath": "build/python/04_build_latex_and_word.py",
         "fileTitle": "04_build_latex_and_word.py · 期刊 LaTeX 与 Word 双稿同源构建脚本",
         "language": "python",
-        "startLine": 138,
-        "endLine": 148,
+        "startLine": 145,
+        "endLine": 155,
         "highlightLines": [
-          139
+          149
         ],
         "whyRelevant": "使用前瞻后顾正则 `(?<![A-Za-z\\\\])p(?=[=<值])` 只匹配独立统计量 p，不会误伤英文单词或 LaTeX 命令中的字母 p。"
       }
@@ -33194,7 +33125,7 @@
       "moduleTag": "附表排版",
       "sectionTag": "04_build_latex_and_word.py · L241–L254",
       "difficulty": "基础",
-      "stemMarkdown": "在沿用原稿 A4 单栏 3.17 cm 左右页边距的排版下，可用版心宽度为 14.66 cm，扣除 7 列间隔后 `make_tex_appendix_longtable()` 按比例分配列宽，空缺处的纯列宽预算表达式为：\n\n源码定位：`build/python/04_build_latex_and_word.py` 第 L241–L254 行\n\n```python\n\n    【 ______ 】\n    col_specs = []\n    for wcm, al in zip(widths_cm, tbl[\"aligns\"]):\n        align_cmd = r\"\\centering\\arraybackslash\" if al == \"c\" else r\"\\raggedright\\arraybackslash\"\n        col_specs.append(f\">{{\\\\arraybackslash{align_cmd}}}p{{{wcm:.2f}cm}}\")\n    spec = \"@{}\" + \"\".join(col_specs) + \"@{}\"\n\n    hdr_line = \" & \".join(f\"\\\\textbf{{{tex_escape(h)}}}\" for h in tbl[\"headers\"]) + r\" \\\\\"\n    lines = [\n        r\"{\\fontsize{7.8pt}{9.8pt}\\selectfont\",\n        r\"\\setlength{\\tabcolsep}{2.2pt}\",\n        r\"\\renewcommand{\\arraystretch}{1.02}\",\n        r\"\\setlength{\\LTpre}{4pt}\\setlength{\\LTpost}{4pt}\",\n```",
+      "stemMarkdown": "在沿用原稿 A4 单栏 3.17 cm 左右页边距的排版下，可用版心宽度为 14.66 cm，扣除 7 列间隔后 `make_tex_appendix_longtable()` 按比例分配列宽，空缺处的纯列宽预算表达式为：\n\n源码定位：`build/python/04_build_latex_and_word.py` 第 L241–L254 行\n\n```python\n        note_str = tbl[\"note\"]\n        if note_str.startswith(\"注：\"):\n            lines.append(f\"\\\\origtabnote{{\\\\textbf{{注：}}{tex_escape(note_str[2:])}}}\")\n        else:\n            lines.append(f\"\\\\origtabnote{{{tex_escape(note_str)}}}\")\n    lines.append(r\"\\end{table}\")\n    return \"\\n\".join(lines)\n\ndef make_tex_appendix_longtable(tbl):\n    ncols = len(tbl[\"headers\"])\n\n    【 ______ 】\n    col_specs = []\n    for wcm, al in zip(widths_cm, tbl[\"aligns\"]):\n```",
       "options": [
         {
           "key": "A",
@@ -33310,7 +33241,7 @@
       "moduleTag": "分节映射",
       "sectionTag": "05_build_highlighted_report.py · L193–L215",
       "difficulty": "核心",
-      "stemMarkdown": "同一篇原典在引言、方法与第 3–4 节支撑不同术语与论点（如 `neal2022` 同时支撑二部投影、高网络密度、连通分支与多重比较校正）。`05_build_highlighted_report.py` 定义了 `resolve_evid_key()` 按段落语境自动分流对应的高亮截图，空缺处当段落出现“高网络密度”或“高密度”时返回哪张截图键：\n\n源码定位：`build/python/05_build_highlighted_report.py` 第 L193–L215 行\n\n```python\n            return \"ev_aka2025_tr\"\n        return \"ev_aka2025\"\n    if key == \"callon1986\":\n        if any(w in raw_para_text for w in (\"界定与分配行动者角色\", \"把分散的行动者征召\", \"将分散行动者征召\")):\n            return \"ev_callon1986_tr\"\n        return \"ev_callon1986_ev\"\n    if key == \"neal2022\":\n        if \"高网络密度\" in raw_para_text or \"高密度\" in raw_para_text or \"网络密度（network density）\" in raw_para_text:\n            【 ______ 】\n        if \"最大连通子图\" in raw_para_text or \"连通分支\" in raw_para_text:\n            return \"ev_neal2022_comp\"\n        if \"多重比较\" in raw_para_text or \"校正后\" in raw_para_text:\n            return \"ev_neal2022_mtc\"\n        return \"ev_neal2022\"\n    if key == \"strona2014\":\n        if \"Curveball\" in raw_para_text:\n            return \"ev_strona2014\"\n        return \"ev_strona2014_mod\"\n    if key == \"latora2001\":\n        if \"最短路径距离倒数的均值\" in raw_para_text:\n            return \"ev_latora2001_formula\"\n        return \"ev_latora2001\"\n    if key == \"blondel2008\":\n```",
+      "stemMarkdown": "同一篇原典在引言、方法与第 3–4 节支撑不同术语与论点（如 `neal2022` 同时支撑二部投影、高网络密度、连通分支与多重比较校正）。`05_build_highlighted_report.py` 定义了 `resolve_evid_key()` 按段落语境自动分流对应的高亮截图，空缺处当段落出现“高网络密度”或“高密度”时返回哪张截图键：\n\n源码定位：`build/python/05_build_highlighted_report.py` 第 L193–L215 行\n\n```python\n            return \"ev_aka2025_tr\"\n        return \"ev_aka2025\"\n    if key == \"callon1986\":\n        if any(w in raw_para_text for w in (\"界定与分配行动者角色\", \"把分散的行动者征召\", \"将分散行动者征召\")):\n            return \"ev_callon1986_tr\"\n        return \"ev_callon1986_ev\"\n    if key == \"neal2022\":\n        if \"高网络密度\" in raw_para_text or \"高密度\" in raw_para_text or \"网络密度（network density）\" in raw_para_text:\n            【 ______ 】\n        if \"最大连通子图\" in raw_para_text or \"连通分支\" in raw_para_text:\n            return \"ev_neal2022_comp\"\n        if \"多重比较\" in raw_para_text or \"校正后\" in raw_para_text:\n            return \"ev_neal2022_mtc\"\n        return \"ev_neal2022_density\"\n    if key == \"strona2014\":\n        if \"Curveball\" in raw_para_text:\n            return \"ev_strona2014\"\n        return \"ev_strona2014_mod\"\n    if key == \"latora2001\":\n        if \"最短路径距离倒数的均值\" in raw_para_text:\n            return \"ev_latora2001_formula\"\n        return \"ev_latora2001\"\n    if key == \"blondel2008\":\n```",
       "options": [
         {
           "key": "A",
@@ -33366,9 +33297,9 @@
       "type": "挖空选择题",
       "title": "多模式高亮裁切规范 `EVIDENCE_SPEC` 对文字层与纯扫描 PDF 的统一支持",
       "moduleTag": "高亮裁切源码",
-      "sectionTag": "05a_crop_evidence_and_terms.py · L477–L492",
+      "sectionTag": "05a_crop_evidence_and_terms.py · L468–L485",
       "difficulty": "核心",
-      "stemMarkdown": "`05a_crop_evidence_and_terms.py` 的 `EVIDENCE_SPEC` 对数字文字层 PDF 采用起止短语精确匹配，对无文字层扫描件按页面比例指定 `scan_page + rows`。空缺处采用 `scan_page + rows` 的经典文献截图键为：\n\n源码定位：`build/python/05a_crop_evidence_and_terms.py` 第 L477–L492 行\n\n```python\n            \"page\": 2,\n            \"clip\": (0.060, 0.056, 0.504, 0.278),\n            \"spans\": [\n                ((0.06, 0.125, 0.50, 0.205), \"Species co-occurrence\", \"studies\", 0, 0, 5.2),\n                ((0.06, 0.205, 0.50, 0.280), \"Thus, comparing the\", \"alone\", 0, 0, 5.2),\n            ],\n        },\n    ),\n\n    (\n        【 ______ 】,\n        \"core/15_LATOUR_Technology_is_society_made_durable_Sociological_Review_1990.pdf\",\n        {\n            \"scan_page\": 1,\n            \"clip\": (0.055, 0.478, 0.430, 0.898),\n            \"rows\": [\n```",
+      "stemMarkdown": "`05a_crop_evidence_and_terms.py` 的 `EVIDENCE_SPEC` 对数字文字层 PDF 采用起止短语精确匹配，对无文字层扫描件按页面比例指定 `scan_page + rows`。空缺处采用 `scan_page + rows` 的经典文献截图键为：\n\n源码定位：`build/python/05a_crop_evidence_and_terms.py` 第 L468–L485 行\n\n```python\n                ((0.06, 0.125, 0.50, 0.205), \"Species co-occurrence\", \"studies\", 0, 0, 5.2),\n                ((0.06, 0.205, 0.50, 0.280), \"Thus, comparing the\", \"alone\", 0, 0, 5.2),\n            ],\n        },\n    ),\n\n    (\n        【 ______ 】,\n        \"core/15_LATOUR_Technology_is_society_made_durable_Sociological_Review_1990.pdf\",\n        {\n            \"scan_page\": 1,\n            \"clip\": (0.055, 0.478, 0.430, 0.898),\n            \"rows\": [\n                (0.2610, 0.4135, 0.5295, 0.5462),\n                (0.0635, 0.4135, 0.5502, 0.5660),\n                (0.0635, 0.4135, 0.5702, 0.5860),\n                (0.0635, 0.4135, 0.5898, 0.6068),\n                (0.0635, 0.3722, 0.6105, 0.6290),\n```",
       "options": [
         {
           "key": "A",
@@ -33390,28 +33321,28 @@
       "answerKeys": [
         "C"
       ],
-      "answerMarkdown": "**正确答案：C**（`\"ev_latour1990\"`）\n\n1. **源码解析**：`ev_callon1986_ev`、`ev_callon1986_tr` 与 `ev_latour1990` 均为扫描件，通过逐行像素标定精确绘出多行黄色高亮带。\n2. **源码位置跳回**：点击「位置跳回」打开 `05a_crop_evidence_and_terms.py`，自动滚动并高亮第 L477–L492 行查看完整上下文。",
+      "answerMarkdown": "**正确答案：C**（`\"ev_latour1990\"`）\n\n1. **源码解析**：`ev_callon1986_ev`、`ev_callon1986_tr` 与 `ev_latour1990` 均为扫描件，通过逐行像素标定精确绘出多行黄色高亮带。\n2. **源码位置跳回**：点击「位置跳回」打开 `05a_crop_evidence_and_terms.py`，自动滚动并高亮第 L468–L485 行查看完整上下文。",
       "evidence": [],
       "jumpBack": {
         "kind": "code",
         "filePath": "build/python/05a_crop_evidence_and_terms.py",
         "fileTitle": "05a_crop_evidence_and_terms.py · 本地文献原文黄色高亮裁切引擎",
         "language": "python",
-        "startLine": 477,
-        "endLine": 492,
+        "startLine": 468,
+        "endLine": 485,
         "highlightLines": [
-          480
+          475
         ],
-        "label": "位置跳回 · 05a_crop_evidence_and_terms.py L477–L492"
+        "label": "位置跳回 · 05a_crop_evidence_and_terms.py L468–L485"
       },
       "codeJump": {
         "filePath": "build/python/05a_crop_evidence_and_terms.py",
         "fileTitle": "05a_crop_evidence_and_terms.py · 本地文献原文黄色高亮裁切引擎",
         "language": "python",
-        "startLine": 477,
-        "endLine": 492,
+        "startLine": 468,
+        "endLine": 485,
         "highlightLines": [
-          480
+          475
         ],
         "whyRelevant": "`ev_callon1986_ev`、`ev_callon1986_tr` 与 `ev_latour1990` 均为扫描件，通过逐行像素标定精确绘出多行黄色高亮带。"
       }
