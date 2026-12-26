@@ -206,9 +206,15 @@ def make_tex_table(tbl, label_key, rows_override=None, title_override=None, show
     spec = "@{}" + "".join(col_specs) + "@{}"
 
     tbl_num = tbl["id"].replace("表", "").replace("附", "").strip()
-    if ncols >= 9:
+    if label_key == "T_CARRIER_MAT":
+        fsize, tsep = r"\fontsize{7.8pt}{9.8pt}\selectfont", "1.8pt"
+    elif label_key == "T_CASE":
+        fsize, tsep = r"\fontsize{7.4pt}{9.5pt}\selectfont", "2.5pt"
+    elif label_key in ("T_KEYSTONE", "T_ANCHOR"):
+        fsize, tsep = r"\fontsize{8.2pt}{10.4pt}\selectfont", "2.0pt"
+    elif ncols >= 9:
         fsize, tsep = r"\fontsize{8.0pt}{10.0pt}\selectfont", "2.6pt"
-    elif label_key == "T4":
+    elif label_key in ("T4", "T_ROLE"):
         fsize, tsep = r"\fontsize{8.5pt}{10.8pt}\selectfont", "2.2pt"
     else:
         fsize, tsep = r"\fontsize{9.0pt}{11.5pt}\selectfont", "3.0pt"
@@ -226,13 +232,19 @@ def make_tex_table(tbl, label_key, rows_override=None, title_override=None, show
         " & ".join(f"\\textbf{{{tex_escape(h)}}}" for h in tbl["headers"]) + r" \\",
         r"\midrule",
     ]
+    midrules_after = set(tbl.get("midrules_after", []))
+    bold_rows = set(tbl.get("bold_rows", []))
     for ri, row in enumerate(rows):
-        is_total = (label_key in ("T2", "T9") and ri == len(rows) - 1)
+        is_total = (label_key == "T2" and ri == len(rows) - 1)
         if is_total:
             lines.append(r"\midrule")
             lines.append(" & ".join(f"\\textbf{{{tex_escape(c)}}}" for c in row) + r" \\")
+        elif ri in bold_rows:
+            lines.append(" & ".join(f"\\textbf{{{tex_escape(c)}}}" for c in row) + r" \\")
         else:
             lines.append(" & ".join(tex_escape(c) for c in row) + r" \\")
+        if ri in midrules_after:
+            lines.append(r"\midrule")
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabularx}")
     if show_note and tbl.get("note"):
@@ -305,9 +317,86 @@ def build_latex(metadata, blocks, tables, cite_order):
         r"\xeCJKsetup{AllowBreakBetweenPuncts=false}",
         r"\usepackage{amsmath,amssymb}",
         r"\usepackage{xcolor}",
-        r"\usepackage{xeCJKfntef}",
+        r"\usepackage{zref-savepos,zref-abspage}",
+        r"\usepackage{tikz}",
         r"\definecolor{hlY}{HTML}{FFF3A1}",
-        r"\newcommand{\hlmod}[1]{\CJKunderline[thickness=1.15em,depth=-0.22em,format=\color{hlY}]{\color{black}#1}}",
+        r"\newcounter{hlcnt}",
+        r"\makeatletter",
+        r"\gdef\hl@queue{}",
+        r"\newcommand{\hlmod}[1]{%",
+        r"  \stepcounter{hlcnt}%",
+        r"  \edef\hl@id{\thehlcnt}%",
+        r"  \leavevmode\zsavepos{hlS-\hl@id}\zref@labelbyprops{hlP-\hl@id}{abspage}%",
+        r"  #1%",
+        r"  \zsavepos{hlE-\hl@id}\zref@labelbyprops{hlQ-\hl@id}{abspage}%",
+        r"  \edef\hl@do{\noexpand\hl@register{\hl@id}}%",
+        r"  \hl@do",
+        r"}",
+        r"\newcommand{\hl@register}[1]{%",
+        r"  \zref@ifrefundefined{hlS-#1}{}{% ",
+        r"    \zref@ifrefundefined{hlE-#1}{}{% ",
+        r"      \edef\hl@item{\noexpand\hl@draw%",
+        r"        {\zref@extractdefault{hlP-#1}{abspage}{0}}%",
+        r"        {\zref@extractdefault{hlQ-#1}{abspage}{0}}%",
+        r"        {\zposx{hlS-#1}}{\zposy{hlS-#1}}%",
+        r"        {\zposx{hlE-#1}}{\zposy{hlE-#1}}%",
+        r"        {\the\dimexpr\baselineskip\relax}%",
+        r"        {\the\dimexpr 3.17cm\relax}%",
+        r"        {\the\dimexpr \paperwidth-3.17cm\relax}%",
+        r"        {\the\dimexpr \paperheight-2.54cm-0.95em\relax}%",
+        r"        {\the\dimexpr 2.54cm+0.25em\relax}}%",
+        r"      \xdef\hl@queue{\unexpanded\expandafter{\hl@queue}\unexpanded\expandafter{\hl@item}}%",
+        r"    }%",
+        r"  }%",
+        r"}",
+        r"\newcommand{\hl@box}[4]{\fill[hlY] (#1, #2) rectangle (#3, #4);}",
+        r"\newcommand{\hl@draw}[9]{%",
+        r"  \def\hl@dpS{#1}\def\hl@dpE{#2}\def\hl@dxS{#3sp}\def\hl@dyS{#4sp}\def\hl@dxE{#5sp}\def\hl@dyE{#6sp}\def\hl@dls{#7}\def\hl@dxL{#8}\def\hl@dxR{#9}%",
+        r"  \hl@draw@cont",
+        r"}",
+        r"\newcommand{\hl@draw@cont}[2]{%",
+        r"  \def\hl@dyT{#1}\def\hl@dyB{#2}%",
+        r"  \edef\hl@cur{\the\value{abspage}}%",
+        r"  \ifnum\hl@dpS=\hl@cur\relax",
+        r"    \ifnum\hl@dpE=\hl@cur\relax",
+        r"      \ifdim\dimexpr\hl@dyS-\hl@dyE\relax<4pt",
+        r"        \hl@box{\hl@dxS}{\dimexpr\hl@dyS-0.20em}{\hl@dxE}{\dimexpr\hl@dyS+0.92em}%",
+        r"      \else",
+        r"        \hl@box{\hl@dxS}{\dimexpr\hl@dyS-0.20em}{\hl@dxR}{\dimexpr\hl@dyS+0.92em}%",
+        r"        \edef\hl@yc{\the\dimexpr\hl@dyS-\hl@dls\relax}%",
+        r"        \@whiledim\dimexpr\hl@yc-\hl@dyE\relax>4pt\do{%",
+        r"          \hl@box{\hl@dxL}{\dimexpr\hl@yc-0.20em}{\hl@dxR}{\dimexpr\hl@yc+0.92em}%",
+        r"          \edef\hl@yc{\the\dimexpr\hl@yc-\hl@dls\relax}%",
+        r"        }%",
+        r"        \hl@box{\hl@dxL}{\dimexpr\hl@dyE-0.20em}{\hl@dxE}{\dimexpr\hl@dyE+0.92em}%",
+        r"      \fi",
+        r"    \else",
+        r"      \hl@box{\hl@dxS}{\dimexpr\hl@dyS-0.20em}{\hl@dxR}{\dimexpr\hl@dyS+0.92em}%",
+        r"      \edef\hl@yc{\the\dimexpr\hl@dyS-\hl@dls\relax}%",
+        r"      \@whiledim\dimexpr\hl@yc\relax>\dimexpr\hl@dyB-4pt\relax\do{%",
+        r"        \hl@box{\hl@dxL}{\dimexpr\hl@yc-0.20em}{\hl@dxR}{\dimexpr\hl@yc+0.92em}%",
+        r"        \edef\hl@yc{\the\dimexpr\hl@yc-\hl@dls\relax}%",
+        r"      }%",
+        r"    \fi",
+        r"  \else",
+        r"    \ifnum\hl@dpE=\hl@cur\relax",
+        r"      \edef\hl@yc{\the\dimexpr\hl@dyE+\hl@dls\relax}%",
+        r"      \@whiledim\dimexpr\hl@yc\relax<\dimexpr\hl@dyT+4pt\relax\do{%",
+        r"        \hl@box{\hl@dxL}{\dimexpr\hl@yc-0.20em}{\hl@dxR}{\dimexpr\hl@yc+0.92em}%",
+        r"        \edef\hl@yc{\the\dimexpr\hl@yc+\hl@dls\relax}%",
+        r"      }%",
+        r"      \hl@box{\hl@dxL}{\dimexpr\hl@dyE-0.20em}{\hl@dxE}{\dimexpr\hl@dyE+0.92em}%",
+        r"    \fi",
+        r"  \fi",
+        r"}",
+        r"\AddToHook{shipout/background}{%",
+        r"  \put(0,-\paperheight){%",
+        r"    \begin{tikzpicture}[overlay, x=1pt, y=1pt]",
+        r"      \hl@queue",
+        r"    \end{tikzpicture}%",
+        r"  }%",
+        r"}",
+        r"\makeatother",
         r"\usepackage{graphicx,booktabs,array,tabularx,longtable,caption,float,placeins}",
         r"\usepackage{cite}",
         r"\renewcommand{\citedash}{--}",
@@ -580,7 +669,8 @@ def add_three_line_table(doc, tbl, total_width_cm=14.66):
     tblPr.append(parse_xml(f'<w:tblLayout {nsdecls("w")} w:type="fixed"/>'))
 
     col_widths_cm = [round(total_width_cm * w, 3) for w in tbl["widths"]]
-    font_sz = 8.0 if ncols >= 9 else 9.0
+    font_sz = 7.5 if ncols >= 12 else (8.0 if ncols >= 9 else 8.5 if ncols >= 6 else 9.0)
+    cell_lr = 24 if ncols >= 12 else 45
 
     hdr_row = wtbl.rows[0]
     trPr = hdr_row._tr.get_or_add_trPr()
@@ -591,7 +681,7 @@ def add_three_line_table(doc, tbl, total_width_cm=14.66):
         cell.width = Cm(col_widths_cm[ci])
         cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         set_cell_borders(cell, top=("single", 9), bottom=("single", 6))
-        set_cell_margins(cell, top=55, bottom=55, left=45, right=45)
+        set_cell_margins(cell, top=55, bottom=55, left=cell_lr, right=cell_lr)
         p = cell.paragraphs[0]
         enable_cjk_kinsoku(p)
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER if tbl["aligns"][ci] == "c" else WD_ALIGN_PARAGRAPH.LEFT
@@ -601,22 +691,25 @@ def add_three_line_table(doc, tbl, total_width_cm=14.66):
         p.paragraph_format.keep_with_next = True
         set_run_font(p.add_run(htext), "宋体", "Times New Roman", size_pt=font_sz, bold=True)
 
-    has_total = tbl["id"] in ("表 2", "表 9")
-    keep_whole = (len(tbl["rows"]) <= 7)
+    has_total = (tbl["id"] == "表 2")
+    midrules_after = set(tbl.get("midrules_after", []))
+    bold_rows = set(tbl.get("bold_rows", []))
+    keep_whole = (len(tbl["rows"]) <= 10)
     for ri, rdata in enumerate(tbl["rows"]):
         row = wtbl.rows[ri + 1]
         rPr = row._tr.get_or_add_trPr()
         rPr.append(OxmlElement("w:cantSplit"))
         is_last = (ri == len(tbl["rows"]) - 1)
         is_tot_row = (has_total and is_last)
+        is_bold_row = is_tot_row or (ri in bold_rows)
         for ci, val in enumerate(rdata):
             cell = row.cells[ci]
             cell.width = Cm(col_widths_cm[ci])
             cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
             top_b = ("single", 6) if is_tot_row else None
-            bot_b = ("single", 9) if is_last else None
+            bot_b = ("single", 9) if is_last else (("single", 5) if ri in midrules_after else None)
             set_cell_borders(cell, top=top_b, bottom=bot_b)
-            set_cell_margins(cell, top=34, bottom=34, left=45, right=45)
+            set_cell_margins(cell, top=34, bottom=34, left=cell_lr, right=cell_lr)
             p = cell.paragraphs[0]
             enable_cjk_kinsoku(p)
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER if tbl["aligns"][ci] == "c" else WD_ALIGN_PARAGRAPH.LEFT
@@ -625,7 +718,7 @@ def add_three_line_table(doc, tbl, total_width_cm=14.66):
             p.paragraph_format.space_after = Pt(0)
             if keep_whole or is_last:
                 p.paragraph_format.keep_with_next = True
-            set_run_font(p.add_run(str(val)), "宋体", "Times New Roman", size_pt=font_sz, bold=is_tot_row)
+            set_run_font(p.add_run(str(val)), "宋体", "Times New Roman", size_pt=font_sz, bold=is_bold_row)
 
     if tbl.get("note"):
         pn = doc.add_paragraph()
