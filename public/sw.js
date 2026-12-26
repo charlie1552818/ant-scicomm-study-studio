@@ -1,6 +1,6 @@
 /* Service Worker for ANT SciComm Study Studio (PWA Offline Support) */
-const SHELL_CACHE = 'ant-scicomm-shell-v7';
-const RUNTIME_CACHE = 'ant-scicomm-runtime-v7';
+const SHELL_CACHE = 'ant-scicomm-shell-v8';
+const RUNTIME_CACHE = 'ant-scicomm-runtime-v8';
 
 const PRECACHE_URLS = [
   './',
@@ -24,7 +24,8 @@ self.addEventListener('install', (event) => {
               .catch(() => undefined),
           ),
         ),
-      ),
+      )
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -67,6 +68,23 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => caches.match('./index.html').then((cached) => cached || caches.match('./'))),
+    );
+    return;
+  }
+
+  // Network-first for mutable dataset index and non-hashed stimuli images so updates show immediately
+  if (/mock-exams\.json$/i.test(url.pathname) || /\/stimuli\//i.test(url.pathname)) {
+    event.respondWith(
+      caches.open(RUNTIME_CACHE).then((cache) =>
+        fetch(request, { cache: 'no-cache' })
+          .then((res) => {
+            if (res.ok && res.status === 200) {
+              cache.put(request, res.clone()).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => cache.match(request)),
+      ),
     );
     return;
   }
