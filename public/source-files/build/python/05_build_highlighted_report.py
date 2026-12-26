@@ -1,17 +1,3 @@
-# -*- coding: utf-8 -*-
-r"""
-研究报告版同源构建脚本（无绿字正式同步版）：
-- 读取统一信源 manuscript_content.py、manuscript_refs_and_tables.py 与 evidence_manifest.json；
-- 彻底移除松黛绿增补文字、绿色引注与绿色附录 B；
-- 正文凡出现文献引用的段落后，紧跟展示对应的本地浏览器归档 PDF 原件黄色高亮完整上下文佐证截图（逐篇核验）；
-- 按新重构章节结构生成 build/latex/report/sections/*.tex：
-  00_abstract / 01_introduction / 02_literature_theory / 03_methodology /
-  04_translation_mechanism (3.1 关系转译 + 3.2 知识转译) /
-  05_collaborative_features (4.1-4.3 协同特征) /
-  06_optimization_and_conclusion (5 仅一级标题占位) /
-  07_references / 08_appendix (附表 A1 46 项索引)
-"""
-
 import importlib.util
 import json
 import pathlib
@@ -38,7 +24,6 @@ SEC_DIR = REPORT_DIR / "sections"
 EVID_DIR = REPORT_DIR / "figures" / "evidence"
 SEC_DIR.mkdir(parents=True, exist_ok=True)
 
-
 def extract_body_quote_for_key(raw_para_text, key):
     raw_para_text = b04.HL_RE.sub(r"\1", raw_para_text)
     clauses = [c.strip() for c in re.split(r"(?<=[。；])", raw_para_text) if c.strip()]
@@ -51,10 +36,9 @@ def extract_body_quote_for_key(raw_para_text, key):
     if not target_clause:
         target_clause = raw_para_text
 
-    # 若同一句内包含多个并列引用（以顿号或“和/及”分隔），仅保留当前文献对应的精确分句，其余以省略号处理
     cites = list(CITE_RE.finditer(target_clause))
     if len(cites) >= 2:
-        # 按当前 key 所在的引用标签向前提取其直接对应的并列短语
+
         hit_idx = None
         for idx, cm in enumerate(cites):
             if key_pat.search(cm.group(0)):
@@ -64,9 +48,9 @@ def extract_body_quote_for_key(raw_para_text, key):
             cm = cites[hit_idx]
             prev_end = cites[hit_idx - 1].end() if hit_idx > 0 else 0
             seg = target_clause[prev_end:cm.start()].strip()
-            # 去掉起始连接词（顿号/和/及/与）
+
             seg_clean = re.sub(r"^[、，,和及与]+", "", seg).strip()
-            # 寻找句首引语（如“既有文献已讨论”/“已有研究围绕”）
+
             prefix = ""
             if hit_idx == 0:
                 prefix = seg_clean
@@ -77,7 +61,7 @@ def extract_body_quote_for_key(raw_para_text, key):
                     prefix = m_lead.group(1) + "……" + seg_clean
                 else:
                     prefix = "……" + seg_clean
-            # 检查句尾收束词
+
             tail_raw = CITE_RE.sub("", target_clause[cites[-1].end():]).strip()
             m_tail = re.match(r"^([^，。；]{1,12})", tail_raw)
             tail = m_tail.group(1) if m_tail else ""
@@ -90,7 +74,6 @@ def extract_body_quote_for_key(raw_para_text, key):
                 quote += "。"
             return quote
 
-    # 若单句过长（超过 65 字）且含逗号分句，只保留引用所在的直接分句，其余以省略号缩略
     if len(CITE_RE.sub("", target_clause)) > 65:
         sub_parts = [p.strip() for p in re.split(r"(?<=，)", target_clause) if p.strip()]
         hit_subs = [i for i, p in enumerate(sub_parts) if key_pat.search(p)]
@@ -109,7 +92,6 @@ def extract_body_quote_for_key(raw_para_text, key):
         quote += "。"
     return quote
 
-
 def make_report_table(tbl, label_key):
     ncols = len(tbl["headers"])
     col_specs = []
@@ -126,9 +108,13 @@ def make_report_table(tbl, label_key):
         fsize, tsep = r"\fontsize{7.4pt}{9.5pt}\selectfont", "2.5pt"
     elif label_key in ("T_KEYSTONE", "T_ANCHOR"):
         fsize, tsep = r"\fontsize{8.2pt}{10.4pt}\selectfont", "2.0pt"
+    elif label_key == "T2":
+        fsize, tsep = r"\fontsize{7.4pt}{9.4pt}\selectfont", "1.7pt"
     elif ncols >= 9:
         fsize, tsep = r"\fontsize{8.0pt}{10.0pt}\selectfont", "2.6pt"
-    elif label_key in ("T4", "T_ROLE"):
+    elif label_key == "T4":
+        fsize, tsep = r"\fontsize{8.0pt}{10.2pt}\selectfont", "1.8pt"
+    elif label_key == "T_ROLE":
         fsize, tsep = r"\fontsize{8.5pt}{10.8pt}\selectfont", "2.2pt"
     else:
         fsize, tsep = r"\fontsize{9.0pt}{11.5pt}\selectfont", "3.0pt"
@@ -142,7 +128,7 @@ def make_report_table(tbl, label_key):
         r"\renewcommand{\arraystretch}{1.12}",
         f"\\begin{{tabularx}}{{\\linewidth}}{{{spec_str}}}",
         r"\toprule",
-        " & ".join(f"\\textbf{{{tex_escape(h)}}}" for h in tbl["headers"]) + r" \\",
+        " & ".join(tbl["tex_headers"] if tbl.get("tex_headers") else [f"\\textbf{{{tex_escape(h)}}}" for h in tbl["headers"]]) + r" \\",
         r"\midrule",
     ]
     midrules_after = set(tbl.get("midrules_after", []))
@@ -169,7 +155,6 @@ def make_report_table(tbl, label_key):
     lines.append(r"\end{table}")
     return "\n".join(lines)
 
-
 def num_to_cn(n):
     digits = "零一二三四五六七八九"
     if n <= 10:
@@ -179,8 +164,6 @@ def num_to_cn(n):
     tens, ones = divmod(n, 10)
     return digits[tens] + "十" + ("" if ones == 0 else digits[ones])
 
-
-# 同一文献在不同章节或语境支撑不同术语与论点时，精确映射对应的原文高亮截图
 def resolve_evid_key(sec_label, raw_para_text, key):
     if key == "li2024":
         if "科普场馆建设" in raw_para_text:
@@ -220,7 +203,6 @@ def resolve_evid_key(sec_label, raw_para_text, key):
         return "ev_strona2014_mod"
     return REF_DB[key].get("evid_key")
 
-
 def make_evidence_block(raw_para_text, cite_keys, cite_map, evid_manifest, fig_title_cn, evid_label, sec_label="", used_evids=None):
     present = []
     for k in cite_keys:
@@ -242,7 +224,8 @@ def make_evidence_block(raw_para_text, cite_keys, cite_map, evid_manifest, fig_t
         if rem == 1:
             k, rtag, info, qt = present[i]
             sub = tex_escape(qt)
-            out.append(f"\\evidsinglecap{{0.66}}{{{letters[i]}}}{{{rtag}}}{{{info['png']}}}{{{sub}}}{{{fig_title_cn}}}{{{evid_label}}}")
+            w_single = "0.94" if info["png"] == "ev_jiang2025.png" else "0.66"
+            out.append(f"\\evidsinglecap{{{w_single}}}{{{letters[i]}}}{{{rtag}}}{{{info['png']}}}{{{sub}}}{{{fig_title_cn}}}{{{evid_label}}}")
             i += 1
         elif rem == 2:
             (k1, r1, i1, q1), (k2, r2, i2, q2) = present[i], present[i + 1]
@@ -258,15 +241,13 @@ def make_evidence_block(raw_para_text, cite_keys, cite_map, evid_manifest, fig_t
             i += 2
     return "\n".join(out)
 
-
 def write_section(fname, content):
     p = SEC_DIR / fname
     p.write_text(content.strip() + "\n", encoding="utf-8")
     print(f"  Wrote sections/{fname}")
 
-
 def main():
-    # Clean stale old section files first
+
     for stale in ("04_empirical_results.tex", "05_mechanism_and_paths.tex", "06_conclusion.tex"):
         sp = SEC_DIR / stale
         if sp.exists():
@@ -276,7 +257,6 @@ def main():
     tables = build_all_tables()
     evid_manifest = json.loads((EVID_DIR / "evidence_manifest.json").read_text(encoding="utf-8"))
 
-    # 1. Abstract (exact _original.docx formatting: 12pt SimSun with 2em indent + Times New Roman English title/abstract)
     sec00 = f"""\\textbf{{摘要：}}{tex_escape(METADATA['abstract_cn'])}
 
 \\textbf{{关键词：}}{tex_escape(METADATA['keywords_cn'])}
@@ -293,7 +273,6 @@ def main():
 \\vspace{{8pt}}"""
     write_section("00_abstract.tex", sec00)
 
-    # 2. Partition BLOCKS cleanly into modular sections
     sec_buckets = {"0": [], "1": [], "2": [], "3": [], "4": [], "5": [], "6": []}
     cur_bucket = "0"
     for blk in BLOCKS:
@@ -309,20 +288,81 @@ def main():
     shown_evid_keys = set()
     used_evid_crops = set()
 
+    CODE_EVID_MAP = {
+        "2.3": ("对应第 2.3 节与表 3：加权网络构建、节点强度、加权中介中心性、网络密度、Louvain 社群划分与精确分层检验代码及运行结果", "code_sec23.png"),
+        "3.1": ("对应第 3.1 节与表 4、表 5：7 类合作方分组检验、46 项逐一移除与港科大单年联系检验代码及运行结果", "code_sec31.png"),
+        "3.2": ("对应第 3.2 节与表 6、表 7：Curveball 万次零模型检验、23436 方案枚举与同类高校内零模型重排代码及运行结果", "code_sec32.png"),
+        "4.1": ("对应第 4.1 节与表 9、图 4：节点强度、加权中介中心性、网络密度、Louvain 社群划分、载体零模型重分配与 10 情景指标代码及运行结果", "code_sec41.png"),
+        "4.2": ("对应第 4.2 节与表 10：经费或专用设施依托检验、55 组合多重比较校正与港粤差距拆解代码及运行结果", "code_sec42.png"),
+        "4.3": ("对应第 4.3 节与独立复核：QAP 矩阵重排、子网随机拆分及 Python 94 项交叉复核代码及运行结果", "code_sec43.png"),
+    }
+    code_evid_dir = REPORT_DIR / "figures" / "code_evidence"
+    proj_csv = BASE_DIR / "data" / "coded_dataset" / "01_gba_46_projects_coding.csv"
+    proj_dir = REPORT_DIR / "figures" / "projects"
+    import csv as _csv
+    import urllib.parse as _up
+    with open(proj_csv, encoding="utf-8-sig") as _pf:
+        proj_rows = list(_csv.DictReader(_pf))
+    proj_by_id = {r["id"]: r for r in proj_rows}
+
+    SEC21_WINDOW_CARDS = [
+        ("P18", "P18_prep2020.png", "澳门科技大学·“澳门学生科普卫星一号”合作备忘录签署（2020—2021筹备）", "https://www.must.edu.mo/id-13630/article/view/id-20091.html?locale=zh_CN"),
+        ("P10", "P10_2021.png", "南方科技大学·理学院“两颗种子”公益科普计划第一课开讲（2021启动）", "https://newshub.sustech.edu.cn/html/202012/39828.html"),
+        ("P03", "P03_2026.png", "广东工业大学·2026年穗港中学生科技创新工作坊（香港林大辉中学，2026续办）", "https://cxcy.gdut.edu.cn/info/1080/3770.htm"),
+        ("P28", "P28.png", "深圳大学·实验动物科普教育基地西丽湖Open Day生命医学科普（2025—2026续办）", "https://med.szu.edu.cn/xwzx/xbxw/content_12437"),
+        ("P46", "P46_2026.png", "澳门大学·中华医药研究院2026年开放日模式生物科普工作坊（2026续办）", "https://sklmqcm.um.edu.mo/20260116n/?lang=zh-hant"),
+    ]
+    SEC21_CROSS_CARDS = [
+        (pid, f"{pid}.png", f"{proj_by_id[pid]['university']}·{proj_by_id[pid]['title']}（{proj_by_id[pid]['years']}）", proj_by_id[pid]["official_url"].strip())
+        for pid in ("P05", "P06", "P23", "P35", "P41")
+    ]
+
+    def emit_inline_proj_cards(lines, specs):
+        card_strs = []
+        for pid, fn_p, hdr_raw, url_raw in specs:
+            if not (proj_dir / fn_p).exists():
+                continue
+            hdr = tex_escape(hdr_raw)
+            url_disp = _up.unquote(url_raw)
+            url_safe = re.sub(r"([/\-?&=]|\\_|\\%)", r"\1\\allowbreak{}", tex_escape(url_disp))
+            card_strs.append(f"\\projshot{{{pid}}}{{{fn_p}}}{{{hdr}}}{{{url_safe}}}")
+        for idx in range(0, len(card_strs), 2):
+            if idx + 1 < len(card_strs):
+                lines.append(f"\\inlineprojpair{{{card_strs[idx]}}}{{{card_strs[idx + 1]}}}")
+            else:
+                lines.append(f"\\inlineprojsingle{{{card_strs[idx]}}}")
+        lines.append("")
+
+    def emit_code_card(lines, sub_num):
+        if sub_num in CODE_EVID_MAP:
+            title_c, fn_c = CODE_EVID_MAP[sub_num]
+            if (code_evid_dir / fn_c).exists():
+                lines.append(f"\\codecard{{{tex_escape(title_c)}}}{{{fn_c}}}")
+                lines.append("")
+
     def render_bucket(blks, sec_label_cn, is_intro=False):
         nonlocal evid_seq, fig_seq
         lines = []
         para_idx = 0
+        cur_sub = None
         for blk in blks:
             tp = blk["type"]
             if tp == "section":
+                if cur_sub is not None:
+                    emit_code_card(lines, cur_sub)
+                    cur_sub = None
                 if blk["num"] == "5":
-                    lines.append(r"\FloatBarrier\par\needspace{5\baselineskip}")
+                    lines.append(r"\par\vspace{2pt}")
                 else:
                     lines.append(r"\sectionsep")
                 lines.append(f"\\section{{{tex_escape(blk['title'])}}}")
                 lines.append("")
             elif tp == "subsection":
+                if cur_sub is not None:
+                    emit_code_card(lines, cur_sub)
+                if blk["num"] in ("2.2", "2.3"):
+                    lines.append(r"\FloatBarrier")
+                cur_sub = blk["num"]
                 lines.append(f"\\subsection{{{tex_escape(blk['title'])}}}")
                 lines.append("")
             elif tp == "para":
@@ -334,7 +374,7 @@ def main():
                     for k in [x.strip().lstrip("@") for x in m.group(1).split(";")]:
                         if k not in p_keys:
                             p_keys.append(k)
-                # 凡存在文献引用的段落，紧跟其对应的集中高亮截图（中文图号图一、图二……，省略说明图注，左上角标 [n]）
+
                 if p_keys:
                     p_keys.sort(key=lambda k: cite_map[k])
                     evid_seq += 1
@@ -346,6 +386,10 @@ def main():
                         fig_title_cn, f"evid:grp{evid_seq}", sec_label_cn, used_evids=used_evid_crops
                     ))
                     lines.append("")
+                if "澳门科普卫星项目在2020至2021年的筹备记录" in blk["text"]:
+                    emit_inline_proj_cards(lines, SEC21_WINDOW_CARDS)
+                if "P05、P06、P23、P35和P41为粤港澳跨地区联合组织的科技传播项目" in blk["text"]:
+                    emit_inline_proj_cards(lines, SEC21_CROSS_CARDS)
             elif tp == "table":
                 lines.append(make_report_table(tables[blk["key"]], blk["key"]))
                 lines.append("")
@@ -364,6 +408,8 @@ def main():
                         lines.append(f"\\tabnote{{{tex_escape(note_str)}}}")
                 lines.append(r"\end{figure}")
                 lines.append("")
+        if cur_sub is not None:
+            emit_code_card(lines, cur_sub)
         return "\n".join(lines)
 
     write_section("01_introduction.tex", render_bucket(sec_buckets["0"], "引言", is_intro=True))
@@ -378,14 +424,12 @@ def main():
     unused_crops = sorted(set(evid_manifest.keys()) - used_evid_crops)
     assert not unused_crops, f"Evidence crops not embedded in report: {unused_crops}"
 
-    # 3. References (strictly verified original local PDFs, clean black styling)
     ref_lines = [r"\sectionsep", r"\begin{thebibliography}{" + str(len(cite_order)) + "}"]
     for k in cite_order:
         ref_lines.append(f"\\bibitem{{{k}}} {tex_escape(REF_DB[k]['bib'])}")
     ref_lines.append(r"\end{thebibliography}")
     write_section("07_references.tex", "\n".join(ref_lines))
 
-    # 4. Appendix A (46-project clean longtable in SimSun matching _original.docx & _latex.pdf, 0pt overfull)
     a1 = tables["A1"]
     ncols_a1 = len(a1["headers"])
     widths_cm = [round(13.55 * w, 2) for w in a1["widths"]]
@@ -425,14 +469,7 @@ def main():
         note_tex = f"\\textbf{{注：}}{tex_escape(note_str[2:])}" if note_str.startswith("注：") else tex_escape(note_str)
         app_lines.append(f"\\tabnote{{{note_tex}}}")
 
-    # 附：46 项项目高校官网页面截图索引（P01–P46，按编号逐项核对）
-    proj_csv = BASE_DIR / "data" / "coded_dataset" / "01_gba_46_projects_coding.csv"
-    proj_dir = REPORT_DIR / "figures" / "projects"
     raw_dir = BASE_DIR / "data" / "raw_projects"
-    import csv as _csv
-    import urllib.parse as _up
-    with open(proj_csv, encoding="utf-8-sig") as _pf:
-        proj_rows = list(_csv.DictReader(_pf))
     CLEAN_FALLBACK_EXCERPTS = {
         "P32": (
             "香港大学理学院官网在自动访问时触发人机验证，以下为已归档官方新闻原文摘录："
@@ -455,8 +492,8 @@ def main():
     }
     if proj_dir.exists() and any(proj_dir.glob("P*.png")):
         app_lines.append("")
-        app_lines.append(r"\clearpage")
-        app_lines.append(r"\subsection*{附\quad 46项科技传播项目高校官网页面截图（P01—P46）}")
+        app_lines.append(r"\vspace{8pt}")
+        app_lines.append(r"\subsection*{附\quad 46项科技传播项目高校官网（P01—P46）}")
         app_lines.append("")
         cards = []
         n_shot = 0
@@ -468,7 +505,7 @@ def main():
             url = pr["official_url"].strip()
             url_disp = _up.unquote(url)
             hdr = tex_escape(f"{uni}·{title}（{yrs}）")
-            # 安全转义并允许在 / - _ ? & = % 后断行，避免宏参数内 \url 报错或溢框
+
             url_safe = re.sub(r"([/\-?&=]|\\_|\\%)", r"\1\\allowbreak{}", tex_escape(url_disp))
             shot_file = proj_dir / f"{pid}.png"
             if shot_file.exists() and shot_file.stat().st_size > 2000:
@@ -489,7 +526,6 @@ def main():
 
     write_section("08_appendix.tex", "\n".join(app_lines))
     print(f"Report sections generated cleanly: {evid_seq} citation-paragraph evidence groups covering {len(shown_evid_keys)}/{len(REF_DB)} local PDFs, zero green text, zero Appendix B.")
-
 
 if __name__ == "__main__":
     main()

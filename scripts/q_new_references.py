@@ -233,7 +233,7 @@ R09_SPECS = [
         "主论文第 3.2 节检验 46×10 项目—载体二值矩阵时，必须固定每个项目使用的载体数（行和）以及每类载体出现的项目数（列和），以排除频次差异造成的假共现。",
         ["how to recombine presence-absence matrices", "Curveball algorithm"],
         "A well-known problem in numerical ecology is how to recombine presence-absence matrices without altering row and column totals... Here we introduce the 'Curveball algorithm', a new procedure that differs from existing methods in that it focuses rather on matrix information content than on matrix structure.",
-        "主论文第 3 节导语直接引用此文作为 1 万次固定行列总数随机矩阵对照的算法原典。",
+        "主论文第 3 节导语直接引用此文作为 1 万次固定行列总数零模型检验的算法原典。",
         None,
     ),
     (

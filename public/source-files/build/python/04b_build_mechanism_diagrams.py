@@ -1,11 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-使用 XeLaTeX + TikZ 独立编译两幅严格沿用 _original.docx 绘图风格的纯黑白矢量机制框图：
-- 100% 纯白填充、细黑边框、大圆角矩形（零灰底填充、零分隔标题条）；
-- 图 2（fig_process_translation.png）：外圆角白框嵌套内圆角白框 + 宋体标题 + 实心黑灰块状右箭头；
-- 图 3（fig_dual_mechanism.png）：虚线圆角分栏 + 宋体加粗栏题直接置于白底 + 白色圆角胶囊子框 + 锐利黑直角箭头。
-"""
-
 import pathlib
 import shutil
 import subprocess
@@ -33,7 +25,6 @@ TEX_HEADER = r"""\documentclass[tikz,border=4pt]{standalone}
 \definecolor{arrowFill}{HTML}{262626}
 """
 
-# 对应原稿 image1.emf：五个大圆角纯白细线外框 + 宋体常规大字标题 + 统一高度两行内圆角白框 + 实心黑灰块状右箭头
 TEX_FIG_PROCESS = TEX_HEADER + r"""
 \begin{document}
 \begin{tikzpicture}[
@@ -84,7 +75,6 @@ TEX_FIG_PROCESS = TEX_HEADER + r"""
 \end{document}
 """
 
-# 对应原稿 image2.emf：纯白底色、细黑实线/虚线大圆角框、无灰底标题条、白色胶囊子框、黑折线粗箭头
 TEX_FIG_DUAL = TEX_HEADER + r"""
 \begin{document}
 \begin{tikzpicture}[
@@ -183,7 +173,6 @@ TEX_FIG_DUAL = TEX_HEADER + r"""
 \end{document}
 """
 
-
 def compile_diagram(tex_src, stem):
     td = pathlib.Path(tempfile.mkdtemp(prefix=f"diag_{stem}_"))
     tex_path = td / f"{stem}.tex"
@@ -203,7 +192,6 @@ def compile_diagram(tex_src, stem):
     for d in OUT_DIRS:
         shutil.copy2(png_path, d / f"{stem}.png")
     print(f"Built {stem}.png: {pix.width}x{pix.height} -> copied to {len(OUT_DIRS)} dirs")
-
 
 if __name__ == "__main__":
     compile_diagram(TEX_FIG_PROCESS, "fig_process_translation")

@@ -143,14 +143,17 @@ if (origCov !== 156) {
   console.error(`EXPECTED 156/156 original sentence coverage, got ${origCov}`);
   process.exit(1);
 }
+const expectedRevised = JSON.parse(
+  fs.readFileSync(path.join(root, 'scripts', 'revised_sentences_index.json'), 'utf8'),
+).length;
 const sentenceCov = dataset.summary?.revisedSentenceCoverage || 0;
-if (sentenceCov !== 156) {
-  console.error(`EXPECTED 156/156 revised sentence coverage, got ${sentenceCov}`);
+if (sentenceCov !== expectedRevised) {
+  console.error(`EXPECTED ${expectedRevised}/${expectedRevised} revised sentence coverage, got ${sentenceCov}`);
   process.exit(1);
 }
 
 console.log(
-  `Verified ${dataset.papers.length} papers, ${dataset.questions.length} questions (${origCov}/156 orig + ${sentenceCov}/156 revised sentences), ` +
+  `Verified ${dataset.papers.length} papers, ${dataset.questions.length} questions (${origCov}/156 orig + ${sentenceCov}/${expectedRevised} revised sentences), ` +
     `${(dataset.documents || []).length} PDFs, ${(dataset.sourceFiles || []).length} source files, ` +
     `${usedStimulusNames.size} stimuli (unreferenced=${unreferencedStimuli}), ` +
     `${formulas} KaTeX formulas (${katexErrors} errors), missingProvenance=${missingProvenance}, ` +

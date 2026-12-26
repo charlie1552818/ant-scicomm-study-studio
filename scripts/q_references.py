@@ -849,7 +849,7 @@ REFERENCE_QUESTIONS = [
         "answerMarkdown": (
             "**正确答案：ABCD**\n\n"
             "1. **四项精准溯源（p.2）**：\n"
-            "   - A 引自 Sayles et al. (2019) 对纯 SNA 的局限剖析，这也解释了主论文为何不单做纯结构 SNA，而是在编码中纳入资源类型、角色分工与持续年数权重；\n"
+            "   - A 引自 Sayles et al. (2019) 对纯 SNA 的局限剖析，这也解释了主论文为何不单做纯结构 SNA，而是在编码中纳入资源类型、角色分工与持续实施年数权重；\n"
             "   - B 对应 Latour (1999) 与 Law (1999) 对“network”和“actor-network”的语义反思；\n"
             "   - C 与 D 分别对应 Ivakhiv (2002) 与 Whittle & Spicer (2008) 对社会心理与忠诚机制的批评，同时直接指向主论文待补充的微观动机调研方向（见 M07-Q05）。"
         ),
