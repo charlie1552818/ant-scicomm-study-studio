@@ -300,14 +300,14 @@ def add_report_part1_body(doc, tables, cite_map, evid_manifest):
     proj_csv = BASE_DIR / "data" / "coded_dataset" / "01_gba_46_projects_coding.csv"
     proj_by_id = {r["id"]: r for r in csv.DictReader(open(proj_csv, encoding="utf-8-sig"))}
     sec21_window_specs = [
-        ("P18", "P18_prep2020.png", "澳门科技大学·“澳门学生科普卫星一号”合作备忘录签署（2020—2021筹备）", "https://www.must.edu.mo/id-13630/article/view/id-20091.html?locale=zh_CN"),
-        ("P10", "P10_2021.png", "南方科技大学·理学院“两颗种子”公益科普计划第一课开讲（2021启动）", "https://newshub.sustech.edu.cn/html/202012/39828.html"),
-        ("P03", "P03_2026.png", "广东工业大学·2026年穗港中学生科技创新工作坊（香港林大辉中学，2026续办）", "https://cxcy.gdut.edu.cn/info/1080/3770.htm"),
-        ("P28", "P28.png", "深圳大学·实验动物科普教育基地西丽湖Open Day生命医学科普（2025—2026续办）", "https://med.szu.edu.cn/xwzx/xbxw/content_12437"),
-        ("P46", "P46_2026.png", "澳门大学·中华医药研究院2026年开放日模式生物科普工作坊（2026续办）", "https://sklmqcm.um.edu.mo/20260116n/?lang=zh-hant"),
+        ("P18", "P18_prep2020.png", "澳门科技大学，就澳门科普卫星相关活动签署关于澳门科普卫星创意、设计、研究的谅解备忘录，2020年11月筹备记录", "https://www.must.edu.mo/id-13630/article/view/id-20091.html?locale=zh_CN"),
+        ("P10", "P10_2021.png", "南方科技大学，理学院党委“两颗种子”计划第一课开讲，2021年3月启动记录", "https://newshub.sustech.edu.cn/html/202012/39828.html"),
+        ("P03", "P03_2026.png", "广东工业大学，2026年穗港中学生科技创新工作坊，香港林大辉中学参与，2026年续办记录", "https://cxcy.gdut.edu.cn/info/1080/3770.htm"),
+        ("P28", "P28.png", "深圳大学，实验动物科普教育基地连续两年亮相西丽湖论坛Open Day校园开放日，2025至2026年续办记录", "https://med.szu.edu.cn/xwzx/xbxw/content_12437"),
+        ("P46", "P46_2026.png", "澳门大学，中华医药研究院2026年开放日活动，2026年1月续办记录", "https://sklmqcm.um.edu.mo/20260116n/?lang=zh-hant"),
     ]
     sec21_cross_specs = [
-        (pid, f"{pid}.png", f"{proj_by_id[pid]['university']}·{proj_by_id[pid]['title']}（{proj_by_id[pid]['years']}）", proj_by_id[pid]["official_url"].strip())
+        (pid, f"{pid}.png", f"{proj_by_id[pid]['university']}，{re.sub(r'（([^）]+)）', r' \1', proj_by_id[pid]['title'])}，{proj_by_id[pid]['years']}", proj_by_id[pid]["official_url"].strip())
         for pid in ("P05", "P06", "P23", "P35", "P41")
     ]
     pt = doc.add_paragraph()
@@ -429,7 +429,8 @@ def fill_proj_cell(cell, pr):
     set_cell_box_border(cell)
     cell.vertical_alignment = WD_ALIGN_VERTICAL.TOP
     pid = pr["id"]
-    hdr = f"{pr['university']}·{pr['title']}（{pr['years']}）"
+    clean_title = re.sub(r"（([^）]+)）", r" \1", pr["title"])
+    hdr = f"{pr['university']}，{clean_title}，{pr['years']}"
     url_disp = urllib.parse.unquote(pr["official_url"].strip())
 
     p0 = cell.paragraphs[0]
@@ -475,7 +476,7 @@ def add_report_part2_body(doc, tables, cite_order, start_page_break=False):
     psh.paragraph_format.space_before = Pt(10)
     psh.paragraph_format.space_after = Pt(6)
     psh.paragraph_format.keep_with_next = True
-    b04.set_run_font(psh.add_run("附  46项科技传播项目高校官网（P01—P46）"), "宋体", "Times New Roman", size_pt=12.0, bold=True)
+    b04.set_run_font(psh.add_run("附  46项科技传播项目高校官网 P01—P46"), "宋体", "Times New Roman", size_pt=12.0, bold=True)
 
     proj_csv = BASE_DIR / "data" / "coded_dataset" / "01_gba_46_projects_coding.csv"
     proj_rows = list(csv.DictReader(open(proj_csv, encoding="utf-8-sig")))
@@ -520,8 +521,8 @@ def build_blind_word_tables():
         shutil.copy2(manual_docx, icr_dir / "w_01_coding_manual.docx")
 
     for csv_name, out_name, doc_title in [
-        ("02_blind_sample_15_for_coder2.csv", "w_02_blind_sample_15_for_coder2.docx", "双人独立盲评编码工作表（分层随机抽取 15 项）"),
-        ("03_blind_full_46_for_coder2.csv", "w_03_blind_full_46_for_coder2.docx", "双人独立盲评编码工作表（全样本 46 项）"),
+        ("02_blind_sample_15_for_coder2.csv", "w_02_blind_sample_15_for_coder2.docx", "双人独立盲评编码工作表：分层随机抽取 15 项"),
+        ("03_blind_full_46_for_coder2.csv", "w_03_blind_full_46_for_coder2.docx", "双人独立盲评编码工作表：全样本 46 项"),
     ]:
         cp = icr_dir / csv_name
         if not cp.exists():
@@ -543,7 +544,7 @@ def build_blind_word_tables():
             p = t.rows[0].cells[ci].paragraphs[0]
             b04.set_run_font(p.add_run(h), "宋体", "Times New Roman", size_pt=8.5, bold=True)
         for ri, r in enumerate(rows, start=1):
-            vals = [r["id"], f"{r['university']}·{r['title']}", r["years"], "", "", "", "", "", "", "", ""]
+            vals = [r["id"], f"{r['university']}，{re.sub(r'（([^）]+)）', r' \1', r['title'])}", r["years"], "", "", "", "", "", "", "", ""]
             for ci, v in enumerate(vals):
                 p = t.rows[ri].cells[ci].paragraphs[0]
                 b04.set_run_font(p.add_run(v), "宋体", "Times New Roman", size_pt=8.0)
@@ -558,7 +559,7 @@ def write_bundle_readme(icr_dir):
         "## 一、目录结构",
         "",
         "- `01_论文与研究报告/`：期刊单栏 PDF、全部对应 `w_` 前缀 Word 文档、完整高亮研究报告、上下拆分报告及只读基准原稿。",
-        "- `02_双人独立编码盲评包/`：完整编码规则手册（Markdown 与 `w_` Word）、分层随机抽取 15 项盲评表与全样本 46 项盲评表（CSV 与 `w_` Word），以及全部 46 项官方页面原始文本 `raw_projects/` 与 2026 回查文本 `raw_followup_2026/`。",
+        "- `02_双人独立编码盲评包/`：完整编码规则手册 Markdown 与 `w_` Word、分层随机抽取 15 项盲评表与全样本 46 项盲评表 CSV 与 `w_` Word，以及全部 46 项官方页面原始文本 `raw_projects/` 与 2026 回查文本 `raw_followup_2026/`。",
         "- `03_编码数据与分析结果/`：主编码 CSV、R 统计与零模型检验结果表、JSON 输出，以及 Gephi 兼容的 `.graphml` 网络文件与 UCINET 兼容的加权邻接矩阵 CSV。",
         "- `04_无注释分析与制图代码/`：全部无注释 Python 与 R 分析、绘图、复核与构建源码及 LaTeX 源稿。",
         "- `05_核心参考文献PDF/`：正文全部引用文献的原始 PDF 归档。",
@@ -566,7 +567,7 @@ def write_bundle_readme(icr_dir):
         "## 二、双人独立编码与信度计算步骤",
         "",
         "1. 第二位研究者查阅 `02_双人独立编码盲评包/w_01_coding_manual.docx` 熟悉全部变量判定标准与排除说明。",
-        "2. 依据 `02_双人独立编码盲评包/raw_projects/` 原始官网文本，在 `02_blind_sample_15_for_coder2.csv`（或全样本 46 项表）中独立填报各列，全程不翻阅 `03_编码数据与分析结果/` 中的主编码表。",
+        "2. 依据 `02_双人独立编码盲评包/raw_projects/` 原始官网文本，在 `02_blind_sample_15_for_coder2.csv` 或全样本 46 项表中独立填报各列，全程不翻阅 `03_编码数据与分析结果/` 中的主编码表。",
         "3. 将填好的 CSV 发回并覆盖至 `data/intercoder_reliability/02_blind_sample_15_for_coder2.csv`，执行：",
         "   `python build/python/07_intercoder_reliability.py --evaluate data/intercoder_reliability/02_blind_sample_15_for_coder2.csv`",
         "4. 脚本将自动输出一致率、Cohen's κ、Gwet's AC1、Krippendorff's α、载体微平均与 Jaccard 相似系数，并生成分歧裁定表 `disagreement_adjudication_log.csv`。",

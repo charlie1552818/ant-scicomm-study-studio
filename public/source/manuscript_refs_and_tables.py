@@ -403,9 +403,9 @@ def build_all_tables():
         a1_rows.append([
             r["id"],
             r["university"],
-            f"{r['region']}·{ut_short}",
+            f"{r['region']}，{ut_short}",
             f"{r['years']}，{r['duration_years']}年",
-            r["title"],
+            r["title"].replace("（", " ").replace("）", ""),
             r["confirmed_tags"],
             r["nonhuman_codes"].replace(";", "、"),
         ])

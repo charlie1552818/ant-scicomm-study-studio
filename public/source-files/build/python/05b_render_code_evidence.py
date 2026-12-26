@@ -516,8 +516,8 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
 
     render_code_and_output(
         OUT_DIR / "code_sec23.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R（第 40–48、63–107 行）",
-        "R · igraph",
+        "核心代码：build/r/03_translation_synergy_analysis.R，第 40–48、63–107 行",
+        "R / igraph",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(40, 48), (63, 107)]),
         "Rscript build/r/03_translation_synergy_analysis.R && Rscript build/r/02_network_analysis.R",
         sec_out["SEC23"] + "\n" + "\n".join(r_02_out.splitlines()[:4]),
@@ -525,8 +525,8 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
 
     render_code_and_output(
         OUT_DIR / "code_sec31.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R（第 143–171 行）",
-        "R · Stratified Test",
+        "核心代码：build/r/03_translation_synergy_analysis.R，第 143–171 行",
+        "R / Stratified Test",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(143, 171)]),
         "Rscript build/r/03_translation_synergy_analysis.R",
         sec_out["SEC31"],
@@ -534,8 +534,8 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
 
     render_code_and_output(
         OUT_DIR / "code_sec32.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R（第 184–223 行）",
-        "R · vegan Curveball",
+        "核心代码：build/r/03_translation_synergy_analysis.R，第 184–223 行",
+        "R / vegan Curveball",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(184, 223)]),
         "Rscript build/r/03_translation_synergy_analysis.R",
         sec_out["SEC32"],
@@ -543,8 +543,8 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
 
     render_code_and_output(
         OUT_DIR / "code_sec41.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R（第 235–243、309–318、327–344 行）",
-        "R · igraph Louvain",
+        "核心代码：build/r/03_translation_synergy_analysis.R，第 235–243、309–318、327–344 行",
+        "R / igraph Louvain",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(235, 243), (309, 318), (327, 344)]),
         "Rscript build/r/03_translation_synergy_analysis.R",
         sec_out["SEC41"],
@@ -552,8 +552,8 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
 
     render_code_and_output(
         OUT_DIR / "code_sec42.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R（第 257–287 行）",
-        "R · Exact & Kitagawa",
+        "核心代码：build/r/03_translation_synergy_analysis.R，第 257–287 行",
+        "R / Exact & Kitagawa",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(257, 287)]),
         "Rscript build/r/03_translation_synergy_analysis.R",
         sec_out["SEC42"],
@@ -561,10 +561,10 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
 
     render_code_and_output(
         OUT_DIR / "code_sec43.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R（第 293–297、319–326 行）与 build/python/06_verify_section34.py（第 446–460 行）",
+        "核心代码：build/r/03_translation_synergy_analysis.R，第 293–297、319–326 行与 build/python/06_verify_section34.py，第 446–460 行",
         "R + Python 3",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(293, 297), (319, 326)])
-        + read_ranges("build/python/06_verify_section34.py", [(446, 460)], header_div="--- build/python/06_verify_section34.py（第 446–460 行）---"),
+        + read_ranges("build/python/06_verify_section34.py", [(446, 460)], header_div="--- build/python/06_verify_section34.py，第 446–460 行 ---"),
         "Rscript build/r/03_translation_synergy_analysis.R && python build/python/06_verify_section34.py",
         sec_out["SEC43"] + "\n" + py_06_out,
     )

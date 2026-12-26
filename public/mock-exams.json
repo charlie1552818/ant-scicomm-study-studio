@@ -80,7 +80,7 @@
       "authors": "匿名研究报告（11 校 46 项）",
       "venue": "沿用原稿单栏版式带 15 篇原件 25 张高亮图、6 张彩色代码结果卡与 43 张高校官网截图，40 页",
       "totalPages": 40,
-      "sizeKb": 28707,
+      "sizeKb": 28705,
       "pdfUrl": "./docs/main/manuscript_report.pdf",
       "sourceNote": "新版同源研究报告，采用原稿 A4 单栏黑体加宋体版式，嵌入全部 15 篇核心文献的 25 张原文黄色高亮截图、6 张彩色语法高亮代码与运行结果卡、4 幅黑白图、10 张三线表及附录 A 全部 46 项高校官网核对卡。",
       "paperIds": [
@@ -528,7 +528,7 @@
       "fileName": "05c_build_word_reports_and_bundle.py",
       "title": "全套 w_ 前缀 Word 文档、共享压缩包与双目录镜像脚本",
       "language": "python",
-      "lineCount": 745,
+      "lineCount": 746,
       "sizeKb": 36,
       "url": "./source-files/build/python/05c_build_word_reports_and_bundle.py",
       "paperIds": [
