@@ -40,19 +40,17 @@ PROJ_DIR = REPORT_FIG_DIR / "projects"
 MAIN_FIG_DIR = BASE_DIR / "build" / "latex" / "journal" / "figures"
 
 CODE_EVID_MAP = {
-    "2.3": ("对应第 2.3 节与表 4：加权网络构建、节点强度、加权中介中心性、网络密度、Louvain 社群划分与精确分层检验代码及运行结果", "code_sec23.png"),
+    "2.3": ("对应第 2.3 节与表 4：加权网络构建、强度、中心性、密度与 Louvain 划分代码及结果", "code_sec23.png"),
     "3.2": ("对应第 3.2 节与表 7、表 8：7 类合作方分组检验、46 项逐一移除与港科大单年联系检验代码及运行结果", "code_sec31.png"),
-    "4.2": ("对应第 4.2 节与独立复核：QAP 矩阵重排、子网随机拆分及 Python 94 项交叉复核代码及运行结果", "code_sec43.png"),
+    "4.1": ("对应表 10：节点强度、中心性、密度、Louvain 划分、零模型与情景指标代码及结果", "code_sec41.png"),
+    "4.2": ("对应第 4.2 节与独立复核：QAP 矩阵重排、子网随机拆分及 Python 96 项交叉复核代码及运行结果", "code_sec43.png"),
     "4.4": ("对应第 4.4 节与表 11：经费或专用设施依托检验、55 组合多重比较校正与港粤差距拆解代码及运行结果", "code_sec42.png"),
 }
 TABLE_CODE_MAP = {
-    "T_CARRIER_FAM": ("对应表 5 与表 6：非人载体分布、同项共现矩阵、Curveball 万次零模型、23436 方案枚举与同类高校内重排代码及运行结果", "code_sec32.png"),
-    "T4": ("对应第 4.1 节与表 10：节点强度、加权中介中心性、网络密度、Louvain 社群划分、载体零模型重分配与 10 情景指标代码及运行结果", "code_sec41.png"),
+    "T_CARRIER_FAM": ("对应表 5 与表 6：非人载体分布、同项搭配矩阵、Curveball 万次零模型、23436 方案枚举与同类高校内重排代码及运行结果", "code_sec32.png"),
 }
 FIG_CODE_MAP = {
     "fig1_relational_translation.png": ("对应图 1：人类行动者协同网络布局、标签防碰撞校验与黑白出图代码及运行结果", "code_fig1.png"),
-    "fig_process_translation.png": ("对应图 2：高校科技传播行动者网络转译过程矢量绘图代码及编译结果", "code_fig2.png"),
-    "fig_dual_mechanism.png": ("对应图 3：双重转译与关系维系机制矢量绘图代码及编译结果", "code_fig3.png"),
     "fig3_synergy_network.png": ("对应图 4：完整协同网络三环布局、曲弧共办连线与散点绘图代码及运行结果", "code_fig4.png"),
 }
 
@@ -406,7 +404,21 @@ def add_report_part1_body(doc, tables, cite_map, evid_manifest):
             if "P05、P06、P23、P35和P41为粤港澳跨地区联合组织的科技传播项目" in blk["text"]:
                 add_inline_proj_group_word(doc, sec21_cross_specs)
         elif tp == "table":
-            b04.add_three_line_table(doc, tables[blk["key"]], total_width_cm=14.66)
+            tbl_obj = tables[blk["key"]]
+            b04.add_three_line_table(doc, tbl_obj, total_width_cm=14.66, cite_map=cite_map)
+            t_cite_rows = []
+            t_keys = []
+            for row in tbl_obj.get("rows", []):
+                for cell in row:
+                    cs = str(cell)
+                    if b04.CITE_RE.search(cs):
+                        t_cite_rows.append(cs if cs.endswith("。") else cs + "。")
+                        for m in b04.CITE_RE.finditer(cs):
+                            for k in [x.strip().lstrip("@") for x in m.group(1).split(";")]:
+                                if k not in t_keys:
+                                    t_keys.append(k)
+            if t_keys:
+                add_evid_group_word(doc, "".join(t_cite_rows), t_keys, cite_map, evid_manifest)
             if blk["key"] in TABLE_CODE_MAP:
                 add_code_card_pair_word(doc, *TABLE_CODE_MAP[blk["key"]])
         elif tp == "figure":
@@ -592,7 +604,7 @@ def write_bundle_readme(icr_dir):
         "- R 加权网络与零模型检验分析：`Rscript build/r/03_translation_synergy_analysis.R`",
         "- R 独立 igraph 复核：`Rscript build/r/02_network_analysis.R`",
         "- R 黑白期刊图生成：`Rscript build/r/04_generate_figures.R`",
-        "- Python 全稿 94 项数值交叉复核：`python build/python/06_verify_section34.py`",
+        "- Python 全稿 96 项数值交叉复核：`python build/python/06_verify_section34.py`",
         "- 同步生成全部 `w_` Word 文档并更新共享压缩包：`python build/python/05c_build_word_reports_and_bundle.py`",
     ]
     readme_md.write_text("\n".join(lines) + "\n", encoding="utf-8")

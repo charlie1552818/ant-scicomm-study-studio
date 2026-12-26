@@ -134,7 +134,7 @@ def build_all_tables():
             ["关系转译", "问题呈现与利益赋予", "项目目标、合作倡议、资金与技术支持、角色安排", "6类校外角色分工、外部节点度与精确分组检验"],
             ["关系转译", "成员征召与跨区联结", "联合主办、协办、跨地区共办与伙伴共享", "人类行动者网络连通分支、节点强度、加权中介中心性与逐项移除"],
             ["知识转译", "技术中介与情境呈现", "科研设施、工程设备、展厅课程与实操互动", "10类非人节点分布、网络密度与高校载体相近度矩阵重排"],
-            ["知识转译", "载体组合与跨校连通", "器材类、设施类与通用类载体的同项搭配", "二部共现矩阵、Curveball万次零模型与高校拆分连通检验"],
+            ["知识转译", "载体组合与跨校连通", "器材类、设施类与通用类载体的同项搭配", "两两同项搭配矩阵、Curveball万次零模型与高校拆分连通检验"],
             ["网络维系", "持续动员与稳定依托", "跨年度项目实施、伙伴重复参与与依托条件", "持续年数加权全局效率、Louvain模块度Q与经费设施分层检验"],
         ],
         "note": "",
@@ -229,6 +229,12 @@ def build_all_tables():
             nm, r["n1"], f"{100.0 * float(r['p1']):.1f}", f"{100.0 * float(r['p0']):.1f}",
             f"{sign}{diff_pp:.1f}", p_str,
         ])
+    res_s34 = json.loads((S34_DIR / "results_section34.json").read_text(encoding="utf-8"))
+    sc_map = {r["scenario"]: r for r in load_csv(S34_DIR / "network_scenarios.csv")}
+    n6_p = [r for r in proj_raw if "N06" in r["nonhuman_codes"].split(";")]
+    n5_p = [r for r in proj_raw if "N05" in r["nonhuman_codes"].split(";")]
+    n5_multi = sum(int(r["duration_years"]) >= 2 for r in n5_p)
+
     tables["T_ROLE"] = {
         "id": "表 7",
         "title": "各类合作方参与情况与项目跨年开展检验",
@@ -236,10 +242,19 @@ def build_all_tables():
         "widths": [0.255, 0.115, 0.165, 0.165, 0.165, 0.135],
         "aligns": ["l", "c", "c", "c", "c", "c"],
         "rows": t_role_rows,
-        "note": "注：同一项目可计入多类合作方，仅涉及1项的样本外合作高校未列入；占比差为有该类与无该类合作方项目跨年开展占比之差，p值来自同地区同高校类型精确分组检验，未作多重比较校正。",
+        "note": (
+            "注：同一项目可计入多类合作方，仅涉及1项的样本外合作高校未列入，占比差为有该类与无该类合作方项目跨年开展占比之差，"
+            "p值来自同地区同高校类型精确分组检验，未作多重比较校正。"
+            "全部46项中31项含正式校外合作或资助占67.4%、5项为跨法域正式共办占10.9%，"
+            "48家校外机构含社团13家、政府部门10家、科研院所8家、科普场馆6家、金融与公益6家、科技企业4家及样本外高校1所，"
+            f"其中{res_s34['partner_one_prj']}家仅涉1项、{res_s34['partner_rep'][0]}家重复参与、{len(res_s34['shared_partners'])}家服务同地区两所高校。"
+            f"{res_s34['npartner_n']}项合作项目的外部伙伴数与持续年数Spearman相关系数{float(res_s34['npartner_rho']):.2f}，p={float(res_s34['npartner_p']):.3f}。"
+            f"经费资助项目地区分布为香港{res_s34['fund_region']['香港'][0]}/{res_s34['fund_region']['香港'][1]}、"
+            f"澳门{res_s34['fund_region']['澳门'][0]}/{res_s34['fund_region']['澳门'][1]}、"
+            f"广东{res_s34['fund_region']['广东'][0]}/{res_s34['fund_region']['广东'][1]}。"
+        ),
     }
 
-    res_s34 = json.loads((S34_DIR / "results_section34.json").read_text(encoding="utf-8"))
     ks_raw = load_csv(S34_DIR / "project_keystone.csv")
     ks_short = {
         "P23": "科考船港澳研学",
@@ -263,6 +278,13 @@ def build_all_tables():
             f"{float(r['lcc_pct']):.1f}", f"{float(r['drop']):.1f}",
             str(r["comp"]), f"{float(r['effw']):.3f}",
         ])
+    t_ks_rows.append([
+        "仅去港科大2024年P23联系", "中山大学",
+        f"{float(res_s34['p23_one_year']['lcc_pct']):.1f}",
+        f"{float(res_s34['human']['lcc_pct']) - float(res_s34['p23_one_year']['lcc_pct']):.1f}",
+        str(res_s34["p23_one_year"]["comp"]),
+        f"{float(res_s34['p23_one_year']['effw']):.3f}",
+    ])
     rest_min = min(float(r["lcc_pct"]) for r in ks_raw[8:])
     rest_max = max(float(r["lcc_pct"]) for r in ks_raw[8:])
     tables["T_KEYSTONE"] = {
@@ -272,9 +294,15 @@ def build_all_tables():
         "widths": [0.312, 0.136, 0.168, 0.164, 0.085, 0.135],
         "aligns": ["l", "l", "c", "c", "c", "c"],
         "rows": t_ks_rows,
-        "midrules_after": [0],
+        "midrules_after": [0, 8],
         "bold_rows": [0, 1],
-        "note": f"注：基于59个人类行动者加权网络逐一移除单个项目测算，表内列出最大连通子图占比降幅最大的8项，其余38项移除后最大连通子图占比在{rest_min:.1f}%至{rest_max:.1f}%之间，其中{res_s34['loo_zero']}项退出不改变连通占比。",
+        "note": (
+            f"注：基于59个人类行动者加权网络逐一移除单个项目测算，表内列出最大连通子图占比降幅最大的8项及仅去掉香港科技大学2024年参加P23单年联系的情景，"
+            f"其余38项移除后最大连通子图占比在{rest_min:.1f}%至{rest_max:.1f}%之间，其中{res_s34['loo_zero']}项退出不改变连通占比。"
+            f"人类行动者网络加权中介中心性前三位为中山大学{float(res_s34['btw_human']['中山大学']):.3f}、"
+            f"香港科技大学{float(res_s34['btw_human']['香港科技大学']):.3f}、香港大学{float(res_s34['btw_human']['香港大学']):.3f}，"
+            f"节点强度前两位为澳门大学{res_s34['str_human']['澳门大学']}、香港中文大学{res_s34['str_human']['香港中文大学']}。"
+        ),
     }
 
     cf_map = {r["code"]: r for r in load_csv(S34_DIR / "carrier_profile.csv")}
@@ -304,13 +332,20 @@ def build_all_tables():
         t_cmat_rows.append(row)
     tables["T_CARRIER_MAT"] = {
         "id": "表 5",
-        "title": "非人载体的高校分布与两两同项共现矩阵",
+        "title": "非人载体的高校分布与两两同项搭配矩阵",
         "headers": ["载体编号与名称", "合计", "理/综"] + col_codes,
         "widths": [0.365, 0.055, 0.075] + [0.056] * 9,
         "aligns": ["l", "c", "c"] + ["c"] * 9,
         "rows": t_cmat_rows,
         "midrules_after": [2, 6],
-        "note": "注：前3行N01、N03、N04为器材类，中4行N05、N06、N07、N09为设施类，末3行N02、N08、N10为通用类；合计为使用该载体的项目数，理/综依次为理工科特色高校与综合性高校项目数；下三角数字为两类载体在同一项目中的共现次数，*表示高于1万次固定行列总数零模型均值超过2个标准差，†表示低于零模型均值超过2个标准差。",
+        "note": (
+            "注：前3行N01、N03、N04为器材类，中4行N05、N06、N07、N09为设施类，末3行N02、N08、N10为通用类，合计为使用该载体的项目数，理/综依次为理工科特色高校与综合性高校项目数。"
+            "下三角数字为两类载体在同一项目中的同时出现次数，*表示高于1万次固定行列总数零模型均值超过2个标准差，†表示低于零模型均值超过2个标准差。"
+            f"10类载体构成的非人行动者网络密度{float(res_s34['nonhuman']['dens']):.3f}，45对中{res_s34['linked_pairs']['obs']}对曾同项出现，"
+            f"零模型期望{float(res_s34['linked_pairs']['mean']):.1f}对、95%区间{int(res_s34['linked_pairs']['lo'])}至{int(res_s34['linked_pairs']['hi'])}对、p={float(res_s34['linked_pairs']['p']):.3f}。"
+            f"器材类与设施类跨组同时出现仅{res_s34['cross']['obs']}次、零模型期望{float(res_s34['cross']['mean']):.1f}次，"
+            f"器材类内部同时出现{res_s34['within_kit']['obs']}次、零模型期望{float(res_s34['within_kit']['mean']):.1f}次，两项偏离均满足p<0.001。"
+        ),
     }
 
     t_cfam_rows = []
@@ -321,15 +356,30 @@ def build_all_tables():
             r["group"], str(r["obs"]), f"{float(r['mean']):.1f}",
             f"{r['lo']}—{r['hi']}", p_str,
         ])
+    bst_p = float(res_s34["both_same_type"]["p"])
+    t_cfam_rows.append([
+        "同类型高校内重排两类兼用",
+        str(res_s34["both_same_type"]["obs"]),
+        f"{float(res_s34['both_same_type']['mean']):.1f}",
+        f"{res_s34['both_same_type']['lo']}—{res_s34['both_same_type']['hi']}",
+        "<0.001" if bst_p < 0.001 else f"{bst_p:.3f}",
+    ])
     tables["T_CARRIER_FAM"] = {
         "id": "表 6",
         "title": "器材类与设施类载体组合的实际分布与零模型检验",
         "headers": ["载体组合类别", "实际项目数/项", "零模型期望/项", "零模型95%区间/项", "双侧检验p值"],
-        "widths": [0.24, 0.19, 0.19, 0.21, 0.17],
+        "widths": [0.33, 0.16, 0.16, 0.19, 0.16],
         "aligns": ["l", "c", "c", "c", "c"],
         "rows": t_cfam_rows,
-        "bold_rows": [2],
-        "note": "注：不计通用类载体N02、N08、N10；零模型期望与95%区间由固定行列总数的Curveball算法模拟1万次计算得到。",
+        "midrules_after": [3],
+        "bold_rows": [2, 4],
+        "note": (
+            "注：不计通用类载体N02、N08、N10，零模型期望与95%区间由固定行列总数的Curveball算法模拟1万次计算得到。"
+            f"在将10类载体任意拆分为两组的全部{res_s34['blind']['n']}种方案中，器材类与设施类的分离偏离居第{res_s34['blind']['rank']}位，z={float(res_s34['blind']['z']):.2f}，多重校正后p={float(res_s34['blind']['p']):.3f}。"
+            f"理工科特色高校{res_s34['kit_types'][1]}项中{res_s34['kit_types'][0]}项用器材类，综合性高校{res_s34['site_types'][3]}项中{res_s34['site_types'][2]}项用设施类。"
+            f"未获资助项目中仅用设施类{res_s34['site_unf'][1]}项有{res_s34['site_unf'][0]}项跨年、仅用器材类{res_s34['kit_unf'][1]}项有{res_s34['kit_unf'][0]}项跨年，分组检验p={float(res_s34['unf_strat']):.3f}。"
+            f"获资助且仅用器材类{res_s34['kit_fund'][1]}项有{res_s34['kit_fund'][0]}项跨年，设施类内部N06共{len(n6_p)}项全部跨年、N05共{len(n5_p)}项有{n5_multi}项跨年。"
+        ),
     }
 
     n_single = sum(int(r["duration_years"]) == 1 for r in proj_raw)
@@ -351,14 +401,35 @@ def build_all_tables():
             lab.get(r["scenario"], r["scenario"]), f"{r['n']}/{r['m']}", r["W"], f"{float(r['dens']):.3f}",
             f"{float(r['lcc_pct']):.1f}", r["comp"], f"{float(r['effw']):.3f}", f"{float(r['Q']):.3f}",
         ])
+    own_d = res_s34["own"]
+    t4_rows.append([
+        "按使用高校拆分自有载体节点", f"{own_d['n']}/{own_d['m']}", str(own_d["W"]),
+        f"{float(own_d['dens']):.3f}", f"{float(own_d['lcc_pct']):.1f}", str(own_d["comp"]),
+        f"{float(own_d['effw']):.3f}", f"{float(own_d['Q']):.3f}",
+    ])
+    drop_gen_pct = 100.0 * (1.0 - float(sc_map["完整网络移除N10、N08、N02"]["effw"]) / float(res_s34["full"]["effw"]))
+    drop_p23_pct = 100.0 * (1.0 - float(sc_map["人网移除P23一个项目"]["effw"]) / float(res_s34["human"]["effw"]))
     tables["T4"] = {
         "id": "表 10",
         "title": "高校科技传播协同网络在不同情景下的结构指标",
         "headers": ["网络情景", "节点/联系", "总权重", "网络密度", "最大连通/%", "分支数", "全局效率", "模块度Q"],
-        "widths": [0.335, 0.098, 0.072, 0.092, 0.115, 0.072, 0.120, 0.096],
+        "widths": [0.390, 0.092, 0.068, 0.084, 0.106, 0.066, 0.106, 0.088],
         "aligns": ["l", "c", "c", "c", "c", "c", "c", "c"],
         "rows": t4_rows,
-        "note": "注：权重为共同参与项目的持续年数之和，网络密度为实际联系数占全部可能联系数之比，加权全局效率以权重倒数为边长计算任意两节点之间最短路径距离倒数的均值，模块度Q取200次Louvain社群划分的最大值；人类行动者网络移除P23时保留全部59个节点。",
+        "midrules_after": [9],
+        "note": (
+            "注：权重为共同参与项目的持续年数之和，网络密度为实际联系数占全部可能联系数之比，加权全局效率以权重倒数为边长计算任意两节点之间最短路径距离倒数的均值，模块度Q取200次Louvain社群划分的最大值，移除P23时保留全部59个节点。"
+            f"完整网络平均节点强度{float(res_s34['full']['mean_str']):.2f}、分{res_s34['comm_full']['n_comm']}个社群，去非人后平均节点强度{float(res_s34['human']['mean_str']):.2f}、分{res_s34['comm_human']['n_comm']}个社群。"
+            f"{res_s34['rewire']['n']}次随机重分配载体后网络仍全部连通，实际加权全局效率高于零模型均值{100 * float(res_s34['rewire']['gain']):.1f}%，p={float(res_s34['rewire']['eff']['p']):.3f}。"
+            f"移除通用类载体后全局效率降{drop_gen_pct:.1f}%，人网移除P23后降{drop_p23_pct:.1f}%。"
+            f"跨年与单年子网最大连通差随机拆分p={float(res_s34['split']['p']):.3f}，跨地区联系权重占比{float(res_s34['crossw']['pct_weight']):.1f}%对条数占比{float(res_s34['crossw']['pct_edges']):.1f}%重排p={float(res_s34['crossw']['p']):.3f}。"
+            f"高校载体相近度居前四分之一的{res_s34['sim_top']['n']}对中仅{res_s34['sim_top']['tied']}对合作，1万次QAP矩阵重排相关系数{float(res_s34['qap']['r']):.2f}，p={float(res_s34['qap']['p']):.3f}，"
+            f"其中港中大与澳大相近度{float(res_s34['sim_cuhk_um']['cosine']):.2f}、港科大与中大{float(res_s34['sim_hkust_sysu']['cosine']):.2f}，"
+            f"{res_s34['sim_top']['untied']}对相近未合作配对中{res_s34['sim_top']['untied_cross']}对跨区、{res_s34['sim_top']['lead_n']}对涉{res_s34['sim_top']['lead_uni']}。"
+            f"完整网络节点强度与中介中心性前三均为N10的{res_s34['str_full']['N10']}与{float(res_s34['btw_full']['N10']):.3f}、"
+            f"N08的{res_s34['str_full']['N08']}与{float(res_s34['btw_full']['N08']):.3f}、N02的{res_s34['str_full']['N02']}与{float(res_s34['btw_full']['N02']):.3f}，"
+            "N02、N04、N08、N10跨年占比差均在10个百分点内且分组检验p均大于0.46。"
+        ),
     }
 
     ag_raw = {r["group"]: r for r in load_csv(S34_DIR / "anchor_groups.csv")}
@@ -412,7 +483,16 @@ def build_all_tables():
         "rows": t_anc_rows,
         "midrules_after": [3, 6],
         "bold_rows": [9],
-        "note": "注：有依托指具备经费资助或专用设施任一条件；前4行为四类条件组合及比例95%置信区间，中3行为粤港澳各地区构成，末7行为单项、合并及更换设施界定或校正前编码的同地区同高校类型精确分组检验结果。",
+        "note": (
+            "注：有依托指具备经费资助或专用设施任一条件，前4行为四类条件组合及比例95%置信区间，中3行为粤港澳各地区构成，末7行为单项、合并及调整设施范围或校正前编码的同地区同高校类型精确分组检验结果。"
+            f"有依托与无依托项目跨年占比差为{float(res_s34['cp']['any']['diff']):.1f}个百分点，"
+            f"{res_s34['adj']['n3']}次主检验多重比较校正后p={float(res_s34['adj']['p3']):.3f}，"
+            f"全部{res_s34['adj']['n_all']}种单项与两两组合校正后p={float(res_s34['adj']['p_all']):.3f}，"
+            f"逐校剔除后方向一致、p值区间为{float(res_s34['anchor_loo']['p'][0]):.3f}至{float(res_s34['anchor_loo']['p'][1]):.3f}。"
+            f"香港跨年占比较广东高{100 * float(res_s34['kitagawa']['gap']):.1f}个百分点，其中{100 * float(res_s34['kitagawa']['comp']):.1f}个百分点对应有依托项目占比差异。"
+            f"2026年12月回查官网校正{res_s34['recode_n']}项年份编码，可访问官网的{res_s34['fu']['checked']}项中有依托与无依托查到2026年续办记录的比例为"
+            f"{res_s34['fu']['a'][0]}/{res_s34['fu']['a'][1]}与{res_s34['fu']['n'][0]}/{res_s34['fu']['n'][1]}，精确检验p={float(res_s34['fu']['fisher']):.3f}。"
+        ),
     }
 
     tables["T_CASE"] = {

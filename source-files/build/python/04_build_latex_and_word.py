@@ -100,6 +100,20 @@ def run_quality_audits(metadata, blocks, tables, cite_order, strict=False):
         if m_d:
             defensive_hits.append((loc, m_d, txt_no_cite[:90]))
 
+    body_quant_re = re.compile(r"\d+\.\d+|\d+\s*[%％]|百分点|(?<![A-Za-z])p\s*[=<]|(?<![A-Za-z])p值")
+    body_jargon_re = re.compile(r"共现|两分组|分化程度|分类较粗")
+    body_quant_hits = []
+    body_jargon_hits = []
+    for idx, b in enumerate(blocks):
+        if b["type"] == "para":
+            t_clean = HL_RE.sub(r"\1", CITE_RE.sub("", b["text"]))
+            mq = body_quant_re.findall(t_clean)
+            if mq:
+                body_quant_hits.append((f"para#{idx}", mq, t_clean[:80]))
+            mj = body_jargon_re.findall(t_clean)
+            if mj:
+                body_jargon_hits.append((f"para#{idx}", mj, t_clean[:80]))
+
     strip_re = re.compile(r"\[@[^\]]+\]|\[\[HL:|\]\]|\s+")
     abs_len = len(strip_re.sub("", metadata["abstract_cn"]))
     body_len = sum(len(strip_re.sub("", b["text"])) for b in blocks if b["type"] == "para")
@@ -116,6 +130,8 @@ def run_quality_audits(metadata, blocks, tables, cite_order, strict=False):
     print("=== MANUSCRIPT QUALITY AUDIT (ORIGINAL-TYPOGRAPHY / STRICT MODE) ===")
     print(f"  Abstract length (chars):     {abs_len}")
     print(f"  Abstract quant/pct hits:     {len(abs_quant_hits)} {abs_quant_hits[:6]}")
+    print(f"  Body prose quant/p hits:     {len(body_quant_hits)} {body_quant_hits[:6]}")
+    print(f"  Body prose jargon hits:      {len(body_jargon_hits)} {body_jargon_hits[:6]}")
     print(f"  Total body prose length:     {body_len} chars")
     print(f"  Cited unique refs:           {len(cite_order)} / {len(REF_DB)} in REF_DB")
     print(f"  Unused refs ({len(unused_refs)}):             {unused_refs}")
@@ -126,6 +142,8 @@ def run_quality_audits(metadata, blocks, tables, cite_order, strict=False):
     if strict:
         assert 300 <= abs_len <= 500, f"[STRICT] Abstract length {abs_len} outside 300-500"
         assert len(abs_quant_hits) == 0, f"[STRICT] Quantitative metrics/% in abstract: {abs_quant_hits}"
+        assert len(body_quant_hits) == 0, f"[STRICT] Quantitative metrics/p/% in body prose: {body_quant_hits}"
+        assert len(body_jargon_hits) == 0, f"[STRICT] Banned jargon in body prose: {body_jargon_hits}"
         assert len(missing_pdfs) == 0, f"[STRICT] Missing local PDFs: {missing_pdfs}"
         assert len(unused_refs) == 0, f"[STRICT] Unused refs: {unused_refs}"
         assert len(punct_hits) == 0, f"[STRICT] Parentheses/【】 found: {punct_hits}"
