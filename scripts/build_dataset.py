@@ -30,22 +30,31 @@ EXCERPTS_DIR.mkdir(parents=True, exist_ok=True)
 
 DOC_REGISTRY = [
     {
+        "docCode": "M_ORIG",
+        "group": "original",
+        "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（原稿 _original.docx 导出 PDF）",
+        "authors": "基准原稿（6 校 20 项）",
+        "venue": "A4 单栏原稿，17 页 · 含表 1–7、附表 A1、图 1–2",
+        "relPath": "docs/main/manuscript_original.pdf",
+        "sourceNote": "原稿考题主入口唯一基准原件：涵盖 6 所理工科特色高校 20 项公开项目、全部 156 句正文、8 张表格与 2 幅机制框图。",
+    },
+    {
         "docCode": "M_LATEX",
         "group": "manuscript",
-        "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版期刊排版稿）",
-        "authors": "匿名研究稿（新版）",
-        "venue": "《科技管理研究》新版排版稿，10 页",
+        "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
+        "authors": "匿名改写稿（11 校 46 项）",
+        "venue": "沿用原稿 A4 单栏黑体加宋体版式，19 页",
         "relPath": "docs/main/manuscript_latex.pdf",
-        "sourceNote": "新版定稿：全部保留术语均由本地 10 篇文献 16 张黄色高亮截图作证，涵盖 Curveball 1 万次零模型、23436 种载体分组枚举、3 次与 55 种多重比较校正、地区差距拆解、2026 年 12 月回查校正与载体相近度检验。",
+        "sourceNote": "新版 11 校 46 项定稿：采用与原稿一致的 A4 单栏黑体加宋体版式，含 6 幅黑白灰度期刊图、5 张三线表、附表 A1 与 14 篇核心文献。",
     },
     {
         "docCode": "M_REPORT",
         "group": "manuscript",
-        "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版高亮佐证报告）",
-        "authors": "匿名研究报告（新版）",
-        "venue": "带 10 篇原件 16 张高亮佐证研究报告，24 页",
+        "title": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏高亮研究报告）",
+        "authors": "匿名研究报告（11 校 46 项）",
+        "venue": "沿用原稿单栏版式带 14 篇原件 24 张高亮图与 43 张高校官网截图，35 页",
         "relPath": "docs/main/manuscript_report.pdf",
-        "sourceNote": "新版同源佐证报告，嵌入全部 10 篇本地核心文献的 16 张原文黄色高亮截图（含多重比较校正等 4 张术语依据图）与 4 幅 600-DPI 高清分析图。",
+        "sourceNote": "新版同源研究报告，采用原稿 A4 单栏黑体加宋体版式，嵌入全部 14 篇核心文献的 24 张原文黄色高亮截图、6 幅黑白分析图及附录 A 全部 46 项高校官网页面核对卡。",
     },
     {
         "docCode": "R01",
@@ -135,7 +144,43 @@ DOC_REGISTRY = [
         "authors": "Zachary P. Neal",
         "venue": "PLOS ONE, 2022, 17(5): e0269137",
         "relPath": "docs/refs/R10_neal_2022_backbone_r_package.pdf",
-        "sourceNote": "新版新增核心参考文献 [8]，揭示二部投影连边膨胀机制与行列边际度信息缺失，支撑主稿二部共现随机对照设计。",
+        "sourceNote": "新版新增核心参考文献，揭示二部投影连边膨胀机制、高密度遮蔽效应与多重比较校正。",
+    },
+    {
+        "docCode": "R11",
+        "group": "reference",
+        "title": "如何提升高校教师的科普意愿：环境、资源、成本与满足感",
+        "authors": "谢起慧, 李苏蕊, 韩宇珊, 等",
+        "venue": "科普研究, 2023, 18(01): 60-69",
+        "relPath": "docs/refs/R11_xie_2023_university_teachers_scipop.pdf",
+        "sourceNote": "新版核心参考文献，考察高校教师科普意愿、高校科普资源开发与高校实验室科技资源科普化。",
+    },
+    {
+        "docCode": "R12",
+        "group": "reference",
+        "title": "建设高质量科普体系服务构建新发展格局——中国科协九大以来我国科普事业发展成就巡礼",
+        "authors": "郑念, 王唯滢",
+        "venue": "科技导报, 2021, 39(10): 25-33",
+        "relPath": "docs/refs/R12_zheng_2021_high_quality_scipop.pdf",
+        "sourceNote": "新版核心参考文献，总结数字化科普资源共建共享及高等院校、科研机构与企业协同推进科普平台共建。",
+    },
+    {
+        "docCode": "R13",
+        "group": "reference",
+        "title": "Notes on the theory of the actor-network: ordering, strategy, and heterogeneity",
+        "authors": "John Law",
+        "venue": "Systems Practice, 1992, 5(4): 379-393",
+        "relPath": "docs/refs/R13_law_1992_notes_on_ant.pdf",
+        "sourceNote": "新版核心参考文献，阐释行动者网络理论源于科技社会学并将科学实践视为异质工程的经典论述。",
+    },
+    {
+        "docCode": "R14",
+        "group": "reference",
+        "title": "粤港澳大湾区建设国际科技创新中心的战略思考",
+        "authors": "叶玉瑶, 王景诗, 吴康敏, 等",
+        "venue": "热带地理, 2020, 40(01): 27-39",
+        "relPath": "docs/refs/R14_ye_2020_gba_innovation_center.pdf",
+        "sourceNote": "原稿参考文献 [16]（新版 [1]），剖析粤港澳大湾区创新要素集聚及跨法域制度障碍与协同需求。",
     },
     {
         "docCode": "L01",
@@ -203,17 +248,18 @@ DOC_REGISTRY = [
 ]
 
 SOURCE_FILES_META = [
-    ("build/r/02_network_analysis.R", "r", "R (igraph) 基础网络独立复核脚本", [12]),
-    ("build/r/03_translation_synergy_analysis.R", "r", "第 3–4 节统计检验、Curveball 零模型与协同网络唯一计算脚本", [12]),
-    ("build/r/04_generate_figures.R", "r", "图 1 至图 4 高清 600-DPI 绘图脚本", [13]),
-    ("build/python/06_verify_section34.py", "python", "独立纯 NumPy/SciPy 跨平台复核脚本", [13]),
-    ("build/python/01_build_and_analyze_ant_data.py", "python", "46 项编码主表、五维文本分析与主网络构建脚本", [14]),
-    ("build/python/manuscript_content.py", "python", "三稿同源正文信源与启动断言模块", [14]),
-    ("build/python/manuscript_refs_and_tables.py", "python", "10 篇本地文献注册表与全部三线表动态生成模块", [14]),
-    ("build/python/04_build_latex_and_word.py", "python", "期刊 LaTeX 与单栏 Word 同源排版及规范检查脚本", [14]),
-    ("build/python/05_build_highlighted_report.py", "python", "高亮佐证研究报告自动分节组装脚本", [14]),
-    ("build/python/05a_crop_evidence_and_terms.py", "python", "本地文献 PDF 原文黄色高亮防断字裁切引擎", [14]),
-    ("build/latex/journal/manuscript_journal.tex", "latex", "新版《科技管理研究》XeLaTeX 完整源文件", [1, 2, 3, 4, 5, 6, 7]),
+    ("build/r/02_network_analysis.R", "r", "R (igraph) 基础网络独立复核脚本", [20]),
+    ("build/r/03_translation_synergy_analysis.R", "r", "第 3–4 节统计检验、Curveball 零模型与协同网络唯一计算脚本", [20]),
+    ("build/r/04_generate_figures.R", "r", "图 1 至图 4 高清 600-DPI 绘图脚本", [21]),
+    ("build/python/06_verify_section34.py", "python", "独立纯 NumPy/SciPy 跨平台复核脚本", [21]),
+    ("build/python/01_build_and_analyze_ant_data.py", "python", "46 项编码主表、五维文本分析与主网络构建脚本", [22]),
+    ("build/python/manuscript_content.py", "python", "三稿同源正文信源与启动断言模块", [22]),
+    ("build/python/manuscript_refs_and_tables.py", "python", "14 篇核心文献注册表与全部三线表动态生成模块", [22]),
+    ("build/python/04_build_latex_and_word.py", "python", "原稿单栏版式 LaTeX 与 Word 同源排版及规范检查脚本", [22]),
+    ("build/python/04b_build_mechanism_diagrams.py", "python", "纯黑白灰度矢量转译过程与双重转译机制框图生成脚本", [22]),
+    ("build/python/05_build_highlighted_report.py", "python", "原稿单栏版式高亮研究报告与 46 项官网截图自动拼装脚本", [22]),
+    ("build/python/05a_crop_evidence_and_terms.py", "python", "本地文献 PDF 原文黄色高亮防断字裁切引擎", [22]),
+    ("build/latex/journal/manuscript_journal.tex", "latex", "新版单栏 XeLaTeX 完整源文件", [9, 10, 11, 12, 13, 14, 15]),
 ]
 
 DOC_BY_CODE = {d["docCode"]: d for d in DOC_REGISTRY}
@@ -459,6 +505,9 @@ def remap_paper_ids(papers, questions, id_offset):
 
 
 def main():
+    from q_original_part1 import ORIGINAL_PAPERS_PART1, ORIGINAL_QUESTIONS_PART1, ORIG_SENT_BY_ID
+    from q_original_part2 import ORIGINAL_PAPERS_PART2, ORIGINAL_QUESTIONS_PART2
+    from q_original_visuals import ORIGINAL_VISUAL_PAPERS, ORIGINAL_VISUAL_QUESTIONS
     from q_revised_part1 import REVISED_PAPERS_PART1, REVISED_QUESTIONS_PART1, SENT_BY_ID
     from q_revised_part2 import REVISED_PAPERS_PART2, REVISED_QUESTIONS_PART2
     from q_tables_figures import TABLE_FIGURE_PAPERS, TABLE_FIGURE_QUESTIONS, REVISED_PROOF_CHAINS
@@ -468,41 +517,56 @@ def main():
     from q_new_references import NEW_REFERENCE_PAPERS, NEW_REFERENCE_QUESTIONS
     from q_lectures import LECTURE_PAPERS, LECTURE_QUESTIONS
 
-    # Remap C01-C03 (11..13 -> 12..14), R01-R07 (8..14 -> 15..21), R08-R10 (21..23 -> 22..24), L01-L03 (15..17 -> 25..27)
-    code_papers, code_qs = remap_paper_ids(CODE_PAPERS, CODE_QUESTIONS, +1)
-    ref_old_papers, ref_old_qs = remap_paper_ids(REFERENCE_PAPERS, REFERENCE_QUESTIONS, +7)
-    ref_new_papers, ref_new_qs = remap_paper_ids(NEW_REFERENCE_PAPERS, NEW_REFERENCE_QUESTIONS, +1)
-    lec_papers, lec_qs = remap_paper_ids(LECTURE_PAPERS, LECTURE_QUESTIONS, +10)
+    # Original papers occupy IDs 1..8 (O01-O08)
+    orig_papers = ORIGINAL_PAPERS_PART1 + ORIGINAL_PAPERS_PART2 + ORIGINAL_VISUAL_PAPERS
+    orig_qs = ORIGINAL_QUESTIONS_PART1 + ORIGINAL_QUESTIONS_PART2 + ORIGINAL_VISUAL_QUESTIONS
+
+    # Extended papers occupy IDs 9..35:
+    # V01-V11 (1..11 -> 9..19), C01-C03 (11..13 -> 20..22), R01-R07 (8..14 -> 23..29), R08-R10 (21..23 -> 30..32), L01-L03 (15..17 -> 33..35)
+    v1_papers, v1_qs = remap_paper_ids(REVISED_PAPERS_PART1, REVISED_QUESTIONS_PART1, +8)
+    v2_papers, v2_qs = remap_paper_ids(REVISED_PAPERS_PART2, REVISED_QUESTIONS_PART2, +8)
+    tf_papers, tf_qs = remap_paper_ids(TABLE_FIGURE_PAPERS, TABLE_FIGURE_QUESTIONS, +8)
+    ef_papers, ef_qs = remap_paper_ids(EVIDENCE_FIGURE_PAPERS, EVIDENCE_FIGURE_QUESTIONS, +8)
+    code_papers, code_qs = remap_paper_ids(CODE_PAPERS, CODE_QUESTIONS, +9)
+    ref_old_papers, ref_old_qs = remap_paper_ids(REFERENCE_PAPERS, REFERENCE_QUESTIONS, +15)
+    ref_new_papers, ref_new_qs = remap_paper_ids(NEW_REFERENCE_PAPERS, NEW_REFERENCE_QUESTIONS, +9)
+    lec_papers, lec_qs = remap_paper_ids(LECTURE_PAPERS, LECTURE_QUESTIONS, +18)
 
     all_papers_spec = (
-        REVISED_PAPERS_PART1
-        + REVISED_PAPERS_PART2
-        + TABLE_FIGURE_PAPERS
-        + EVIDENCE_FIGURE_PAPERS
+        orig_papers
+        + v1_papers
+        + v2_papers
+        + tf_papers
+        + ef_papers
         + code_papers
         + ref_old_papers
         + ref_new_papers
         + lec_papers
     )
     all_questions_spec = (
-        REVISED_QUESTIONS_PART1
-        + REVISED_QUESTIONS_PART2
-        + TABLE_FIGURE_QUESTIONS
-        + EVIDENCE_FIGURE_QUESTIONS
+        orig_qs
+        + v1_qs
+        + v2_qs
+        + tf_qs
+        + ef_qs
         + code_qs
         + ref_old_qs
         + ref_new_qs
         + lec_qs
     )
 
-    # Assert contiguous unique paper IDs 1..27
+    # Assert contiguous unique paper IDs 1..35
     pids = [p["id"] for p in all_papers_spec]
     assert pids == list(range(1, len(all_papers_spec) + 1)), f"Non-contiguous paper IDs: {pids}"
 
-    # Assert 100% revised manuscript sentence coverage (140/140)
-    covered_sids = {q["sentenceId"] for q in all_questions_spec if q.get("sentenceId")}
+    # Assert 100% original sentence coverage (156/156) AND 100% revised sentence coverage (153/153)
+    covered_orig_sids = {q["sentenceId"] for q in orig_qs if q.get("sentenceId")}
+    assert covered_orig_sids == set(ORIG_SENT_BY_ID.keys()), (
+        f"Original sentence coverage gap! {len(covered_orig_sids)}/{len(ORIG_SENT_BY_ID)}; missing={sorted(set(ORIG_SENT_BY_ID) - covered_orig_sids)}"
+    )
+    covered_sids = {q["sentenceId"] for q in (v1_qs + v2_qs) if q.get("sentenceId")}
     assert covered_sids == set(SENT_BY_ID.keys()), (
-        f"Sentence coverage gap! {len(covered_sids)}/{len(SENT_BY_ID)}; missing={sorted(set(SENT_BY_ID) - covered_sids)}"
+        f"Revised sentence coverage gap! {len(covered_sids)}/{len(SENT_BY_ID)}; missing={sorted(set(SENT_BY_ID) - covered_sids)}"
     )
 
     # Cache-aware crop generation: reuse existing content-addressed crops & clean stale ones at end
@@ -758,10 +822,20 @@ def main():
     missing_from_questions = sorted({f.name for f in stim_files} - used_stim_names)
     assert not missing_from_questions, f"Stimulus PNGs not assigned to any question: {missing_from_questions}"
 
+    orig_stim_names = {
+        pathlib.Path(simg["imageUrl"]).name
+        for q in orig_qs
+        for simg in q.get("stemImages", [])
+    }
+
     dataset = {
         "summary": {
             "sourceTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径",
             "totalPapers": len(built_papers),
+            "originalPaperCount": sum(1 for p in built_papers if p["group"] == "original"),
+            "originalQuestionCount": len(orig_qs),
+            "originalSentenceCoverage": len(covered_orig_sids),
+            "originalStimulusCount": len(orig_stim_names),
             "manuscriptPaperCount": sum(1 for p in built_papers if p["group"] == "manuscript"),
             "codePaperCount": sum(1 for p in built_papers if p["group"] == "code"),
             "referencePaperCount": sum(1 for p in built_papers if p["group"] == "reference"),
@@ -785,8 +859,9 @@ def main():
     out_json = PUB_DIR / "mock-exams.json"
     out_json.write_text(json.dumps(dataset, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"BUILT mock-exams.json: {len(built_papers)} papers, {len(built_questions)} questions "
-        f"({len(covered_sids)}/{len(SENT_BY_ID)} revised sentences!), {len(documents)} PDFs, {len(source_files)} source files, "
+        f"BUILT mock-exams.json: {len(built_papers)} papers ({len(orig_papers)} orig + {len(built_papers)-len(orig_papers)} ext), "
+        f"{len(built_questions)} questions ({len(covered_orig_sids)}/{len(ORIG_SENT_BY_ID)} orig sents, "
+        f"{len(covered_sids)}/{len(SENT_BY_ID)} revised sents), {len(documents)} PDFs, {len(source_files)} source files, "
         f"{len(stim_files)} stimuli, {unique_crops} unique amber crops. Match stats: {status_counts}"
     )
 

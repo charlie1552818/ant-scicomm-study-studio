@@ -138,14 +138,19 @@ if (fs.existsSync(stimDir)) {
   }
 }
 
+const origCov = dataset.summary?.originalSentenceCoverage || 0;
+if (origCov !== 156) {
+  console.error(`EXPECTED 156/156 original sentence coverage, got ${origCov}`);
+  process.exit(1);
+}
 const sentenceCov = dataset.summary?.revisedSentenceCoverage || 0;
-if (sentenceCov !== 140) {
-  console.error(`EXPECTED 140/140 revised sentence coverage, got ${sentenceCov}`);
+if (sentenceCov !== 156) {
+  console.error(`EXPECTED 156/156 revised sentence coverage, got ${sentenceCov}`);
   process.exit(1);
 }
 
 console.log(
-  `Verified ${dataset.papers.length} papers, ${dataset.questions.length} questions (${sentenceCov}/140 sentences), ` +
+  `Verified ${dataset.papers.length} papers, ${dataset.questions.length} questions (${origCov}/156 orig + ${sentenceCov}/156 revised sentences), ` +
     `${(dataset.documents || []).length} PDFs, ${(dataset.sourceFiles || []).length} source files, ` +
     `${usedStimulusNames.size} stimuli (unreferenced=${unreferencedStimuli}), ` +
     `${formulas} KaTeX formulas (${katexErrors} errors), missingProvenance=${missingProvenance}, ` +

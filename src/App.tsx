@@ -5,6 +5,7 @@ import {
   CloudMoon,
   GitBranch,
   Keyboard,
+  Layers,
   Library,
   Moon,
   RefreshCw,
@@ -45,16 +46,18 @@ const NAV_ITEMS: Array<{
   shortLabel: string;
   icon: typeof BookOpenCheck;
 }> = [
-  { id: 'mockbank', label: '在线刷题', shortLabel: '刷题', icon: BookOpenCheck },
+  { id: 'original', label: '原稿考题', shortLabel: '原稿', icon: BookOpenCheck },
+  { id: 'extended', label: '拓展题库', shortLabel: '拓展', icon: Layers },
   { id: 'proofmap', label: '推导链与待测问题', shortLabel: '推导', icon: GitBranch },
   { id: 'library', label: '原件与源码库', shortLabel: '原件', icon: Library },
 ];
 
 function readInitialView(): AppView {
-  if (typeof window === 'undefined') return 'mockbank';
+  if (typeof window === 'undefined') return 'original';
   const v = new URLSearchParams(window.location.search).get('view');
-  if (v === 'proofmap' || v === 'library' || v === 'mockbank') return v;
-  return 'mockbank';
+  if (v === 'original' || v === 'extended' || v === 'proofmap' || v === 'library') return v;
+  if (v === 'mockbank') return 'original';
+  return 'original';
 }
 
 function MiniProgressRing({ value, max, size = 20 }: { value: number; max: number; size?: number }) {
@@ -172,7 +175,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (view !== 'mockbank') setMobileQuizFocus(false);
+    if (view !== 'original' && view !== 'extended') setMobileQuizFocus(false);
   }, [view]);
 
   useEffect(() => {
@@ -238,20 +241,47 @@ export function App() {
     });
   }, []);
 
+  const originalDataset = useMemo<StudyDataset | null>(() => {
+    if (!dataset) return null;
+    const papers = dataset.papers.filter((p) => p.group === 'original');
+    const paperIds = new Set(papers.map((p) => p.id));
+    const questions = dataset.questions.filter((q) => paperIds.has(q.paperId));
+    return {
+      ...dataset,
+      papers,
+      questions,
+    };
+  }, [dataset]);
+
+  const extendedDataset = useMemo<StudyDataset | null>(() => {
+    if (!dataset) return null;
+    const papers = dataset.papers.filter((p) => p.group !== 'original');
+    const paperIds = new Set(papers.map((p) => p.id));
+    const questions = dataset.questions.filter((q) => paperIds.has(q.paperId));
+    return {
+      ...dataset,
+      papers,
+      questions,
+    };
+  }, [dataset]);
+
   const handleJumpQuestion = useCallback(
     (qid: string) => {
-      switchView('mockbank');
+      const targetQ = dataset?.questions.find((q) => q.id === qid);
+      const targetPaper = targetQ ? dataset?.papers.find((p) => p.id === targetQ.paperId) : null;
+      switchView(targetPaper?.group === 'original' ? 'original' : 'extended');
       setJumpQuestionId(qid);
     },
-    [switchView],
+    [dataset, switchView],
   );
 
   const handleSelectPaperFromLibrary = useCallback(
     (paperId: number) => {
-      switchView('mockbank');
+      const targetPaper = dataset?.papers.find((p) => p.id === paperId);
+      switchView(targetPaper?.group === 'original' ? 'original' : 'extended');
       setJumpPaperId(paperId);
     },
-    [switchView],
+    [dataset, switchView],
   );
 
   const handleOpenEvidencePdf = useCallback((ev: EvidenceItem) => {
@@ -361,20 +391,30 @@ export function App() {
   }, [quickQuery, dataset]);
 
   const topbarStats = useMemo(() => {
-    const total = dataset?.questions.length || 0;
+    const scopeDs = view === 'extended' ? extendedDataset : view === 'original' ? originalDataset : dataset;
+    const total = scopeDs?.questions.length || 0;
     const now = Date.now();
     let done = 0;
     let due = 0;
-    if (dataset) {
-      for (const q of dataset.questions) {
+    let origDue = 0;
+    if (scopeDs) {
+      for (const q of scopeDs.questions) {
         if (practice.doneKeys[q.id]) done++;
+      }
+    }
+    if (dataset) {
+      const origPids = new Set(dataset.papers.filter((p) => p.group === 'original').map((p) => p.id));
+      for (const q of dataset.questions) {
         const nextDue = practice.srsNextDue[q.id];
-        if (nextDue !== undefined && nextDue <= now) due++;
+        if (nextDue !== undefined && nextDue <= now) {
+          due++;
+          if (origPids.has(q.paperId)) origDue++;
+        }
       }
     }
     const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-    return { total, done, due, pct };
-  }, [dataset, practice.doneKeys, practice.srsNextDue]);
+    return { total, done, due, origDue, pct };
+  }, [view, originalDataset, extendedDataset, dataset, practice.doneKeys, practice.srsNextDue]);
 
   const nextTheme = THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
   const themeTooltip = `当前：${THEME_META[theme].label}（${
@@ -398,7 +438,7 @@ export function App() {
             <button
               type="button"
               className="brand-link"
-              onClick={() => switchView('mockbank')}
+              onClick={() => switchView('original')}
             >
               <span className="brand-stamp" aria-hidden="true">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
@@ -454,7 +494,7 @@ export function App() {
                 type="button"
                 className="srs-due-pill num"
                 onClick={() => {
-                  switchView('mockbank');
+                  switchView(topbarStats.origDue > 0 ? 'original' : 'extended');
                   setJumpTab('srs');
                 }}
                 title="点击前往今日待复习题目"
@@ -467,7 +507,7 @@ export function App() {
               <button
                 type="button"
                 className="progress-widget hide-mobile"
-                onClick={() => switchView('mockbank')}
+                onClick={() => switchView(view === 'extended' ? 'extended' : 'original')}
                 title={`已练习 ${topbarStats.done}/${topbarStats.total} · ${topbarStats.pct}%`}
               >
                 <MiniProgressRing value={topbarStats.done} max={topbarStats.total} />
@@ -521,13 +561,36 @@ export function App() {
 
         {!dataset && !dataError && (
           <div className="panel empty-state">
-            正在加载新版论文 140 句挖空题、图表素材、10 篇核心文献、7 份讲义与 10 份本地源码题库…
+            正在加载原稿考题与拓展题库数据…
           </div>
         )}
 
-        {dataset && view === 'mockbank' && (
+        {originalDataset && view === 'original' && (
           <MockExamBank
-            dataset={dataset}
+            key="original"
+            zone="original"
+            dataset={originalDataset}
+            practice={practice}
+            onChangePractice={handleChangePractice}
+            onZoomEvidence={setZoomItem}
+            onOpenEvidencePdf={handleOpenEvidencePdf}
+            onOpenDocument={handleOpenDocument}
+            onOpenCodeJump={handleOpenCodeJump}
+            jumpQuestionId={jumpQuestionId}
+            onClearJump={() => setJumpQuestionId(null)}
+            jumpPaperId={jumpPaperId}
+            onClearJumpPaper={() => setJumpPaperId(null)}
+            jumpTab={jumpTab}
+            onClearJumpTab={() => setJumpTab(null)}
+            onQuizFocusChange={setMobileQuizFocus}
+          />
+        )}
+
+        {extendedDataset && view === 'extended' && (
+          <MockExamBank
+            key="extended"
+            zone="extended"
+            dataset={extendedDataset}
             practice={practice}
             onChangePractice={handleChangePractice}
             onZoomEvidence={setZoomItem}

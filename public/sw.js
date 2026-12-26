@@ -1,6 +1,6 @@
 /* Service Worker for ANT SciComm Study Studio (PWA Offline Support) */
-const SHELL_CACHE = 'ant-scicomm-shell-v6';
-const RUNTIME_CACHE = 'ant-scicomm-runtime-v6';
+const SHELL_CACHE = 'ant-scicomm-shell-v7';
+const RUNTIME_CACHE = 'ant-scicomm-runtime-v7';
 
 const PRECACHE_URLS = [
   './',

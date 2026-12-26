@@ -110,6 +110,7 @@ def run_quality_audits(metadata, blocks, tables, cite_order, strict=False):
 
     abs_len = cn_len(metadata["abstract_cn"])
     body_len = sum(cn_len(b["text"]) for b in blocks if b["type"] == "para")
+    abs_quant_hits = re.findall(r"\d+\.\d+|\d+\s*[%％]|p\s*[=<]|[%％]", metadata["abstract_cn"] + " " + metadata["abstract_en"], flags=re.I)
 
     missing_pdfs = []
     for k in cite_order:
@@ -119,8 +120,9 @@ def run_quality_audits(metadata, blocks, tables, cite_order, strict=False):
 
     unused_refs = [k for k in REF_DB if k not in cite_order]
 
-    print("=== MANUSCRIPT QUALITY AUDIT (ZERO-GREEN / STRICT MODE) ===")
+    print("=== MANUSCRIPT QUALITY AUDIT (ORIGINAL-TYPOGRAPHY / STRICT MODE) ===")
     print(f"  Abstract length (chars):     {abs_len}")
+    print(f"  Abstract quant/pct hits:     {len(abs_quant_hits)} {abs_quant_hits[:6]}")
     print(f"  Total body prose length:     {body_len} chars")
     print(f"  Cited unique refs:           {len(cite_order)} / {len(REF_DB)} in REF_DB")
     print(f"  Unused refs ({len(unused_refs)}):             {unused_refs}")
@@ -129,6 +131,8 @@ def run_quality_audits(metadata, blocks, tables, cite_order, strict=False):
     print(f"  Defensive/banned hits ({len(defensive_hits)}):   {defensive_hits[:6]}")
 
     if strict:
+        assert 300 <= abs_len <= 500, f"[STRICT] Abstract length {abs_len} outside 300-500"
+        assert len(abs_quant_hits) == 0, f"[STRICT] Quantitative metrics/% in abstract: {abs_quant_hits}"
         assert len(missing_pdfs) == 0, f"[STRICT] Missing local PDFs: {missing_pdfs}"
         assert len(unused_refs) == 0, f"[STRICT] Unused refs: {unused_refs}"
         assert len(punct_hits) == 0, f"[STRICT] Parentheses/【】 found: {punct_hits}"
@@ -154,7 +158,7 @@ def tex_escape(s):
     return s
 
 
-def render_para_tex(text):
+def render_para_tex(text, sup_cite=True):
     parts = []
     pos = 0
     for m in CITE_RE.finditer(text):
@@ -162,7 +166,10 @@ def render_para_tex(text):
         if seg:
             parts.append(tex_escape(seg))
         keys = [k.strip().lstrip("@") for k in m.group(1).split(";")]
-        parts.append(f"\\cite{{{','.join(keys)}}}")
+        if sup_cite:
+            parts.append(f"\\upcite{{{','.join(keys)}}}")
+        else:
+            parts.append(f"\\cite{{{','.join(keys)}}}")
         pos = m.end()
     tail = text[pos:]
     if tail:
@@ -182,14 +189,16 @@ def make_tex_table(tbl, label_key, rows_override=None, title_override=None, show
     spec = "@{}" + "".join(col_specs) + "@{}"
 
     tbl_num = tbl["id"].replace("表", "").replace("附", "").strip()
+    fsize = r"\fontsize{8.0pt}{10.0pt}\selectfont" if ncols >= 9 else r"\fontsize{9.0pt}{11.5pt}\selectfont"
     lines = [
-        r"\begin{table*}[htbp]",
+        r"\begin{table}[htbp]",
         r"\centering",
         f"\\renewcommand{{\\thetable}}{{{tbl_num}}}",
         f"\\caption{{{tex_escape(title)}}}",
         f"\\label{{tab:{label_key}}}",
-        r"\stmrtablesize",
+        fsize,
         r"\setlength{\tabcolsep}{3.0pt}",
+        r"\renewcommand{\arraystretch}{1.12}",
         f"\\begin{{tabularx}}{{\\textwidth}}{{{spec}}}",
         r"\toprule",
         " & ".join(f"\\textbf{{{tex_escape(h)}}}" for h in tbl["headers"]) + r" \\",
@@ -205,36 +214,142 @@ def make_tex_table(tbl, label_key, rows_override=None, title_override=None, show
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabularx}")
     if show_note and tbl.get("note"):
-        lines.append(f"\\stmrtablenote{{{tex_escape(tbl['note'])}}}")
-    lines.append(r"\end{table*}")
+        note_str = tbl["note"]
+        if note_str.startswith("注："):
+            lines.append(f"\\origtabnote{{\\textbf{{注：}}{tex_escape(note_str[2:])}}}")
+        else:
+            lines.append(f"\\origtabnote{{{tex_escape(note_str)}}}")
+    lines.append(r"\end{table}")
+    return "\n".join(lines)
+
+
+def make_tex_appendix_longtable(tbl):
+    ncols = len(tbl["headers"])
+    # 14.66cm printable width minus 12*2.2pt (~0.93cm) tabcolsep -> 13.55cm pure column budget (0pt overfull)
+    widths_cm = [round(13.55 * w, 2) for w in tbl["widths"]]
+    col_specs = []
+    for wcm, al in zip(widths_cm, tbl["aligns"]):
+        align_cmd = r"\centering\arraybackslash" if al == "c" else r"\raggedright\arraybackslash"
+        col_specs.append(f">{{\\arraybackslash{align_cmd}}}p{{{wcm:.2f}cm}}")
+    spec = "@{}" + "".join(col_specs) + "@{}"
+
+    hdr_line = " & ".join(f"\\textbf{{{tex_escape(h)}}}" for h in tbl["headers"]) + r" \\"
+    lines = [
+        r"{\fontsize{8.0pt}{10.5pt}\selectfont",
+        r"\setlength{\tabcolsep}{2.2pt}",
+        r"\renewcommand{\arraystretch}{1.08}",
+        r"\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}",
+        f"\\begin{{longtable}}{{{spec}}}",
+        f"\\caption*{{\\fontsize{{10.5pt}}{{13.1pt}}\\selectfont\\bfseries 附表\\,A1\\quad {tex_escape(tbl['title'])}}}\\\\",
+        r"\toprule",
+        hdr_line,
+        r"\midrule",
+        r"\endfirsthead",
+        f"\\multicolumn{{{ncols}}}{{@{{}}l}}{{\\fontsize{{9.5pt}}{{12pt}}\\selectfont\\bfseries 续附表\\,A1}}\\\\",
+        r"\toprule",
+        hdr_line,
+        r"\midrule",
+        r"\endhead",
+        r"\bottomrule",
+        r"\endfoot",
+    ]
+    for row in tbl["rows"]:
+        lines.append(" & ".join(tex_escape(c) for c in row) + r" \\")
+    lines.append(r"\end{longtable}}")
+    if tbl.get("note"):
+        note_str = tbl["note"]
+        if note_str.startswith("注："):
+            lines.append(f"\\origtabnote{{\\textbf{{注：}}{tex_escape(note_str[2:])}}}")
+        else:
+            lines.append(f"\\origtabnote{{{tex_escape(note_str)}}}")
     return "\n".join(lines)
 
 
 def build_latex(metadata, blocks, tables, cite_order):
+    """生成严格沿用 _original.docx 单栏版式与字体配置（黑体 18pt 主标题 + 宋体 12pt 1.25 倍行距正文 + Times New Roman 英文）的 XeLaTeX 源稿。"""
     out = [
         r"% !TEX program = xelatex",
-        r"\documentclass{stmr}",
+        r"\documentclass[a4paper,12pt,fontset=none]{ctexart}",
+        r"\usepackage[a4paper,top=2.54cm,bottom=2.54cm,left=3.17cm,right=3.17cm]{geometry}",
+        r"\usepackage{fontspec}",
+        r"\setmainfont{Times New Roman}",
+        r"\setsansfont{Times New Roman}",
+        r"\setmonofont{Times New Roman}",
+        r"\setCJKmainfont[BoldFont=SimSun,BoldFeatures={FakeBold=2.2},ItalicFont=SimSun]{SimSun}",
+        r"\setCJKsansfont[BoldFont=SimHei,BoldFeatures={FakeBold=2.0}]{SimHei}",
+        r"\setCJKmonofont[BoldFont=SimSun,BoldFeatures={FakeBold=2.2}]{SimSun}",
+        r"\newCJKfontfamily\heiti[BoldFont=SimHei,BoldFeatures={FakeBold=2.0}]{SimHei}",
+        r"\newCJKfontfamily\songti[BoldFont=SimSun,BoldFeatures={FakeBold=2.2}]{SimSun}",
         r"\xeCJKsetup{AllowBreakBetweenPuncts=false}",
-        r"\atColsBreak={\vskip 4.07bp}% 末页平衡两栏时补足原分栏处丢失的行距",
-        "",
-        f"\\stmrcntitle{{{tex_escape(metadata['title_cn'])}}}",
-        f"\\stmrcnauthor{{{tex_escape(metadata['author_cn'])}}}",
-        f"\\stmrcnaffil{{{tex_escape(metadata['affil_cn'])}}}",
-        f"\\stmrcnabstract{{{tex_escape(metadata['abstract_cn'])}}}",
-        f"\\stmrcnkeywords{{{tex_escape(metadata['keywords_cn'])}}}",
-        f"\\stmrclc{{{tex_escape(metadata['clc'])}}}",
-        f"\\stmrdoccode{{{tex_escape(metadata['doccode'])}}}",
-        f"\\stmrentitle{{{tex_escape(metadata['title_en'])}}}",
-        f"\\stmrenauthor{{{tex_escape(metadata['author_en'])}}}",
-        f"\\stmrenaffil{{{tex_escape(metadata['affil_en'])}}}",
-        f"\\stmrenabstract{{{tex_escape(metadata['abstract_en'])}}}",
-        f"\\stmrenkeywords{{{tex_escape(metadata['keywords_en'])}}}",
-        f"\\stmrrunninghead{{{tex_escape(metadata['running_head'])}}}",
-        f"\\stmrfund{{{tex_escape(metadata['fund'])}}}",
-        f"\\stmrauthorbio{{{tex_escape(metadata['author_bio'])}}}",
+        r"\usepackage{amsmath,amssymb}",
+        r"\usepackage{graphicx,booktabs,array,tabularx,longtable,caption,float,placeins}",
+        r"\usepackage{cite}",
+        r"\renewcommand{\citedash}{--}",
+        r"\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}",
+        r"\usepackage[hidelinks]{hyperref}",
+        r"\linespread{1.25}\selectfont",
+        r"\setlength{\parindent}{2em}",
+        r"\setlength{\parskip}{0pt}",
+        r"\setlength{\emergencystretch}{3em}",
+        r"\clubpenalty=10000\widowpenalty=10000",
+        r"\setlength{\heavyrulewidth}{1.0pt}",
+        r"\setlength{\lightrulewidth}{0.5pt}",
+        r"\setlength{\cmidrulewidth}{0.5pt}",
+        r"\pagestyle{plain}",
+        r"\DeclareCaptionFont{origcap}{\fontsize{10.5pt}{13.1pt}\selectfont\rmfamily\songti\bfseries}",
+        r"\captionsetup{font=origcap,labelfont=origcap,labelsep=quad,skip=4pt}",
+        r"\captionsetup[table]{font=origcap,labelfont=origcap,position=top}",
+        r"\captionsetup[figure]{font=origcap,labelfont=origcap,position=bottom}",
+        r"\newcommand{\origtabnote}[1]{\par\vspace{3pt}\noindent{\fontsize{9.5pt}{12pt}\selectfont\rmfamily\songti #1}\par}",
+        r"\ctexset{",
+        r"  section={",
+        r"    format=\raggedright\fontsize{12pt}{15pt}\selectfont\rmfamily\songti\bfseries,",
+        r"    aftername=\hspace{0.5em},",
+        r"    beforeskip=10pt,",
+        r"    afterskip=4pt",
+        r"  },",
+        r"  subsection={",
+        r"    format=\raggedright\fontsize{12pt}{15pt}\selectfont\rmfamily\songti\bfseries,",
+        r"    aftername=\hspace{0.5em},",
+        r"    beforeskip=6pt,",
+        r"    afterskip=2pt",
+        r"  }",
+        r"}",
+        r"\makeatletter",
+        r"\renewenvironment{thebibliography}[1]{%",
+        r"  \FloatBarrier\par\vspace{12pt}\noindent{\fontsize{12pt}{15pt}\selectfont\songti\bfseries 参考文献：}\par\vspace{4pt}%",
+        r"  \list{\@biblabel{\@arabic\c@enumiv}}{%",
+        r"    \fontsize{10.5pt}{13.1pt}\selectfont\songti",
+        r"    \settowidth\labelwidth{\@biblabel{#1}}%",
+        r"    \leftmargin\labelwidth\advance\leftmargin\labelsep",
+        r"    \itemsep=1.5pt\parsep=0pt\topsep=0pt",
+        r"    \usecounter{enumiv}\let\p@enumiv\@empty",
+        r"    \renewcommand\theenumiv{\@arabic\c@enumiv}%",
+        r"  }\sloppy\clubpenalty4000\widowpenalty4000",
+        r"}{\endlist}",
+        r"\makeatother",
         "",
         r"\begin{document}",
-        r"\twocolumn[\stmrtitleblock]",
+        r"\begin{center}",
+        r"{\heiti\bfseries\fontsize{18pt}{22.5pt}\selectfont 行动者网络视域下粤港澳大湾区高校科技传播的\\转译机制、协同特征与优化路径}",
+        r"\end{center}",
+        r"\vspace{6pt}",
+        "",
+        f"\\textbf{{摘要：}}{tex_escape(metadata['abstract_cn'])}",
+        "",
+        f"\\textbf{{关键词：}}{tex_escape(metadata['keywords_cn'])}",
+        "",
+        r"\vspace{6pt}",
+        r"\begin{center}",
+        f"{{\\fontsize{{11.5pt}}{{14pt}}\\selectfont\\bfseries {tex_escape(metadata['title_en'])}}}",
+        r"\end{center}",
+        r"\vspace{2pt}",
+        f"\\noindent{{\\fontsize{{10.5pt}}{{13pt}}\\selectfont\\textbf{{Abstract:}} {tex_escape(metadata['abstract_en'])}}}",
+        "",
+        r"\vspace{3pt}",
+        f"\\noindent{{\\fontsize{{10.5pt}}{{13pt}}\\selectfont\\textbf{{Key words:}} {tex_escape(metadata['keywords_en'])}}}",
+        r"\vspace{8pt}",
+        "",
         r"\setcounter{section}{-1}",
         "",
     ]
@@ -249,40 +364,34 @@ def build_latex(metadata, blocks, tables, cite_order):
             out.append(f"\\subsection{{{tex_escape(blk['title'])}}}")
             out.append("")
         elif tp == "appendix_heading":
-            # 附录标题接排，附表 A1 以通栏浮动体置于文末两页，避免强制换页留白
+            out.append(r"\FloatBarrier")
             out.append(f"\\section*{{{tex_escape(blk['title'])}}}")
             out.append("")
         elif tp == "para":
-            out.append(render_para_tex(blk["text"]))
+            out.append(render_para_tex(blk["text"], sup_cite=True))
             out.append("")
         elif tp == "table":
             k = blk["key"]
             if k == "A1":
-                # 46 rows -> split cleanly into two full-width pages (P01-P23 and P24-P46) in two-column stmr journal layout!
-                tbl = tables["A1"]
-                out.append(r"\renewcommand{\tablename}{附表}")
-                out.append(r"\renewcommand{\thetable}{A1}")
-                out.append(make_tex_table(tbl, "A1a", rows_override=tbl["rows"][:23],
-                                          title_override=tbl["title"] + "上", show_note=False))
-                out.append("")
-                out.append(make_tex_table(tbl, "A1b", rows_override=tbl["rows"][23:],
-                                          title_override=tbl["title"] + "续", show_note=True))
-                out.append(r"\renewcommand{\tablename}{表}")
-                out.append(r"\renewcommand{\thetable}{\arabic{table}}")
+                out.append(make_tex_appendix_longtable(tables["A1"]))
                 out.append("")
             else:
                 out.append(make_tex_table(tables[k], k))
                 out.append("")
         elif tp == "figure":
             fig_idx += 1
-            out.append(r"\begin{figure*}[htbp]")
+            out.append(r"\begin{figure}[htbp]")
             out.append(r"\centering")
-            out.append(f"\\includegraphics[width={blk['width_tex']}]{{figures/{blk['file']}}}")
+            out.append(f"\\includegraphics[width=0.98\\textwidth]{{figures/{blk['file']}}}")
             out.append(f"\\caption{{{tex_escape(blk['caption'])}}}")
             out.append(f"\\label{{fig:fig{fig_idx}}}")
             if blk.get("note"):
-                out.append(f"\\stmrtablenote{{{tex_escape(blk['note'])}}}")
-            out.append(r"\end{figure*}")
+                note_str = blk["note"]
+                if note_str.startswith("注："):
+                    out.append(f"\\origtabnote{{\\textbf{{注：}}{tex_escape(note_str[2:])}}}")
+                else:
+                    out.append(f"\\origtabnote{{{tex_escape(note_str)}}}")
+            out.append(r"\end{figure}")
             out.append("")
 
     out.append(r"\begin{thebibliography}{" + str(len(cite_order)) + "}")
@@ -293,7 +402,7 @@ def build_latex(metadata, blocks, tables, cite_order):
 
     tex_path = LATEX_DIR / f"{OUT_STEM}.tex"
     tex_path.write_text("\n".join(out), encoding="utf-8")
-    print(f"Wrote Journal LaTeX -> {tex_path}")
+    print(f"Wrote Original-Layout LaTeX -> {tex_path}")
     return tex_path
 
 
@@ -569,19 +678,19 @@ def build_word(metadata, blocks, tables, cite_order, cite_map):
     enable_cjk_kinsoku(pabs)
     pabs.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     pabs.paragraph_format.first_line_indent = Pt(24)
-    pabs.paragraph_format.line_spacing = 1.18
+    pabs.paragraph_format.line_spacing = 1.25
     pabs.paragraph_format.space_after = Pt(4)
-    set_run_font(pabs.add_run("摘要："), "宋体", "Times New Roman", size_pt=11.0, bold=True)
-    set_run_font(pabs.add_run(metadata["abstract_cn"]), "宋体", "Times New Roman", size_pt=11.0)
+    set_run_font(pabs.add_run("摘要："), "宋体", "Times New Roman", size_pt=12.0, bold=True)
+    set_run_font(pabs.add_run(metadata["abstract_cn"]), "宋体", "Times New Roman", size_pt=12.0)
 
     pkw = doc.add_paragraph()
     enable_cjk_kinsoku(pkw)
     pkw.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     pkw.paragraph_format.first_line_indent = Pt(24)
-    pkw.paragraph_format.line_spacing = 1.18
+    pkw.paragraph_format.line_spacing = 1.25
     pkw.paragraph_format.space_after = Pt(8)
-    set_run_font(pkw.add_run("关键词："), "宋体", "Times New Roman", size_pt=11.0, bold=True)
-    set_run_font(pkw.add_run(metadata["keywords_cn"]), "宋体", "Times New Roman", size_pt=11.0)
+    set_run_font(pkw.add_run("关键词："), "宋体", "Times New Roman", size_pt=12.0, bold=True)
+    set_run_font(pkw.add_run(metadata["keywords_cn"]), "宋体", "Times New Roman", size_pt=12.0)
 
     pet = doc.add_paragraph()
     pet.alignment = WD_ALIGN_PARAGRAPH.CENTER

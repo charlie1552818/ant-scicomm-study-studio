@@ -6,7 +6,9 @@ export type QuestionType =
   | '文献分析题'
   | '开放测量与补充题';
 
-export type PaperGroup = 'manuscript' | 'code' | 'reference' | 'lecture';
+export type PaperGroup = 'original' | 'manuscript' | 'code' | 'reference' | 'lecture';
+
+export type BankZone = 'original' | 'extended';
 
 export interface EvidenceItem {
   sourceKind: PaperGroup;
@@ -162,6 +164,10 @@ export interface StudyDataset {
   summary: {
     sourceTitle: string;
     totalPapers: number;
+    originalPaperCount?: number;
+    originalQuestionCount?: number;
+    originalSentenceCoverage?: number;
+    originalStimulusCount?: number;
     manuscriptPaperCount: number;
     codePaperCount?: number;
     referencePaperCount: number;
@@ -262,4 +268,4 @@ export interface PracticeState {
   lastResume?: ResumePointer;
 }
 
-export type AppView = 'mockbank' | 'proofmap' | 'library';
+export type AppView = 'original' | 'extended' | 'proofmap' | 'library';

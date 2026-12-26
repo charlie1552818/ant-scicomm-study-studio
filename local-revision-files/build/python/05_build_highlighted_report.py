@@ -65,15 +65,15 @@ def make_report_table(tbl, label_key):
     spec_str = "@{}" + "".join(col_specs) + "@{}"
 
     tbl_num = tbl["id"].replace("表", "").replace("附", "").strip()
-    fsize = r"\fontsize{7.4bp}{10.0bp}\selectfont" if ncols >= 9 else r"\fontsize{8.0bp}{10.8bp}\selectfont"
+    fsize = r"\fontsize{8.0pt}{10.0pt}\selectfont" if ncols >= 9 else r"\fontsize{9.0pt}{11.5pt}\selectfont"
     lines = [
         r"\begin{table}[htbp]",
         r"\centering",
         f"\\renewcommand{{\\thetable}}{{{tbl_num}}}",
         f"\\caption{{{tex_escape(tbl['title'])}}}\\label{{tab:{label_key}}}",
         fsize,
-        r"\setlength{\tabcolsep}{2.2pt}",
-        r"\renewcommand{\arraystretch}{1.08}",
+        r"\setlength{\tabcolsep}{3.0pt}",
+        r"\renewcommand{\arraystretch}{1.12}",
         f"\\begin{{tabularx}}{{\\linewidth}}{{{spec_str}}}",
         r"\toprule",
         " & ".join(f"\\textbf{{{tex_escape(h)}}}" for h in tbl["headers"]) + r" \\",
@@ -89,7 +89,11 @@ def make_report_table(tbl, label_key):
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabularx}")
     if tbl.get("note"):
-        lines.append(f"\\tabnote{{{tex_escape(tbl['note'])}}}")
+        note_str = tbl["note"]
+        if note_str.startswith("注："):
+            lines.append(f"\\tabnote{{\\textbf{{注：}}{tex_escape(note_str[2:])}}}")
+        else:
+            lines.append(f"\\tabnote{{{tex_escape(note_str)}}}")
     lines.append(r"\end{table}")
     return "\n".join(lines)
 
@@ -140,19 +144,19 @@ def make_evidence_block(raw_para_text, cite_keys, evid_manifest, group_title, ev
         rem = n - i
         if rem == 1:
             k, info, qt = present[i]
-            sub = f"文献\\,\\cite{{{k}}}\\,第\\,{info['page']}\\,页，对应正文：“{tex_escape(qt)}”"
+            sub = tex_escape(qt)
             out.append(f"\\evidsinglecap{{0.62}}{{{letters[i]}}}{{{info['png']}}}{{{sub}}}{{{cap_full}}}{{{evid_label}}}")
             i += 1
         elif rem == 2:
             (k1, i1, q1), (k2, i2, q2) = present[i], present[i + 1]
-            s1 = f"文献\\,\\cite{{{k1}}}\\,第\\,{i1['page']}\\,页，对应正文：“{tex_escape(q1)}”"
-            s2 = f"文献\\,\\cite{{{k2}}}\\,第\\,{i2['page']}\\,页，对应正文：“{tex_escape(q2)}”"
+            s1 = tex_escape(q1)
+            s2 = tex_escape(q2)
             out.append(f"\\evidpaircap{{{letters[i]}}}{{{i1['png']}}}{{{s1}}}{{{letters[i+1]}}}{{{i2['png']}}}{{{s2}}}{{{cap_full}}}{{{evid_label}}}")
             i += 2
         else:
             (k1, i1, q1), (k2, i2, q2) = present[i], present[i + 1]
-            s1 = f"文献\\,\\cite{{{k1}}}\\,第\\,{i1['page']}\\,页，对应正文：“{tex_escape(q1)}”"
-            s2 = f"文献\\,\\cite{{{k2}}}\\,第\\,{i2['page']}\\,页，对应正文：“{tex_escape(q2)}”"
+            s1 = tex_escape(q1)
+            s2 = tex_escape(q2)
             out.append(f"\\evidpair{{{letters[i]}}}{{{i1['png']}}}{{{s1}}}{{{letters[i+1]}}}{{{i2['png']}}}{{{s2}}}")
             i += 2
     return "\n".join(out)
@@ -175,17 +179,21 @@ def main():
     tables = build_all_tables()
     evid_manifest = json.loads((EVID_DIR / "evidence_manifest.json").read_text(encoding="utf-8"))
 
-    # 1. Abstract
-    sec00 = f"""\\noindent{{\\color{{TitleBlue}}\\cjksemibold 摘要：}}{tex_escape(METADATA['abstract_cn'])}
+    # 1. Abstract (exact _original.docx formatting: 12pt SimSun with 2em indent + Times New Roman English title/abstract)
+    sec00 = f"""\\textbf{{摘要：}}{tex_escape(METADATA['abstract_cn'])}
 
-\\noindent{{\\color{{TitleBlue}}\\cjksemibold 关键词：}}{tex_escape(METADATA['keywords_cn'])}
+\\textbf{{关键词：}}{tex_escape(METADATA['keywords_cn'])}
 
-\\noindent{{\\color{{TitleBlue}}\\cjksemibold 中图分类号：}}{tex_escape(METADATA['clc'])}\\qquad{{\\color{{TitleBlue}}\\cjksemibold 文献标志码：}}{tex_escape(METADATA['doccode'])}
+\\vspace{{6pt}}
+\\begin{{center}}
+{{\\fontsize{{11.5pt}}{{14pt}}\\selectfont\\bfseries {tex_escape(METADATA['title_en'])}}}
+\\end{{center}}
+\\vspace{{2pt}}
+\\noindent{{\\fontsize{{10.5pt}}{{13pt}}\\selectfont\\textbf{{Abstract:}} {tex_escape(METADATA['abstract_en'])}}}
 
-\\vspace{{0.3em}}
-\\noindent{{\\small\\color{{TitleBlue}}\\helvbold Abstract: }}{{\\small\\helvfont {tex_escape(METADATA['abstract_en'])}}}
-
-\\noindent{{\\small\\color{{TitleBlue}}\\helvbold Key words: }}{{\\small\\helvfont {tex_escape(METADATA['keywords_en'])}}}"""
+\\vspace{{3pt}}
+\\noindent{{\\fontsize{{10.5pt}}{{13pt}}\\selectfont\\textbf{{Key words:}} {tex_escape(METADATA['keywords_en'])}}}
+\\vspace{{8pt}}"""
     write_section("00_abstract.tex", sec00)
 
     # 2. Partition BLOCKS cleanly into modular sections
@@ -212,18 +220,14 @@ def main():
             tp = blk["type"]
             if tp == "section":
                 lines.append(r"\sectionsep")
-                if is_intro:
-                    lines.append(r"\section*{引言}")
-                    lines.append(r"\addcontentsline{toc}{section}{引言}")
-                else:
-                    lines.append(f"\\section{{{tex_escape(blk['title'])}}}")
+                lines.append(f"\\section{{{tex_escape(blk['title'])}}}")
                 lines.append("")
             elif tp == "subsection":
                 lines.append(f"\\subsection{{{tex_escape(blk['title'])}}}")
                 lines.append("")
             elif tp == "para":
                 para_idx += 1
-                lines.append(render_para_tex(blk["text"]))
+                lines.append(render_para_tex(blk["text"], sup_cite=True))
                 lines.append("")
                 p_keys = []
                 for m in CITE_RE.finditer(blk["text"]):
@@ -248,10 +252,14 @@ def main():
                 fig_seq += 1
                 lines.append(r"\begin{figure}[htbp]")
                 lines.append(r"\centering")
-                lines.append(f"\\includegraphics[width=0.96\\linewidth]{{figures/{blk['file']}}}")
+                lines.append(f"\\includegraphics[width=0.98\\linewidth]{{figures/{blk['file']}}}")
                 lines.append(f"\\caption{{{tex_escape(blk['caption'])}}}\\label{{fig:fig{fig_seq}}}")
                 if blk.get("note"):
-                    lines.append(f"\\tabnote{{{tex_escape(blk['note'])}}}")
+                    note_str = blk["note"]
+                    if note_str.startswith("注："):
+                        lines.append(f"\\tabnote{{\\textbf{{注：}}{tex_escape(note_str[2:])}}}")
+                    else:
+                        lines.append(f"\\tabnote{{{tex_escape(note_str)}}}")
                 lines.append(r"\end{figure}")
                 lines.append("")
         return "\n".join(lines)
@@ -275,28 +283,33 @@ def main():
     ref_lines.append(r"\end{thebibliography}")
     write_section("07_references.tex", "\n".join(ref_lines))
 
-    # 4. Appendix A (46-project clean longtable; NO Appendix B!)
+    # 4. Appendix A (46-project clean longtable in SimSun matching _original.docx & _latex.pdf, 0pt overfull)
     a1 = tables["A1"]
+    ncols_a1 = len(a1["headers"])
+    widths_cm = [round(13.55 * w, 2) for w in a1["widths"]]
+    col_specs = []
+    for wcm, al in zip(widths_cm, a1["aligns"]):
+        align_cmd = r"\centering\arraybackslash" if al == "c" else r"\raggedright\arraybackslash"
+        col_specs.append(f">{{\\arraybackslash{align_cmd}}}p{{{wcm:.2f}cm}}")
+    spec_a1 = "@{}" + "".join(col_specs) + "@{}"
+    hdr_a1 = " & ".join(f"\\textbf{{{tex_escape(h)}}}" for h in a1["headers"]) + r" \\"
     app_lines = [
-        r"\clearpage",
         r"\sectionsep",
-        r"\section*{附录 A\quad 46 项高校科技传播项目编码与资料索引}",
-        r"\addcontentsline{toc}{section}{附录 A：46 项高校科技传播项目编码与资料索引}",
+        r"\section*{附录 A\quad 项目编码索引}",
+        r"\addcontentsline{toc}{section}{附录 A：项目编码索引}",
         "",
-        r"附录按项目编号依次汇总粤港澳大湾区11所高校46项科技传播项目的地区与高校类型、观测年份与持续年数权重、项目名称、可确认编码特征及动员的非人行动者类别。全部46份官网原始网页档案、自动化文本分析表与网络连边矩阵均完整留存于配套数据目录，可供逐项复核。",
-        "",
-        r"{\fontsize{7.8bp}{10.6bp}\selectfont\cjkxihei",
-        r"\setlength{\tabcolsep}{2.4pt}",
-        r"\renewcommand{\arraystretch}{1.04}\setlength{\LTpost}{2pt}",
-        r"\begin{longtable}{@{}c l c c p{4.2cm} p{2.9cm} c@{}}",
-        r"\caption*{{\fontsize{11.5}{15}\selectfont\color{TitleBlue}\helvbold\cjktabfont 附表\,A1\quad 粤港澳大湾区11所高校46项公开科技传播项目编码信息索引}}\\",
+        r"{\fontsize{8.0pt}{10.5pt}\selectfont\songti",
+        r"\setlength{\tabcolsep}{2.2pt}",
+        r"\renewcommand{\arraystretch}{1.08}\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}",
+        f"\\begin{{longtable}}{{{spec_a1}}}",
+        f"\\caption*{{\\fontsize{{10.5pt}}{{13.1pt}}\\selectfont\\songti\\bfseries 附表\\,A1\\quad {tex_escape(a1['title'])}}}\\\\",
         r"\toprule",
-        r"\textbf{编号} & \textbf{高校} & \textbf{地区与类型} & \textbf{年份与权} & \textbf{科普项目名称} & \textbf{可确认特征} & \textbf{非人载体} \\",
+        hdr_a1,
         r"\midrule",
         r"\endfirsthead",
-        r"\multicolumn{7}{@{}l}{{\small\color{NoteGray}续附表\,A1}}\\",
+        f"\\multicolumn{{{ncols_a1}}}{{@{{}}l}}{{\\fontsize{{9.5pt}}{{12pt}}\\selectfont\\songti\\bfseries 续附表\\,A1}}\\\\",
         r"\toprule",
-        r"\textbf{编号} & \textbf{高校} & \textbf{地区与类型} & \textbf{年份与权} & \textbf{科普项目名称} & \textbf{可确认特征} & \textbf{非人载体} \\",
+        hdr_a1,
         r"\midrule",
         r"\endhead",
         r"\bottomrule",
@@ -304,9 +317,11 @@ def main():
     ]
     for r in a1["rows"]:
         app_lines.append(" & ".join(tex_escape(c) for c in r) + r" \\")
+    note_str = a1["note"]
+    note_tex = f"\\textbf{{注：}}{tex_escape(note_str[2:])}" if note_str.startswith("注：") else tex_escape(note_str)
     app_lines.extend([
         r"\end{longtable}}",
-        f"\\tabnote{{{tex_escape(a1['note'])}}}",
+        f"\\tabnote{{{note_tex}}}",
     ])
     write_section("08_appendix.tex", "\n".join(app_lines))
     print(f"Report sections generated cleanly: {evid_seq} citation-paragraph evidence groups covering {len(shown_evid_keys)}/{len(REF_DB)} local PDFs, zero green text, zero Appendix B.")

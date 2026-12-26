@@ -37,6 +37,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type {
+  BankZone,
   CodeDrawerTarget,
   EvidenceItem,
   OpenableDocument,
@@ -61,6 +62,7 @@ import { RichMathMarkdown } from './RichMathMarkdown';
 import { EvidenceStrip } from './EvidenceStrip';
 
 interface MockExamBankProps {
+  zone: BankZone;
   dataset: StudyDataset;
   practice: PracticeState;
   onChangePractice: (updater: (prev: PracticeState) => PracticeState) => void;
@@ -79,8 +81,17 @@ interface MockExamBankProps {
 
 type BankTab = 'papers' | 'custom' | 'wrong' | 'bookmarks' | 'srs' | 'search';
 type QuizMode = 'instant' | 'exam';
-type PaperScope = 'all' | PaperGroup;
-type CustomBucket = 'v_text' | 'v_visual' | 'code' | 'refs' | 'lectures';
+type PaperScope = 'all' | 'orig_text' | 'orig_visual' | PaperGroup;
+type CustomBucket =
+  | 'o_intro'
+  | 'o_design_emp'
+  | 'o_mech_path'
+  | 'o_visual'
+  | 'v_text'
+  | 'v_visual'
+  | 'code'
+  | 'refs'
+  | 'lectures';
 
 const SHUFFLE_STORAGE_KEY = 'ant-scicomm-shuffle-v1';
 
@@ -93,11 +104,18 @@ const QUESTION_TYPES: QuestionType[] = [
   '开放测量与补充题',
 ];
 
-const CUSTOM_BUCKETS: Array<{ id: CustomBucket; label: string; desc: string }> = [
-  { id: 'v_text', label: '新版论文逐句挖空 (V01-V07 · 140句)', desc: '摘要至附录 A 全文逐句覆盖' },
-  { id: 'v_visual', label: '图表、证据图与第 5 章诊断 (V08-V11)', desc: '6 张表图、4 幅高清图、16 张文献证据图与开放诊断' },
-  { id: 'code', label: '全部 10 份本地源码 (C01-C03)', desc: 'R 统计绘图与 Python 复核管线' },
-  { id: 'refs', label: '全部 10 篇核心文献 (R01-R10)', desc: '含 Latour、Strona 与 Neal 新增原典' },
+const ORIGINAL_BUCKETS: Array<{ id: CustomBucket; label: string; desc: string }> = [
+  { id: 'o_intro', label: '原稿摘要、引言与理论 (O01-O02)', desc: '摘要至 1.3 节双重转译框架' },
+  { id: 'o_design_emp', label: '原稿研究设计与 20 项实证 (O03-O04)', desc: '六校抽样、六项编码与 3.1-3.4 节' },
+  { id: 'o_mech_path', label: '原稿机制、优化路径与结语 (O05-O06)', desc: '第 4 至 6 章与附录 A 说明' },
+  { id: 'o_visual', label: '原稿全部 8 表 2 图素材 (O07-O08)', desc: '表 1-表 7、附表 A1、图 1 与图 2' },
+];
+
+const EXTENDED_BUCKETS: Array<{ id: CustomBucket; label: string; desc: string }> = [
+  { id: 'v_text', label: '新版改写稿逐句挖空 (V01-V07)', desc: '摘要至附录 A 全文逐句覆盖' },
+  { id: 'v_visual', label: '新版图表、证据图与诊断 (V08-V11)', desc: '三线表、高清图、文献证据图与开放诊断' },
+  { id: 'code', label: '全部 10 份源码脚本 (C01-C03)', desc: 'R 统计绘图与 Python 复核管线' },
+  { id: 'refs', label: '全部 10 篇核心文献 (R01-R10)', desc: '含 Latour、Strona 与 Neal 原典' },
   { id: 'lectures', label: '公开讲义与原典 (L01-L03)', desc: 'Law、Easley、Latora、Newman、Blondel' },
 ];
 
@@ -176,6 +194,10 @@ function downloadTextFile(filename: string, content: string, mime = 'text/markdo
 }
 
 function questionMatchesBucket(q: StudyQuestion, bucket: CustomBucket): boolean {
+  if (bucket === 'o_intro') return ['O01', 'O02'].includes(q.paperCode);
+  if (bucket === 'o_design_emp') return ['O03', 'O04'].includes(q.paperCode);
+  if (bucket === 'o_mech_path') return ['O05', 'O06'].includes(q.paperCode);
+  if (bucket === 'o_visual') return ['O07', 'O08'].includes(q.paperCode);
   if (bucket === 'v_text') return ['V01', 'V02', 'V03', 'V04', 'V05', 'V06', 'V07'].includes(q.paperCode);
   if (bucket === 'v_visual') return ['V08', 'V09', 'V10', 'V11'].includes(q.paperCode);
   if (bucket === 'code') return q.paperCode.startsWith('C');
@@ -335,6 +357,7 @@ function AccuracyTrendChart({
 }
 
 export function MockExamBank({
+  zone,
   dataset,
   practice,
   onChangePractice,
@@ -350,6 +373,7 @@ export function MockExamBank({
   onClearJumpTab,
   onQuizFocusChange,
 }: MockExamBankProps) {
+  const zoneBuckets = zone === 'original' ? ORIGINAL_BUCKETS : EXTENDED_BUCKETS;
   const [tab, setTab] = useState<BankTab>('papers');
   const [paperScope, setPaperScope] = useState<PaperScope>('all');
   const [selectedPaperId, setSelectedPaperId] = useState<number>(dataset.papers[0]?.id ?? 1);
@@ -388,13 +412,11 @@ export function MockExamBank({
   const autoSubmitRef = useRef<() => void>(() => undefined);
 
   // Custom quiz generator state
-  const [customBuckets, setCustomBuckets] = useState<CustomBucket[]>([
-    'v_text',
-    'v_visual',
-    'code',
-    'refs',
-    'lectures',
-  ]);
+  const [customBuckets, setCustomBuckets] = useState<CustomBucket[]>(() =>
+    zone === 'original'
+      ? ['o_intro', 'o_design_emp', 'o_mech_path', 'o_visual']
+      : ['v_text', 'v_visual', 'code', 'refs', 'lectures'],
+  );
   const [customOnlyObj, setCustomOnlyObj] = useState<boolean>(false);
   const [customShuffle, setCustomShuffle] = useState<boolean>(true);
   const [customCount, setCustomCount] = useState<number>(20);
@@ -573,10 +595,17 @@ export function MockExamBank({
     [docByCode, onZoomEvidence],
   );
 
+  const paperMatchesScope = useCallback((p: StudyPaper, sc: PaperScope) => {
+    if (sc === 'all') return true;
+    if (sc === 'orig_text') return p.track === '原稿正文逐句';
+    if (sc === 'orig_visual') return p.track === '原稿图表专题';
+    return p.group === sc;
+  }, []);
+
   const visiblePapers = useMemo(() => {
     if (paperScope === 'all') return dataset.papers;
-    return dataset.papers.filter((p) => p.group === paperScope);
-  }, [dataset.papers, paperScope]);
+    return dataset.papers.filter((p) => paperMatchesScope(p, paperScope));
+  }, [dataset.papers, paperScope, paperMatchesScope]);
 
   const activePaper: StudyPaper = useMemo(() => {
     return (
@@ -938,7 +967,7 @@ export function MockExamBank({
 
     for (const q of dataset.questions) {
       const tb = ensure(byTypeMap, q.type, q.type);
-      const bMeta = CUSTOM_BUCKETS.find((b) => questionMatchesBucket(q, b.id)) ?? CUSTOM_BUCKETS[0];
+      const bMeta = zoneBuckets.find((b) => questionMatchesBucket(q, b.id)) ?? zoneBuckets[0];
       const mb = ensure(byBucketMap, bMeta.id, bMeta.label);
 
       const g = getGradeResult(q, practice);
@@ -974,7 +1003,7 @@ export function MockExamBank({
       byType: sortRows(byTypeMap),
       byBucket: sortRows(byBucketMap),
     };
-  }, [dataset.questions, practice]);
+  }, [dataset.questions, practice, zoneBuckets]);
 
   const deckWrongQuestions = useMemo(
     () =>
@@ -1496,7 +1525,7 @@ export function MockExamBank({
       if (browseType !== 'ALL' && q.type !== browseType) return false;
       if (browseGroup !== 'all') {
         const p = dataset.papers.find((x) => x.id === q.paperId);
-        if (!p || p.group !== browseGroup) return false;
+        if (!p || !paperMatchesScope(p, browseGroup)) return false;
       }
       if (browseOnlyWrong && !isWrongQuestion(q, practice)) return false;
       if (!kw) return true;
@@ -1793,13 +1822,18 @@ export function MockExamBank({
           )}
         </div>
         <div className="kpi-card">
-          <span className="kpi-card__label">可打开溯源原件与源码</span>
+          <span className="kpi-card__label">
+            {zone === 'original' ? '原稿全文与图表覆盖' : '拓展原件与源码'}
+          </span>
           <strong className="kpi-card__val mono">
-            {dataset.documents.length + (dataset.sourceFiles?.length || 0)}
+            {zone === 'original'
+              ? `${dataset.summary.originalSentenceCoverage || 156} 句`
+              : dataset.documents.length + (dataset.sourceFiles?.length || 0)}
           </strong>
           <span className="kpi-card__sub">
-            {dataset.documents.length} PDF / {dataset.sourceFiles?.length || 0} 源码 /{' '}
-            {dataset.summary.revisedSentenceCoverage || 140} 句全覆盖
+            {zone === 'original'
+              ? `1 份原稿 PDF / ${dataset.summary.originalStimulusCount || 10} 张原稿表图全覆盖`
+              : `${dataset.documents.length} PDF / ${dataset.sourceFiles?.length || 0} 源码 / ${dataset.summary.revisedSentenceCoverage || 140} 句改写稿`}
           </span>
         </div>
       </section>
@@ -2051,6 +2085,7 @@ export function MockExamBank({
           </button>
 
           {practice.lastResume &&
+            dataset.papers.some((p) => p.id === practice.lastResume?.paperId) &&
             (tab !== 'papers' || practice.lastResume.paperId !== activePaper.id) && (
               <button
                 type="button"
@@ -2115,14 +2150,25 @@ export function MockExamBank({
         <section className="panel paper-selector-panel" aria-label="套卷选择与原件直达">
           <div className="paper-selector-top">
             <div className="chip-row" role="group" aria-label="按来源分组筛选套卷">
-              {(
-                [
-                  { id: 'all', label: `全部 (${dataset.papers.length} 卷)` },
-                  { id: 'manuscript', label: `新版论文与图表 (${dataset.summary.manuscriptPaperCount} 卷)` },
-                  { id: 'code', label: `本地源码 (${dataset.summary.codePaperCount || 3} 卷)` },
-                  { id: 'reference', label: `核心文献 (${dataset.summary.referencePaperCount} 卷)` },
-                  { id: 'lecture', label: `公开讲义 (${dataset.summary.lecturePaperCount} 卷)` },
-                ] as Array<{ id: PaperScope; label: string }>
+              {(zone === 'original'
+                ? ([
+                    { id: 'all', label: `全部原稿 (${dataset.papers.length} 卷)` },
+                    {
+                      id: 'orig_text',
+                      label: `原稿正文逐句 (${dataset.papers.filter((p) => p.track === '原稿正文逐句').length} 卷)`,
+                    },
+                    {
+                      id: 'orig_visual',
+                      label: `原稿全部图表 (${dataset.papers.filter((p) => p.track === '原稿图表专题').length} 卷)`,
+                    },
+                  ] as Array<{ id: PaperScope; label: string }>)
+                : ([
+                    { id: 'all', label: `全部拓展 (${dataset.papers.length} 卷)` },
+                    { id: 'manuscript', label: `新版改写稿 (${dataset.summary.manuscriptPaperCount} 卷)` },
+                    { id: 'code', label: `源码脚本 (${dataset.summary.codePaperCount || 3} 卷)` },
+                    { id: 'reference', label: `核心文献 (${dataset.summary.referencePaperCount} 卷)` },
+                    { id: 'lecture', label: `公开讲义 (${dataset.summary.lecturePaperCount} 卷)` },
+                  ] as Array<{ id: PaperScope; label: string }>)
               ).map((sc) => (
                 <button
                   key={sc.id}
@@ -2131,7 +2177,7 @@ export function MockExamBank({
                   onClick={() => {
                     setPaperScope(sc.id);
                     const nextList =
-                      sc.id === 'all' ? dataset.papers : dataset.papers.filter((p) => p.group === sc.id);
+                      sc.id === 'all' ? dataset.papers : dataset.papers.filter((p) => paperMatchesScope(p, sc.id));
                     if (nextList.length > 0 && !nextList.some((p) => p.id === selectedPaperId)) {
                       setSelectedPaperId(nextList[0].id);
                       setCurIndex(0);
@@ -2282,15 +2328,15 @@ export function MockExamBank({
             <button
               type="button"
               className={
-                customBuckets.length === CUSTOM_BUCKETS.length
+                customBuckets.length === zoneBuckets.length
                   ? 'filter-chip filter-chip--active'
                   : 'filter-chip'
               }
-              onClick={() => setCustomBuckets(CUSTOM_BUCKETS.map((b) => b.id))}
+              onClick={() => setCustomBuckets(zoneBuckets.map((b) => b.id))}
             >
-              全选 5 大模块
+              全选 {zoneBuckets.length} 大模块
             </button>
-            {CUSTOM_BUCKETS.map((b) => {
+            {zoneBuckets.map((b) => {
               const on = customBuckets.includes(b.id);
               return (
                 <button
@@ -3176,14 +3222,19 @@ export function MockExamBank({
             />
             <div className="browse-filter-row">
               <div className="chip-row">
-                {(
-                  [
-                    ['all', '全部来源'],
-                    ['manuscript', '新版论文与图表'],
-                    ['code', '本地源码'],
-                    ['reference', '核心文献'],
-                    ['lecture', '公开讲义'],
-                  ] as Array<[PaperScope, string]>
+                {(zone === 'original'
+                  ? ([
+                      ['all', '全部原稿'],
+                      ['orig_text', '原稿正文逐句'],
+                      ['orig_visual', '原稿全部图表'],
+                    ] as Array<[PaperScope, string]>)
+                  : ([
+                      ['all', '全部来源'],
+                      ['manuscript', '新版改写稿'],
+                      ['code', '源码脚本'],
+                      ['reference', '核心文献'],
+                      ['lecture', '公开讲义'],
+                    ] as Array<[PaperScope, string]>)
                 ).map(([g, label]) => (
                   <button
                     key={g}

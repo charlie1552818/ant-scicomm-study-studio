@@ -93,7 +93,7 @@ export function LibraryView({
           </h1>
         </div>
         <p className="proofmap-hero__desc">
-          站内完整收录新版主论文期刊稿与高亮佐证报告 2 份、全部 10 篇本地核心参考文献（含新增 Latour 1990、Strona 2014 与 Neal 2022）、7 份公开教材与方法原典以及全部 11 份本地 R/Python/LaTeX 源码文件，均可在站内直接阅读并按页码或行号精确跳回。
+          站内完整收录原稿 PDF 1 份、新版单栏改写稿与高亮佐证报告 2 份、全部 10 篇核心参考文献、7 份公开教材与方法原典以及全部 11 份 R/Python/LaTeX 源码文件，均可在站内直接阅读并按页码或行号精确跳回。
         </p>
 
         <div className="library-controls">
@@ -101,8 +101,9 @@ export function LibraryView({
             {(
               [
                 { id: 'all', label: `全部档案 (${dataset.documents.length + totalSources})` },
+                { id: 'original', label: '原稿原件 1 份' },
                 { id: 'manuscript', label: '新版论文与报告' },
-                { id: 'code', label: `本地源码 ${totalSources} 份` },
+                { id: 'code', label: `源码脚本 ${totalSources} 份` },
                 { id: 'reference', label: '核心文献 10 篇' },
                 { id: 'lecture', label: '公开教材与讲义 7 份' },
               ] as Array<{ id: 'all' | PaperGroup; label: string }>
@@ -221,7 +222,7 @@ export function LibraryView({
             <tbody>
               {filteredDocs.map((d) => {
                 const badgeCls =
-                  d.group === 'manuscript'
+                  d.group === 'original' || d.group === 'manuscript'
                     ? 'source-pill source-pill--main'
                     : d.group === 'lecture'
                       ? 'source-pill source-pill--lecture'
