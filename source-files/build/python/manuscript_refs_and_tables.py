@@ -208,7 +208,7 @@ def build_all_tables():
             ["最大连通子图与分支数", "测算完整网络、人类行动者网络与非人行动者网络的最大连通节点占比与连通分支数", "反映网络整体连通与断裂程度"],
             ["网络密度与加权全局效率", "计算实际联系数占全部可能联系数之比，并以权重倒数为边长求任意两节点之间最短路径距离倒数的均值[@latora2001]", "测度网络致密程度与全局传输效率"],
             ["社群划分与模块度Q", "采用200次Louvain迭代最大化社群内联系密集度并取最大模块度Q[@blondel2008;@lancichinetti2012]", "识别网络内部聚群分化结构"],
-            ["节点强度与中介中心性", "计算与该节点相连的全部联系权重之和得节点强度，按权重倒数算归一化加权中介中心性与联系约束", "识别核心枢纽与关键桥接节点"],
+            ["节点强度与中介中心性", "计算与该节点相连的全部联系权重之和得节点强度，按权重倒数算归一化加权中介中心性与联系约束", "识别关键节点"],
         ],
         "note": "",
     }
@@ -352,13 +352,14 @@ def build_all_tables():
     for r in load_csv(S34_DIR / "family_counts.csv"):
         p_val = float(r["p"])
         p_str = "<0.001" if p_val < 0.001 else f"{p_val:.3f}"
+        grp_lbl = r["group"] if r["group"] in ("仅器材类", "仅设施类", "两类皆无") else "两类同时使用"
         t_cfam_rows.append([
-            r["group"], str(r["obs"]), f"{float(r['mean']):.1f}",
+            grp_lbl, str(r["obs"]), f"{float(r['mean']):.1f}",
             f"{r['lo']}—{r['hi']}", p_str,
         ])
     bst_p = float(res_s34["both_same_type"]["p"])
     t_cfam_rows.append([
-        "同类型高校内重排两类兼用",
+        "同类型高校内重排同时使用",
         str(res_s34["both_same_type"]["obs"]),
         f"{float(res_s34['both_same_type']['mean']):.1f}",
         f"{res_s34['both_same_type']['lo']}—{res_s34['both_same_type']['hi']}",
@@ -374,7 +375,7 @@ def build_all_tables():
         "midrules_after": [3],
         "bold_rows": [2, 4],
         "note": (
-            "注：不计通用类载体N02、N08、N10，零模型期望与95%区间由固定行列总数的Curveball算法模拟1万次计算得到。"
+            "注：该表聚焦器材类与设施类两类专用载体的组合分离检验，跨学科普遍配置的通用类载体N02、N08、N10另在表5与表10中专门检验其表层连通与中心性作用，零模型期望与95%区间由固定行列总数的Curveball算法模拟1万次计算得到。"
             f"在将10类载体任意拆分为两组的全部{res_s34['blind']['n']}种方案中，器材类与设施类的分离偏离居第{res_s34['blind']['rank']}位，z={float(res_s34['blind']['z']):.2f}，多重校正后p={float(res_s34['blind']['p']):.3f}。"
             f"理工科特色高校{res_s34['kit_types'][1]}项中{res_s34['kit_types'][0]}项用器材类，综合性高校{res_s34['site_types'][3]}项中{res_s34['site_types'][2]}项用设施类。"
             f"未获资助项目中仅用设施类{res_s34['site_unf'][1]}项有{res_s34['site_unf'][0]}项跨年、仅用器材类{res_s34['kit_unf'][1]}项有{res_s34['kit_unf'][0]}项跨年，分组检验p={float(res_s34['unf_strat']):.3f}。"

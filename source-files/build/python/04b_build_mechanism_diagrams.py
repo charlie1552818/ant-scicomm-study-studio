@@ -48,7 +48,7 @@ TEX_FIG_PROCESS = TEX_HEADER + r"""
 
 \node[outer] (o3) at (2*\stepx, 0) {};
 \node[steptitle] at ($(o3.north)+(0,-0.50cm)$) {主体正式联结};
-\node[inner] (i3) at ($(o3.south)+(0,0.64cm)$) {联合主办、协办协议\\跨区共办与P23桥接};
+\node[inner] (i3) at ($(o3.south)+(0,0.64cm)$) {联合主办、协办协议\\跨区共办与P23联结};
 
 \node[outer] (o4) at (3*\stepx, 0) {};
 \node[steptitle] at ($(o4.north)+(0,-0.50cm)$) {传播活动实施};
@@ -103,7 +103,7 @@ TEX_FIG_DUAL = TEX_HEADER + r"""
 \node[pill] (l1) at (-\colx, -3.72) {自主设题与合作协议对接};
 \node[pill] (l2) at (-\colx, -4.98) {6类校外角色分工与资金技术投入};
 \node[pill] (l3) at (-\colx, -6.24) {节点强度集聚与7个局域社群分化};
-\node[pill] (l4) at (-\colx, -7.50) {跨法域共办与关键项目P23桥接};
+\node[pill] (l4) at (-\colx, -7.50) {跨法域共办与关键项目P23联结};
 \node[colbox, inner xsep=11pt, inner ysep=10pt, fit=(lhdr)(l1)(l2)(l3)(l4)] (lbox) {};
 \node[align=center, text=black] at (lhdr) {
   {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 关系转译}\\[3pt]
@@ -112,14 +112,14 @@ TEX_FIG_DUAL = TEX_HEADER + r"""
 \node[pill] at (l1) {自主设题与合作协议对接};
 \node[pill] at (l2) {6类校外角色分工与资金技术投入};
 \node[pill] at (l3) {节点强度集聚与7个局域社群分化};
-\node[pill] at (l4) {跨法域共办与关键项目P23桥接};
+\node[pill] at (l4) {跨法域共办与关键项目P23联结};
 
 \node[align=center, text=black] (rhdr) at (\colx, -2.55) {
   {\rmfamily\bfseries\fontsize{11.2pt}{13pt}\selectfont 知识转译}\\[3pt]
   {\rmfamily\fontsize{8.6pt}{10.4pt}\selectfont 非人载体中介与零模型组合分化}
 };
 \node[pill] (r1) at (\colx, -3.72) {科研知识情境呈现与42项实操互动};
-\node[pill] (r2) at (\colx, -4.98) {器材类与设施类显著分化且极少兼用};
+\node[pill] (r2) at (\colx, -4.98) {器材类与设施类显著分离且极少同用};
 \node[pill] (r3) at (\colx, -6.24) {通用载体N02、N08、N10高中心性连通};
 \node[pill] (r4) at (\colx, -7.50) {类别共享全连通与跨校设施自有隔离};
 \node[colbox, inner xsep=11pt, inner ysep=10pt, fit=(rhdr)(r1)(r2)(r3)(r4)] (rbox) {};
@@ -128,7 +128,7 @@ TEX_FIG_DUAL = TEX_HEADER + r"""
   {\rmfamily\fontsize{8.6pt}{10.4pt}\selectfont 非人载体中介与零模型组合分化}
 };
 \node[pill] at (r1) {科研知识情境呈现与42项实操互动};
-\node[pill] at (r2) {器材类与设施类显著分化且极少兼用};
+\node[pill] at (r2) {器材类与设施类显著分离且极少同用};
 \node[pill] at (r3) {通用载体N02、N08、N10高中心性连通};
 \node[pill] at (r4) {类别共享全连通与跨校设施自有隔离};
 
