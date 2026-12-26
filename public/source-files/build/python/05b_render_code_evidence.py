@@ -13,8 +13,8 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 FONT_MONO = ImageFont.truetype(r"C:\Windows\Fonts\consola.ttf", 21)
 FONT_MONO_B = ImageFont.truetype(r"C:\Windows\Fonts\consolab.ttf", 21)
 FONT_CJK = ImageFont.truetype(r"C:\Windows\Fonts\simsun.ttc", 21)
-FONT_HDR = ImageFont.truetype(r"C:\Windows\Fonts\simhei.ttf", 21)
-FONT_BADGE = ImageFont.truetype(r"C:\Windows\Fonts\consolab.ttf", 17)
+FONT_BODY_EN = ImageFont.truetype(r"C:\Windows\Fonts\times.ttf", 23)
+FONT_BODY_CN = ImageFont.truetype(r"C:\Windows\Fonts\simsun.ttc", 22)
 FONT_LN = ImageFont.truetype(r"C:\Windows\Fonts\consola.ttf", 18)
 
 CODE_KEYWORDS = {
@@ -191,13 +191,13 @@ def tokenize_output_line(text, is_cmd=False):
             if not p:
                 continue
             if p == "$":
-                out.append((p, "#34D399", True))
+                out.append((p, "#15803D", True))
             elif p in ("Rscript", "python", "&&"):
-                out.append((p, "#38BDF8", True))
+                out.append((p, "#0B57D0", True))
             elif p.endswith((".R", ".py")):
-                out.append((p, "#FBBF24", False))
+                out.append((p, "#B45309", False))
             else:
-                out.append((p, "#E2E8F0", False))
+                out.append((p, "#1E293B", False))
         return out
 
     raw_toks = OUT_TOKEN_RE.findall(text)
@@ -206,29 +206,29 @@ def tokenize_output_line(text, is_cmd=False):
     for idx, tok in enumerate(raw_toks):
         nxt = raw_toks[idx + 1] if idx + 1 < n_tok else ""
         if tok.isspace():
-            styled.append((tok, "#F1F5F9", False))
+            styled.append((tok, "#1E293B", False))
         elif tok in ("|", "->", "="):
             styled.append((tok, "#64748B", True))
         elif tok == "+":
-            styled.append((tok, "#38BDF8", True))
+            styled.append((tok, "#0B57D0", True))
         elif tok in ("<", ">"):
-            styled.append((tok, "#FB7185", True))
+            styled.append((tok, "#DC2626", True))
         elif re.match(r'^(?:strat_p|p|p3|p_all|fisher)[=<]', tok):
             m_num = re.search(r'(\d+(?:\.\d+)?)', tok)
             sig = m_num is not None and float(m_num.group(1)) < 0.05
-            styled.append((tok, "#FB7185" if sig else "#FCD34D", sig))
+            styled.append((tok, "#DC2626" if sig else "#B45309", sig))
         elif nxt == "=":
-            styled.append((tok, "#2DD4BF", False))
+            styled.append((tok, "#0F766E", True))
         elif tok in ("全部复核一致", "数值比对通过", "正文语句核对", "一致", "TRUE", "PASS", "ALL"):
-            styled.append((tok, "#4ADE80", True))
+            styled.append((tok, "#15803D", True))
         elif re.fullmatch(r'[+-]?\d+(?:\.\d+)?(?:%|pp)?', tok):
-            styled.append((tok, "#FCD34D", False))
+            styled.append((tok, "#D9531E", False))
         elif tok.endswith(":") and idx <= 4:
-            styled.append((tok, "#A5B4FC", True))
+            styled.append((tok, "#7C3AED", True))
         elif tok in ("[", "]"):
-            styled.append((tok, "#94A3B8", False))
+            styled.append((tok, "#64748B", False))
         else:
-            styled.append((tok, "#F1F5F9", False))
+            styled.append((tok, "#1E293B", False))
     return styled
 
 
@@ -302,7 +302,8 @@ def render_code_and_output(out_png, code_header, lang_badge, code_items, cmd_lab
         if is_div:
             if ".py" in txt:
                 cur_lang = "py"
-            wrapped_code.append((None, [(txt, "#312E81", True)], True))
+            div_label = txt[4:].strip()
+            wrapped_code.append((None, [(div_label, "#000000", False)], True))
             continue
         if ln is None and txt == "...":
             wrapped_code.append((None, [("...", "#94A3B8", True)], False))
@@ -347,15 +348,10 @@ def render_code_and_output(out_png, code_header, lang_badge, code_items, cmd_lab
     draw = ImageDraw.Draw(img)
 
     y = 2
-    draw.rectangle([2, y, W - 3, y + hdr_h], fill="#1E293B", outline="#0F172A", width=2)
-    for di, dcol in enumerate(["#FF5F56", "#FFBD2E", "#27C93F"]):
-        cx_dot = 22 + di * 22
-        draw.ellipse([cx_dot - 6, y + 18, cx_dot + 6, y + 30], fill=dcol)
-    draw_mixed(draw, 94, y + 13, code_header, "#F8FAFC", FONT_MONO_B, FONT_HDR)
-    bw = FONT_BADGE.getlength(lang_badge) + 24
-    bx1 = W - 20 - bw
-    draw.rounded_rectangle([bx1, y + 11, W - 20, y + hdr_h - 11], radius=8, fill="#2563EB")
-    draw.text((bx1 + 12, y + 14), lang_badge, fill="#FFFFFF", font=FONT_BADGE)
+    draw.rectangle([2, y, W - 3, y + hdr_h], fill="#FFFFFF", outline="#94A3B8", width=2)
+    draw_mixed(draw, 22, y + 12, code_header, "#000000", FONT_BODY_EN, FONT_BODY_CN)
+    bw = measure_mixed(lang_badge, FONT_BODY_EN, FONT_BODY_CN)
+    draw_mixed(draw, W - 22 - bw, y + 12, lang_badge, "#000000", FONT_BODY_EN, FONT_BODY_CN)
     y += hdr_h
 
     draw.rectangle([2, y, W - 3, y + code_body_h], fill="#FCFDFE", outline="#94A3B8", width=2)
@@ -365,9 +361,10 @@ def render_code_and_output(out_png, code_header, lang_badge, code_items, cmd_lab
     cy = y + 11
     for row_idx, (ln, stoks, is_div) in enumerate(wrapped_code):
         if is_div:
-            draw.rectangle([4 + gutter_w + 1, cy - 2, W - 5, cy + line_h - 3], fill="#E0E7FF")
-            draw.rectangle([4 + gutter_w + 1, cy - 2, 4 + gutter_w + 8, cy + line_h - 3], fill="#4F46E5")
-            draw_styled_line(draw, code_start_x + 4, cy, stoks)
+            draw.rectangle([4 + gutter_w + 1, cy, W - 5, cy + line_h - 1], fill="#FFFFFF")
+            draw.line([(4 + gutter_w + 1, cy + 1), (W - 5, cy + 1)], fill="#CBD5E1", width=1)
+            draw.line([(4 + gutter_w + 1, cy + line_h - 2), (W - 5, cy + line_h - 2)], fill="#CBD5E1", width=1)
+            draw_mixed(draw, code_start_x, cy + 3, stoks[0][0], "#000000", FONT_BODY_EN, FONT_BODY_CN)
         else:
             if row_idx % 2 == 1:
                 draw.rectangle([4 + gutter_w + 1, cy - 2, W - 5, cy + line_h - 3], fill="#F5F8FD")
@@ -379,24 +376,18 @@ def render_code_and_output(out_png, code_header, lang_badge, code_items, cmd_lab
         cy += line_h
     y += code_body_h + gap
 
-    draw.rectangle([2, y, W - 3, y + hdr_h], fill="#0F3D4C", outline="#082F49", width=2)
-    draw.text((22, y + 13), ">_", fill="#38BDF8", font=FONT_MONO_B)
-    draw_mixed(draw, 58, y + 13, "实际运行结果输出", "#F8FAFC", FONT_MONO_B, FONT_HDR)
-    badge_ok = "EXIT 0"
-    ok_w = FONT_BADGE.getlength(badge_ok) + 22
-    ok_x1 = W - 20 - ok_w
-    draw.rounded_rectangle([ok_x1, y + 11, W - 20, y + hdr_h - 11], radius=8, fill="#10B981")
-    draw.text((ok_x1 + 11, y + 14), badge_ok, fill="#FFFFFF", font=FONT_BADGE)
+    draw.rectangle([2, y, W - 3, y + hdr_h], fill="#FFFFFF", outline="#94A3B8", width=2)
+    draw_mixed(draw, 22, y + 12, "实际运行结果输出", "#000000", FONT_BODY_EN, FONT_BODY_CN)
     y += hdr_h
 
-    draw.rectangle([2, y, W - 3, y + out_body_h], fill="#141B2D", outline="#334155", width=2)
+    draw.rectangle([2, y, W - 3, y + out_body_h], fill="#FCFDFE", outline="#94A3B8", width=2)
     cy = y + 11
     for o_idx, (kind, p1, stoks) in enumerate(wrapped_out):
         if o_idx % 2 == 1 and kind != "cmd":
-            draw.rectangle([4, cy - 2, W - 5, cy + line_h - 3], fill="#192238")
+            draw.rectangle([4, cy - 2, W - 5, cy + line_h - 3], fill="#F5F8FD")
         if kind == "row":
             if p1:
-                draw_mixed(draw, pad_x, cy, p1, "#A5B4FC", FONT_MONO_B, FONT_CJK)
+                draw_mixed(draw, pad_x, cy, p1, "#4338CA", FONT_MONO_B, FONT_CJK)
             end_x = draw_styled_line(draw, tab_x, cy, stoks)
             assert end_x <= W - 8, f"Output row overflow in {out_png.name}: end_x={end_x:.1f} > {W - 8}"
         else:
@@ -416,7 +407,6 @@ def main():
         rscript_bin = str(cand[0])
     r_02_out = run_cmd([rscript_bin, "build/r/02_network_analysis.R"], BASE_DIR)
     r_04_out = run_cmd([rscript_bin, "build/r/04_generate_figures.R"], BASE_DIR)
-    py_04b_out = run_cmd([sys.executable, "build/python/04b_build_mechanism_diagrams.py"], BASE_DIR)
     py_06_out = run_cmd([sys.executable, "build/python/06_verify_section34.py"], BASE_DIR)
 
     r_dump = r'''
@@ -529,9 +519,12 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
             sec_out[cur].append(ln)
     sec_out = {k: "\n".join(v) for k, v in sec_out.items()}
 
+    for obsolete in ("code_fig2.png", "code_fig3.png"):
+        (OUT_DIR / obsolete).unlink(missing_ok=True)
+
     render_code_and_output(
         OUT_DIR / "code_sec23.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R，第 40–48、63–107 行",
+        "build/r/03_translation_synergy_analysis.R",
         "R / igraph",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(40, 48), (63, 107)]),
         "Rscript build/r/03_translation_synergy_analysis.R && Rscript build/r/02_network_analysis.R",
@@ -540,7 +533,7 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
 
     render_code_and_output(
         OUT_DIR / "code_sec31.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R，第 143–171 行",
+        "build/r/03_translation_synergy_analysis.R",
         "R / Stratified Test",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(143, 171)]),
         "Rscript build/r/03_translation_synergy_analysis.R",
@@ -549,7 +542,7 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
 
     render_code_and_output(
         OUT_DIR / "code_sec32.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R，第 184–233 行",
+        "build/r/03_translation_synergy_analysis.R",
         "R / vegan Curveball",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(184, 233)]),
         "Rscript build/r/03_translation_synergy_analysis.R",
@@ -559,12 +552,10 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
     r_04_lines = [ln for ln in r_04_out.splitlines() if ln.strip() and not ln.startswith("Warning") and not re.match(r"^\d+:", ln)]
     f1_out = "\n".join([ln for ln in r_04_lines if "FIG1" in ln or "Published-style" in ln])
     f4_out = "\n".join([ln for ln in r_04_lines if "FIG3A" in ln or "Published-style" in ln])
-    p2_out = "\n".join([ln for ln in py_04b_out.splitlines() if "fig_process_translation" in ln])
-    p3_out = "\n".join([ln for ln in py_04b_out.splitlines() if "fig_dual_mechanism" in ln])
 
     render_code_and_output(
         OUT_DIR / "code_fig1.png",
-        "绘图代码：build/r/04_generate_figures.R，第 87–111、140–161 行",
+        "build/r/04_generate_figures.R",
         "R / ggraph",
         read_ranges("build/r/04_generate_figures.R", [(87, 111), (140, 161)]),
         "Rscript build/r/04_generate_figures.R",
@@ -572,35 +563,17 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
     )
 
     render_code_and_output(
-        OUT_DIR / "code_fig2.png",
-        "绘图代码：build/python/04b_build_mechanism_diagrams.py，第 28–67、165–180 行",
-        "Python / TikZ",
-        read_ranges("build/python/04b_build_mechanism_diagrams.py", [(28, 67), (165, 180)]),
-        "python build/python/04b_build_mechanism_diagrams.py",
-        p2_out,
-    )
-
-    render_code_and_output(
-        OUT_DIR / "code_fig3.png",
-        "绘图代码：build/python/04b_build_mechanism_diagrams.py，第 72–95、140–161 行",
-        "Python / TikZ",
-        read_ranges("build/python/04b_build_mechanism_diagrams.py", [(72, 95), (140, 161)]),
-        "python build/python/04b_build_mechanism_diagrams.py",
-        p3_out,
-    )
-
-    render_code_and_output(
         OUT_DIR / "code_fig4.png",
-        "绘图代码：build/r/04_generate_figures.R，第 180–194、261–293、326–349 行",
+        "build/r/04_generate_figures.R",
         "R / ggplot2",
-        read_ranges("build/r/04_generate_figures.R", [(180, 194), (261, 293), (326, 349)]),
+        read_ranges("build/r/04_generate_figures.R", [(180, 195), (262, 294), (327, 350)]),
         "Rscript build/r/04_generate_figures.R",
         f4_out,
     )
 
     render_code_and_output(
         OUT_DIR / "code_sec41.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R，第 235–243、309–318、327–344 行",
+        "build/r/03_translation_synergy_analysis.R",
         "R / igraph Louvain",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(235, 243), (309, 318), (327, 344)]),
         "Rscript build/r/03_translation_synergy_analysis.R",
@@ -609,7 +582,7 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
 
     render_code_and_output(
         OUT_DIR / "code_sec42.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R，第 257–287 行",
+        "build/r/03_translation_synergy_analysis.R",
         "R / Exact & Kitagawa",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(257, 287)]),
         "Rscript build/r/03_translation_synergy_analysis.R",
@@ -618,10 +591,10 @@ cat(sprintf("Random split (5000): multi=%.1f%% vs single=%.1f%% p=%.3f | Cross-j
 
     render_code_and_output(
         OUT_DIR / "code_sec43.png",
-        "核心代码：build/r/03_translation_synergy_analysis.R，第 293–297、319–326 行与 build/python/06_verify_section34.py，第 446–460 行",
+        "build/r/03_translation_synergy_analysis.R、build/python/06_verify_section34.py",
         "R + Python 3",
         read_ranges("build/r/03_translation_synergy_analysis.R", [(293, 297), (319, 326)])
-        + read_ranges("build/python/06_verify_section34.py", [(446, 460)], header_div="--- build/python/06_verify_section34.py，第 446–460 行 ---"),
+        + read_ranges("build/python/06_verify_section34.py", [(446, 460)], header_div="--- build/python/06_verify_section34.py"),
         "Rscript build/r/03_translation_synergy_analysis.R && python build/python/06_verify_section34.py",
         sec_out["SEC43"] + "\n" + py_06_out,
     )

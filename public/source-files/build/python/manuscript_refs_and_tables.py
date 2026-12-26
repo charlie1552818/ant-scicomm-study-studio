@@ -70,7 +70,7 @@ REF_DB = {
     "neal2022": {
         "bib": "NEAL Z P. backbone: an R package to extract network backbones[J]. PLOS ONE, 2022, 17(5): e0269137.",
         "pdf": "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf",
-        "evid_key": "ev_neal2022",
+        "evid_key": "ev_neal2022_density",
     },
     "strona2014": {
         "bib": "STRONA G, NAPPO D, BOCCACCI F, et al. A fast and unbiased procedure to randomize ecological binary matrices with fixed row and column totals[J]. Nature Communications, 2014, 5: 4114.",
@@ -206,8 +206,8 @@ def build_all_tables():
         "rows": [
             ["联系权重w", "以项目观测到的持续实施年数作为联系权重，单年记1，跨2至5年依次记2至5，并设未加权对照", "刻画行动者跨年持续协同强度"],
             ["最大连通子图与分支数", "测算完整网络、人类行动者网络与非人行动者网络的最大连通节点占比与连通分支数", "反映网络整体连通与断裂程度"],
-            ["网络密度与加权全局效率", "计算实际联系数占全部可能联系数之比，并以权重倒数为边长求任意两节点之间最短路径距离倒数的均值", "测度网络致密程度与全局传输效率"],
-            ["社群划分与模块度Q", "采用200次Louvain迭代最大化社群内联系密集度并取最大模块度Q", "识别网络内部聚群分化结构"],
+            ["网络密度与加权全局效率", "计算实际联系数占全部可能联系数之比，并以权重倒数为边长求任意两节点之间最短路径距离倒数的均值[@latora2001]", "测度网络致密程度与全局传输效率"],
+            ["社群划分与模块度Q", "采用200次Louvain迭代最大化社群内联系密集度并取最大模块度Q[@blondel2008;@lancichinetti2012]", "识别网络内部聚群分化结构"],
             ["节点强度与中介中心性", "计算与该节点相连的全部联系权重之和得节点强度，按权重倒数算归一化加权中介中心性与联系约束", "识别核心枢纽与关键桥接节点"],
         ],
         "note": "",

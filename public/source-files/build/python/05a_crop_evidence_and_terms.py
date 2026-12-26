@@ -409,18 +409,6 @@ EVIDENCE_SPEC = [
     ),
 
     (
-        "ev_neal2022",
-        "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf",
-        {
-            "page": 7,
-            "clip": (0.315, 0.654, 0.952, 0.905),
-            "spans": [
-                ((0.32, 0.80, 0.95, 0.90), "First, the row sums", "not particularly noteworthy.", 0, 0),
-            ],
-        },
-    ),
-
-    (
         "ev_neal2022_density",
         "core/17_NEAL_backbone_R_package_extract_network_backbones_PLOS_ONE_2022.pdf",
         {

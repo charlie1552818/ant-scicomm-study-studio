@@ -141,11 +141,11 @@ def make_report_table(tbl, label_key, inline_code=None):
         is_total = (label_key == "T2" and ri == len(tbl["rows"]) - 1)
         if is_total:
             lines.append(r"\midrule")
-            lines.append(" & ".join(f"\\textbf{{{tex_escape(c)}}}" for c in row) + r" \\")
+            lines.append(" & ".join(f"\\textbf{{{render_para_tex(str(c), sup_cite=True)}}}" for c in row) + r" \\")
         elif ri in bold_rows:
-            lines.append(" & ".join(f"\\textbf{{{tex_escape(c)}}}" for c in row) + r" \\")
+            lines.append(" & ".join(f"\\textbf{{{render_para_tex(str(c), sup_cite=True)}}}" for c in row) + r" \\")
         else:
-            lines.append(" & ".join(tex_escape(c) for c in row) + r" \\")
+            lines.append(" & ".join(render_para_tex(str(c), sup_cite=True) for c in row) + r" \\")
         if ri in midrules_after:
             lines.append(r"\midrule")
     lines.append(r"\bottomrule")
@@ -203,7 +203,7 @@ def resolve_evid_key(sec_label, raw_para_text, key):
             return "ev_neal2022_comp"
         if "多重比较" in raw_para_text or "校正后" in raw_para_text:
             return "ev_neal2022_mtc"
-        return "ev_neal2022"
+        return "ev_neal2022_density"
     if key == "strona2014":
         if "Curveball" in raw_para_text:
             return "ev_strona2014"
@@ -239,7 +239,7 @@ def make_evidence_block(raw_para_text, cite_keys, cite_map, evid_manifest, fig_t
         if rem == 1:
             k, rtag, info, qt = present[i]
             sub = tex_escape(qt)
-            w_single = "0.94" if info["png"] == "ev_jiang2025.png" else ("0.72" if info["png"] == "ev_blondel2008.png" else "0.66")
+            w_single = "0.94" if info["png"] == "ev_jiang2025.png" else ("0.72" if info["png"] == "ev_blondel2008.png" else ("0.54" if info["png"] == "ev_lancichinetti2012.png" else "0.66"))
             out.append(f"\\evidsinglecap{{{w_single}}}{{{letters[i]}}}{{{rtag}}}{{{info['png']}}}{{{sub}}}{{{fig_title_cn}}}{{{evid_label}}}")
             i += 1
         elif rem == 2:
@@ -304,7 +304,7 @@ def main():
     used_evid_crops = set()
 
     CODE_EVID_MAP = {
-        "2.3": ("对应第 2.3 节与表 4：加权网络构建、节点强度、加权中介中心性、网络密度、Louvain 社群划分与精确分层检验代码及运行结果", "code_sec23.png"),
+        "2.3": ("对应第 2.3 节与表 4：加权网络构建、强度、中心性、密度与 Louvain 划分代码及结果", "code_sec23.png"),
         "3.2": ("对应第 3.2 节与表 7、表 8：7 类合作方分组检验、46 项逐一移除与港科大单年联系检验代码及运行结果", "code_sec31.png"),
         "4.2": ("对应第 4.2 节与独立复核：QAP 矩阵重排、子网随机拆分及 Python 94 项交叉复核代码及运行结果", "code_sec43.png"),
         "4.4": ("对应第 4.4 节与表 11：经费或专用设施依托检验、55 组合多重比较校正与港粤差距拆解代码及运行结果", "code_sec42.png"),
@@ -360,7 +360,8 @@ def main():
         if sub_num in CODE_EVID_MAP:
             title_c, fn_c = CODE_EVID_MAP[sub_num]
             if (code_evid_dir / fn_c).exists():
-                lines.append(f"\\codecard{{{tex_escape(title_c)}}}{{{fn_c}}}")
+                opt_h = r"[0.45\textheight]" if fn_c == "code_sec23.png" else ""
+                lines.append(f"\\codecard{opt_h}{{{tex_escape(title_c)}}}{{{fn_c}}}")
                 lines.append("")
 
     def render_bucket(blks, sec_label_cn, is_intro=False):
@@ -392,8 +393,6 @@ def main():
                 lines.append("")
             elif tp == "para":
                 para_idx += 1
-                if blk["text"].startswith("其中，加权全局效率以联系权重倒数为边长"):
-                    lines.append(r"\FloatBarrier")
                 lines.append(render_para_tex(blk["text"], sup_cite=True))
                 lines.append("")
                 p_keys = []
@@ -417,13 +416,38 @@ def main():
                 if "P05、P06、P23、P35和P41为粤港澳跨地区联合组织的科技传播项目" in blk["text"]:
                     emit_inline_proj_cards(lines, SEC21_CROSS_CARDS)
             elif tp == "table":
+                tbl_obj = tables[blk["key"]]
+                t_cite_rows = []
+                t_keys = []
+                for row in tbl_obj.get("rows", []):
+                    for cell in row:
+                        cs = str(cell)
+                        if CITE_RE.search(cs):
+                            t_cite_rows.append(cs if cs.endswith("。") else cs + "。")
+                            for m in CITE_RE.finditer(cs):
+                                for k in [x.strip().lstrip("@") for x in m.group(1).split(";")]:
+                                    if k not in t_keys:
+                                        t_keys.append(k)
+                if t_keys:
+                    lines.append(r"\FloatBarrier")
                 ic = TABLE_INLINE_CODE_MAP.get(blk["key"])
                 if ic is not None and not (code_evid_dir / ic[1]).exists():
                     ic = None
-                lines.append(make_report_table(tables[blk["key"]], blk["key"], inline_code=ic))
-                if ic is not None:
+                lines.append(make_report_table(tbl_obj, blk["key"], inline_code=ic))
+                if ic is not None or t_keys:
                     lines.append(r"\FloatBarrier")
                 lines.append("")
+                if t_keys:
+                    evid_seq += 1
+                    for k in t_keys:
+                        shown_evid_keys.add(k)
+                    fig_title_cn = f"图{num_to_cn(evid_seq)}"
+                    raw_tbl_txt = "".join(t_cite_rows)
+                    lines.append(make_evidence_block(
+                        raw_tbl_txt, t_keys, cite_map, evid_manifest,
+                        fig_title_cn, f"evid:grp{evid_seq}", sec_label_cn, used_evids=used_evid_crops
+                    ))
+                    lines.append("")
                 if blk["key"] in TABLE_CODE_MAP:
                     title_tc, fn_tc = TABLE_CODE_MAP[blk["key"]]
                     if (code_evid_dir / fn_tc).exists():
