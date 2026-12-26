@@ -202,7 +202,7 @@ blk <- function(A, B) { q <- matrix(FALSE, 10, 10, dimnames = dimnames(obs)); q[
 R$cross <- qf(colSums(simco[blk(KIT, SITE), ]), sum(obs[blk(KIT, SITE)]))
 R$within_kit <- qf(colSums(simco[blk(KIT, KIT), ]), sum(obs[blk(KIT, KIT)]))
 fam <- function(m) { k <- rowSums(m[, KIT]) > 0; s <- rowSums(m[, SITE]) > 0; c(sum(k & !s), sum(!k & s), sum(k & s), sum(!k & !s)) }
-fo <- fam(M); fs <- apply(sim, 3, fam); fam_lab <- c("仅器材类", "仅设施类", "两类兼用", "两类皆无")
+fo <- fam(M); fs <- apply(sim, 3, fam); fam_lab <- c("仅器材类", "仅设施类", "两类同时使用", "两类皆无")
 ft <- do.call(rbind, lapply(1:4, function(i) { z <- qf(fs[i, ], fo[i]); data.frame(group = fam_lab[i], obs = z$obs, mean = z$mean, lo = z$lo, hi = z$hi, p = z$p) }))
 wr(ft, "family_counts.csv"); R$family <- setNames(lapply(1:4, function(i) as.list(ft[i, -1])), c("kit", "site", "both", "none"))
 wr(data.frame(both = fs[3, ], cross = colSums(simco[blk(KIT, SITE), ])), "null_family_draws.csv")

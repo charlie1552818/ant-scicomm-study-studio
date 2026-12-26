@@ -54,7 +54,7 @@
       "authors": "匿名改写稿（11 校 46 项）",
       "venue": "沿用原稿 A4 单栏黑体加宋体版式，26 页",
       "totalPages": 26,
-      "sizeKb": 3717,
+      "sizeKb": 3716,
       "pdfUrl": "./docs/main/manuscript_latex.pdf",
       "sourceNote": "新版 11 校 46 项定稿：采用与原稿一致的 A4 单栏黑体加宋体版式，融入加权网络结构特征重构双重转译机制，含 4 幅黑白期刊图（扁外椭圆加立内椭圆眼状协同网络图 4a 与原稿风格两幅机理框图）、11 张三线表、附表 A1 与 20 篇核心文献。",
       "paperIds": [
@@ -564,7 +564,7 @@
       "fileName": "05a_crop_evidence_and_terms.py",
       "title": "本地文献 PDF 原文黄色高亮防断字裁切引擎",
       "language": "python",
-      "lineCount": 798,
+      "lineCount": 799,
       "sizeKb": 29,
       "url": "./source-files/build/python/05a_crop_evidence_and_terms.py",
       "paperIds": [
@@ -19743,9 +19743,9 @@
           "section": "第 3.2 节 知识转译中的技术载体与组合分化 · S091",
           "quote": "分类较粗且高频载体偏多时密度自然偏高，载体搭配规律须依据实际共现与零模型期望的偏离加以判读。",
           "whyRelevant": "对应句号 S091 原文高亮段落，核对填空项「实际共现与零模型期望的偏离」的准确上下文。",
-          "imageUrl": "./excerpts/V04-Q08_ev1_98564185b1.png",
+          "imageUrl": "./excerpts/V04-Q08_ev1_e4ce2e7db9.png",
           "imageWidth": 1187,
-          "imageHeight": 770,
+          "imageHeight": 774,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -20092,14 +20092,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 14,
+          "page": 13,
           "totalPages": 26,
           "section": "第 3.3 节 典型项目的双重转译过程 · S097",
           "quote": "另一类合作则通过教育需求对接、外部资源支持或跨地区多校共办形成：广东工业大学面向香港中学生的科创工作坊P03通过前期接洽实现技术讲解与设备操作结合；香港理工大学“机械花”STEAM项目P15由高校提供课程、教育组织参与协调、金融机构资助并连续实施；中山大学“中山大学”号科考船研学P23则整合三地高校、专项资助与海洋科考设施持续开展。",
           "whyRelevant": "对应句号 S097 原文高亮段落，核对填空项「广东工业大学面向香港中学生的科创工作坊P03通过前期接洽实现技术讲解与设备操作结合；香港理工大学“机械花”STEAM项目P15由高校提供课程、教育组织参与协调、金融机构资助并连续实施；中山大学“中山大学”号科考船研学P23则整合三地高校、专项资助与海洋科考设施持续开展」的准确上下文。",
           "imageUrl": "./excerpts/V04-Q14_ev1_3bf3299dc7.png",
           "imageWidth": 1187,
-          "imageHeight": 672,
+          "imageHeight": 411,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -20108,7 +20108,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 14,
+        "page": 13,
         "label": "位置跳回 · 改写稿第 14 页 · S097",
         "section": "第 3.3 节 典型项目的双重转译过程"
       }
@@ -20623,14 +20623,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 19,
+          "page": 18,
           "totalPages": 26,
           "section": "第 4.1 节 网络连通的来源与协同结构特征 · S106",
           "quote": "涉及高校较多的载体与项目跨年持续并无必然对应。",
           "whyRelevant": "对应句号 S106 原文高亮段落，核对填空项「涉及高校较多的载体与项目跨年持续并无必然对应」的准确上下文。",
           "imageUrl": "./excerpts/V05-Q07_ev1_dc9da96f32.png",
           "imageWidth": 1187,
-          "imageHeight": 559,
+          "imageHeight": 416,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -20639,7 +20639,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 19,
+        "page": 18,
         "label": "位置跳回 · 改写稿第 19 页 · S106",
         "section": "第 4.1 节 网络连通的来源与协同结构特征"
       }
@@ -20682,14 +20682,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 19,
+          "page": 18,
           "totalPages": 26,
           "section": "第 4.1 节 网络连通的来源与协同结构特征 · S107",
           "quote": "图4b显示，N02、N04、N08、N10四类载体各有9所高校使用，其中N10、N08与N02在完整网络中同时居节点强度前三位，分别为256、219与170，且加权中介中心性居前三位、对外联系集中约束最低，但四者对应的跨年比例差均在10个百分点以内且不显著；反观纯人类网络，节点强度居前两位的澳门大学为47、香港中文大学为39，体现单校多项目持续投入，而加权中介中心性则由中山大学0.344、香港科技大学0.316与香港大学0.295居前，凸显跨地区共办的全局桥接位置。",
           "whyRelevant": "对应句号 S107 原文高亮段落，核对填空项「中山大学0.344、香港科技大学0.316与香港大学0.295居前」的准确上下文。",
           "imageUrl": "./excerpts/V05-Q08_ev1_0a63e1d4a8.png",
           "imageWidth": 1187,
-          "imageHeight": 559,
+          "imageHeight": 379,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -20698,7 +20698,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 19,
+        "page": 18,
         "label": "位置跳回 · 改写稿第 19 页 · S107",
         "section": "第 4.1 节 网络连通的来源与协同结构特征"
       }
@@ -21213,14 +21213,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 20,
+          "page": 19,
           "totalPages": 26,
           "section": "第 4.2 节 异质主体的持续动员与依托条件 · S116",
           "quote": "公开记录完整度亦会影响组间差距。",
           "whyRelevant": "对应句号 S116 原文高亮段落，核对填空项「公开记录完整度亦会影响组间差距」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q07_ev1_6acbede7d0.png",
           "imageWidth": 1187,
-          "imageHeight": 769,
+          "imageHeight": 452,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21229,7 +21229,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 20,
+        "page": 19,
         "label": "位置跳回 · 改写稿第 20 页 · S116",
         "section": "第 4.2 节 异质主体的持续动员与依托条件"
       }
@@ -21272,14 +21272,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 20,
+          "page": 19,
           "totalPages": 26,
           "section": "第 4.2 节 异质主体的持续动员与依托条件 · S117",
           "quote": "2026年12月回查主办官网后校正了5个项目的年份编码，无依托项目跨年占比由11.8%升至29.4%，有依托项目保持82.8%，检验p值由0.003升至0.032。",
           "whyRelevant": "对应句号 S117 原文高亮段落，核对填空项「校正了5个项目的年份编码，无依托项目跨年占比由11.8%升至29.4%，有依托项目保持82.8%，检验p值由0.003升至0.032」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q08_ev1_48a159d181.png",
           "imageWidth": 1187,
-          "imageHeight": 740,
+          "imageHeight": 415,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21288,7 +21288,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 20,
+        "page": 19,
         "label": "位置跳回 · 改写稿第 20 页 · S117",
         "section": "第 4.2 节 异质主体的持续动员与依托条件"
       }
@@ -21331,14 +21331,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 20,
+          "page": 19,
           "totalPages": 26,
           "section": "第 4.2 节 异质主体的持续动员与依托条件 · S118",
           "quote": "在可访问官网的其余41项中，有依托与无依托项目查到2026年续办记录的比例方向一致但未达显著水平，p=0.322。",
           "whyRelevant": "对应句号 S118 原文高亮段落，核对填空项「在可访问官网的其余41项中，有依托与无依托项目查到2026年续办记录的比例方向一致但未达显著水平，p=0.322」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q09_ev1_d62ca52c67.png",
           "imageWidth": 1187,
-          "imageHeight": 605,
+          "imageHeight": 380,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21347,7 +21347,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 20,
+        "page": 19,
         "label": "位置跳回 · 改写稿第 20 页 · S118",
         "section": "第 4.2 节 异质主体的持续动员与依托条件"
       }
@@ -21390,14 +21390,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 18,
+          "page": 17,
           "totalPages": 26,
           "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节 · S119",
           "quote": "载体结构相近的高校之间大多未见合作。",
           "whyRelevant": "对应句号 S119 原文高亮段落，核对填空项「载体结构相近的高校之间大多未见合作」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q10_ev1_3e651e8b8d.png",
           "imageWidth": 1187,
-          "imageHeight": 884,
+          "imageHeight": 441,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21406,7 +21406,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 18,
+        "page": 17,
         "label": "位置跳回 · 改写稿第 18 页 · S119",
         "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节"
       }
@@ -21449,14 +21449,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 18,
+          "page": 17,
           "totalPages": 26,
           "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节 · S120",
           "quote": "将共办或共有校外机构均计为合作共得9对；按10类载体频次向量夹角计算高校相近度后，居前四分之一的14对中仅3对存在合作，相近度与合作的相关系数为0.20，1万次矩阵行列同步重排检验结果为p=0.166。",
           "whyRelevant": "对应句号 S120 原文高亮段落，核对填空项「将共办或共有校外机构均计为合作共得9对；按10类载体频次向量夹角计算高校相近度后，居前四分之一的14对中仅3对存在合作，相近度与合作的相关系数为0.20，1万次矩阵行列同步重排检验结果为p=0.166」的准确上下文。",
           "imageUrl": "./excerpts/V06-Q11_ev1_885efa2151.png",
           "imageWidth": 1187,
-          "imageHeight": 884,
+          "imageHeight": 390,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21465,7 +21465,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 18,
+        "page": 17,
         "label": "位置跳回 · 改写稿第 18 页 · S120",
         "section": "第 4.3 节 跨法域校际合作的分布与薄弱环节"
       }
@@ -21921,14 +21921,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 21,
+          "page": 20,
           "totalPages": 26,
           "section": "第 5 节 优化路径导语 · S128",
           "quote": "从11所高校的46项项目来看，传播实践已经形成技术展示、组织共办、外部支持与跨年续办等不同协同形式。",
           "whyRelevant": "对应句号 S128 原文高亮段落，核对填空项「技术展示、组织共办、外部支持与跨年续办」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q01_ev1_f34c0edc2a.png",
           "imageWidth": 1187,
-          "imageHeight": 801,
+          "imageHeight": 496,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21937,7 +21937,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 21,
+        "page": 20,
         "label": "位置跳回 · 改写稿第 21 页 · S128",
         "section": "第 5 节 优化路径导语"
       }
@@ -21980,14 +21980,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 21,
+          "page": 20,
           "totalPages": 26,
           "section": "第 5 节 优化路径导语 · S129",
           "quote": "基于前文对技术中介、组织联结与关系维系机制的分析，高校科技传播网络的优化可围绕项目管理、主体协同、技术资源配置与传播评价展开，进一步完善项目化协同治理体系。",
           "whyRelevant": "对应句号 S129 原文高亮段落，核对填空项「项目管理、主体协同、技术资源配置与传播评价」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q02_ev1_a8717847d6.png",
           "imageWidth": 1187,
-          "imageHeight": 754,
+          "imageHeight": 321,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -21996,7 +21996,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 21,
+        "page": 20,
         "label": "位置跳回 · 改写稿第 21 页 · S129",
         "section": "第 5 节 优化路径导语"
       }
@@ -22688,14 +22688,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 22,
+          "page": 21,
           "totalPages": 26,
           "section": "第 5.3 节 资源与评价协同：资源复用与分层评价 · S141",
           "quote": "结合样本项目的技术载体、组织关系、活动形式及受众规模等信息，可构建涵盖资源投入与组织、项目实施与触达、传播效果三个层次的评价体系。",
           "whyRelevant": "对应句号 S141 原文高亮段落，核对填空项「资源投入与组织、项目实施与触达、传播效果」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q14_ev1_0e67d39ecb.png",
           "imageWidth": 1187,
-          "imageHeight": 639,
+          "imageHeight": 486,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -22704,7 +22704,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 22,
+        "page": 21,
         "label": "位置跳回 · 改写稿第 22 页 · S141",
         "section": "第 5.3 节 资源与评价协同：资源复用与分层评价"
       }
@@ -22747,14 +22747,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 22,
+          "page": 21,
           "totalPages": 26,
           "section": "第 5.3 节 资源与评价协同：资源复用与分层评价 · S142",
           "quote": "其中，资源投入与组织层重点记录参与机构、技术设施及资金资源；项目实施与触达层重点记录活动期数、参与学校及互动方式；传播效果层可通过受众调查和学习评价等方式考察知识理解、科学兴趣及持续参与情况。",
           "whyRelevant": "对应句号 S142 原文高亮段落，核对填空项「通过受众调查和学习评价等方式考察知识理解、科学兴趣及持续参与情况」的准确上下文。",
           "imageUrl": "./excerpts/V07-Q15_ev1_6ed84c659e.png",
           "imageWidth": 1187,
-          "imageHeight": 594,
+          "imageHeight": 369,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -22763,7 +22763,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 22,
+        "page": 21,
         "label": "位置跳回 · 改写稿第 22 页 · S142",
         "section": "第 5.3 节 资源与评价协同：资源复用与分层评价"
       }
@@ -24190,7 +24190,7 @@
           "section": "T_NET · 期刊稿 p.8",
           "quote": "以项目观测到的持续实施年数作为联系权重，单年记1，跨2至5年依次记2至5，并设未加权对照。",
           "whyRelevant": "定位新版期刊稿第 8 页对应图表位置，核对填空值「未加权对照」。",
-          "imageUrl": "./excerpts/V08-Q10_ev1_2752f02420.png",
+          "imageUrl": "./excerpts/V08-Q10_ev1_333bdfc572.png",
           "imageWidth": 1187,
           "imageHeight": 517,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
@@ -24203,8 +24203,8 @@
           "caption": "表 4 加权行动者网络测度指标与计算规则（新版单栏稿第 8 页截取）",
           "docCode": "M_LATEX",
           "page": 8,
-          "width": 1305,
-          "height": 727
+          "width": 1754,
+          "height": 850
         }
       ],
       "jumpBack": {
@@ -24271,8 +24271,8 @@
           "caption": "表 4 加权行动者网络测度指标与计算规则（新版单栏稿第 8 页截取）",
           "docCode": "M_LATEX",
           "page": 8,
-          "width": 1305,
-          "height": 727
+          "width": 1754,
+          "height": 850
         }
       ],
       "jumpBack": {
@@ -24293,7 +24293,7 @@
       "moduleTag": "表 4 · 网络指标",
       "sectionTag": "T_NET · 期刊稿 p.8",
       "difficulty": "进阶",
-      "stemMarkdown": "观察题干所附「表 4」末行“节点强度与中介中心性”，识别核心枢纽与关键桥接节点除计算节点强度与归一化加权中介中心性外，还结合计算 【 ______ 】。",
+      "stemMarkdown": "观察题干所附「表 4」末行“节点强度与中介中心性”，识别关键节点除计算节点强度与归一化加权中介中心性外，还结合计算 【 ______ 】。",
       "options": [
         {
           "key": "A",
@@ -24339,8 +24339,8 @@
           "caption": "表 4 加权行动者网络测度指标与计算规则（新版单栏稿第 8 页截取）",
           "docCode": "M_LATEX",
           "page": 8,
-          "width": 1305,
-          "height": 727
+          "width": 1754,
+          "height": 850
         }
       ],
       "jumpBack": {
@@ -25008,7 +25008,7 @@
           "whyRelevant": "定位新版期刊稿第 20 页对应图表位置，核对填空值「P03 香港林大辉中学科创工作坊（2024、2026，权 2）」。",
           "imageUrl": "./excerpts/V08-Q22_ev1_307080e978.png",
           "imageWidth": 1187,
-          "imageHeight": 609,
+          "imageHeight": 640,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25076,7 +25076,7 @@
           "whyRelevant": "定位新版期刊稿第 20 页对应图表位置，核对填空值「N02、N10」。",
           "imageUrl": "./excerpts/V08-Q23_ev1_ce146bd415.png",
           "imageWidth": 1187,
-          "imageHeight": 1217,
+          "imageHeight": 1392,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25137,14 +25137,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 12,
+          "page": 13,
           "totalPages": 26,
           "section": "A1a · 期刊稿 p.20",
           "quote": "P23 中山大学 广东·综合 2022—2025，权4，动员载体 N05、N06、N08。",
           "whyRelevant": "定位新版期刊稿第 20 页对应图表位置，核对填空值「N05、N06、N08」。",
           "imageUrl": "./excerpts/V08-Q24_ev1_0c923b6249.png",
           "imageWidth": 1187,
-          "imageHeight": 397,
+          "imageHeight": 517,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25162,7 +25162,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 12,
+        "page": 13,
         "label": "位置跳回 · 期刊稿第 20 页（A1a）",
         "section": "附表 A1（上）46 项科技传播项目编码索引（新版单栏稿第 23 页截取）"
       }
@@ -25212,7 +25212,7 @@
           "whyRelevant": "定位新版期刊稿第 22 页对应图表位置，核对填空值「N06（与 N01、N02、N03、N04、N10 共 6 类）」。",
           "imageUrl": "./excerpts/V08-Q25_ev1_20fb95ce56.png",
           "imageWidth": 1187,
-          "imageHeight": 1030,
+          "imageHeight": 913,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -25613,7 +25613,7 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 13,
+          "page": 12,
           "totalPages": 26,
           "section": "T_KEYSTONE · 期刊稿 p.12",
           "quote": "逐一移除46项可见，24项退出不影响连通比例，唯独P23移除后该比例骤降至35.6%、分支由3个增至6个，见表5。",
@@ -25638,7 +25638,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 13,
+        "page": 12,
         "label": "位置跳回 · 期刊稿第 12 页（T_KEYSTONE）",
         "section": "表 8 单一项目移除对人类行动者网络连通的影响（新版单栏稿第 12 页截取）"
       }
@@ -25820,7 +25820,7 @@
           "page": 9,
           "totalPages": 26,
           "section": "F2 · 期刊稿 p.9",
-          "quote": "器材类与设施类跨组同时出现仅7次，两类兼用仅3项，见表5与表6。",
+          "quote": "器材类与设施类跨组同时出现仅7次，两类同时使用仅3项，见表5与表6。",
           "whyRelevant": "定位新版期刊稿第 9 页对应图表位置，核对填空值「设施类（行）与器材类（列）的跨组交叉区域」。",
           "imageUrl": "./excerpts/V09-Q08_ev1_34a1aec952.png",
           "imageWidth": 1187,
@@ -25989,11 +25989,11 @@
       "paperCode": "V09",
       "num": 11,
       "type": "挖空选择题",
-      "title": "读表 7：两类兼用项目数相对随机 95% 区间的极端位置",
-      "moduleTag": "表 7 · 组合对照",
+      "title": "读表 6：两类同时使用项目数相对随机 95% 区间的极端位置",
+      "moduleTag": "表 6 · 组合对照",
       "sectionTag": "F2C · 期刊稿 p.9",
       "difficulty": "核心",
-      "stemMarkdown": "观察题干所附「表 7 器材类与设施类载体组合的实际分布与零模型检验」，随机 95% 区间由 1 万个 Curveball 随机矩阵生成。加粗标出的“两类兼用”一行，其实际值仅 【 ______ 】 项，远远低于随机期望 13.8 项及 95% 区间 9—18 项。",
+      "stemMarkdown": "观察题干所附「表 6 器材类与设施类载体组合的实际分布与零模型检验」，随机 95% 区间由 1 万个 Curveball 随机矩阵生成。加粗标出的“两类同时使用”一行，其实际值仅 【 ______ 】 项，远远低于随机期望 13.8 项及 95% 区间 9—18 项。",
       "options": [
         {
           "key": "A",
@@ -26015,7 +26015,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**正确答案：A**（`3`）\n\n1. **图表读数与机理核对**：表 7 显示仅器材类（21）与仅设施类（19）均高于随机期望，而“两类兼用”仅 3 项远远低于随机 95% 区间（9—18，p<0.001），直观呈现很少兼用的分化格局。\n2. **原文位置跳回**：该素材截取自新版期刊稿第 9 页，点击「位置跳回」可对照该页完整正文上下文。",
+      "answerMarkdown": "**正确答案：A**（`3`）\n\n1. **图表读数与机理核对**：表 6 显示仅器材类（21）与仅设施类（19）均高于随机期望，而“两类同时使用”仅 3 项远远低于随机 95% 区间（9—18，p<0.001），直观呈现两类极少同时使用的分化格局。\n2. **原文位置跳回**：该素材截取自新版期刊稿第 9 页，点击「位置跳回」可对照该页完整正文上下文。",
       "evidence": [
         {
           "sourceKind": "manuscript",
@@ -26024,7 +26024,7 @@
           "page": 9,
           "totalPages": 26,
           "section": "F2C · 期刊稿 p.9",
-          "quote": "表 7：仅器材类 21 项、仅设施类 19 项、两类兼用 3 项（随机期望 13.8，95% 区间 9—18，p<0.001）。",
+          "quote": "表 6：仅器材类 21 项、仅设施类 19 项、两类同时使用 3 项（随机期望 13.8，95% 区间 9—18，p<0.001）。",
           "whyRelevant": "定位新版期刊稿第 9 页对应图表位置，核对填空值「3」。",
           "imageUrl": "./excerpts/V09-Q11_ev1_5c968d02fc.png",
           "imageWidth": 1187,
@@ -26039,8 +26039,8 @@
           "caption": "表 6 器材类与设施类载体组合的实际分布与零模型检验（新版单栏稿第 9 页截取）",
           "docCode": "M_LATEX",
           "page": 9,
-          "width": 1305,
-          "height": 751
+          "width": 1754,
+          "height": 951
         }
       ],
       "jumpBack": {
@@ -26057,11 +26057,11 @@
       "paperCode": "V09",
       "num": 12,
       "type": "挖空选择题",
-      "title": "读表 7：四组互斥分类的总项目数核对",
-      "moduleTag": "表 7 · 组合对照",
+      "title": "读表 6：四组互斥分类的总项目数核对",
+      "moduleTag": "表 6 · 组合对照",
       "sectionTag": "F2C · 期刊稿 p.9",
       "difficulty": "基础",
-      "stemMarkdown": "将题干所附「表 7」中四类组合的实际项目数相加（仅器材类 21 + 仅设施类 19 + 两类兼用 3 + 两类皆无 3），其总和恰好等于全样本项目总数 【 ______ 】。",
+      "stemMarkdown": "将题干所附「表 6」中四类组合的实际项目数相加（仅器材类 21 + 仅设施类 19 + 两类同时使用 3 + 两类皆无 3），其总和恰好等于全样本项目总数 【 ______ 】。",
       "options": [
         {
           "key": "A",
@@ -26107,8 +26107,8 @@
           "caption": "表 6 器材类与设施类载体组合的实际分布与零模型检验（新版单栏稿第 9 页截取）",
           "docCode": "M_LATEX",
           "page": 9,
-          "width": 1305,
-          "height": 751
+          "width": 1754,
+          "height": 951
         }
       ],
       "jumpBack": {
@@ -26633,14 +26633,14 @@
           "sourceKind": "manuscript",
           "docCode": "M_LATEX",
           "docTitle": "行动者网络视域下粤港澳大湾区高校科技传播的转译机制、协同特征与优化路径（新版单栏 LaTeX 稿）",
-          "page": 19,
+          "page": 18,
           "totalPages": 26,
           "section": "F3 · 期刊稿 p.17",
           "quote": "结合网络中心性与持续实施记录可以作出关键区分：高频跨校载体与项目跨年持续之间并无必然对应。",
           "whyRelevant": "定位新版期刊稿第 17 页对应图表位置，核对填空值「涉及高校数量较多的合作方类别，未必对应更高的项目跨年开展比例」。",
           "imageUrl": "./excerpts/V09-Q20_ev1_d51c7ff46a.png",
           "imageWidth": 1187,
-          "imageHeight": 559,
+          "imageHeight": 416,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -26658,7 +26658,7 @@
       "jumpBack": {
         "kind": "pdf",
         "docCode": "M_LATEX",
-        "page": 19,
+        "page": 18,
         "label": "位置跳回 · 期刊稿第 17 页（F3）",
         "section": "图 4 协同网络及各类行动者的涉及范围（宋体纯黑白椭圆眼状布局，新版单栏稿第 17 页）"
       }
@@ -27097,7 +27097,7 @@
           "whyRelevant": "为第 5 章去单点依赖路径提供最核心的量化依据。",
           "imageUrl": "./excerpts/V10-Q01_ev1_fa007d5a83.png",
           "imageWidth": 1187,
-          "imageHeight": 552,
+          "imageHeight": 553,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -27136,7 +27136,7 @@
           "whyRelevant": "为广东高校补充经费与专用设施依托条件提供量化依据。",
           "imageUrl": "./excerpts/V10-Q02_ev1_51d7c02b48.png",
           "imageWidth": 1187,
-          "imageHeight": 416,
+          "imageHeight": 534,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -27214,7 +27214,7 @@
           "whyRelevant": "直面论文末句提出的核心方法论缺口并设计后续预注册检验路线。",
           "imageUrl": "./excerpts/V10-Q04_ev1_fd29735b98.png",
           "imageWidth": 1187,
-          "imageHeight": 492,
+          "imageHeight": 605,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -27253,7 +27253,7 @@
           "whyRelevant": "剖析共线识别障碍并提出定向补样策略。",
           "imageUrl": "./excerpts/V10-Q05_ev1_50c306db7c.png",
           "imageWidth": 1187,
-          "imageHeight": 1056,
+          "imageHeight": 1092,
           "pdfUrl": "./docs/main/manuscript_latex.pdf",
           "matchStatus": "exact"
         }
@@ -28110,7 +28110,7 @@
           "docCode": "R09",
           "page": 2,
           "width": 855,
-          "height": 389
+          "height": 379
         }
       ],
       "jumpBack": {
@@ -30379,11 +30379,11 @@
       "paperCode": "C01",
       "num": 17,
       "type": "挖空选择题",
-      "title": "四类载体组合（仅器材类/仅设施类/两类兼用/两类皆无）的向量化统计函数",
+      "title": "四类载体组合（仅器材类/仅设施类/两类同时使用/两类皆无）的向量化统计函数",
       "moduleTag": "载体组合",
       "sectionTag": "03_translation_synergy_analysis.R · L203–L207",
       "difficulty": "核心",
-      "stemMarkdown": "函数 `fam(m)` 同时用于观测矩阵 `M` 与 10,000 个 Curveball 随机矩阵，依次统计仅器材类、仅设施类、两类兼用与两类皆无的项目数，空缺处返回四元向量的表达式为：\n\n源码定位：`build/r/03_translation_synergy_analysis.R` 第 L203–L207 行\n\n```r\nR$within_kit <- qf(colSums(simco[blk(KIT, KIT), ]), sum(obs[blk(KIT, KIT)]))\nfam <- function(m) { k <- rowSums(m[, KIT]) > 0; s <- rowSums(m[, SITE]) > 0; 【 ______ 】 }\nfo <- fam(M); fs <- apply(sim, 3, fam); fam_lab <- c(\"仅器材类\", \"仅设施类\", \"两类兼用\", \"两类皆无\")\nft <- do.call(rbind, lapply(1:4, function(i) { z <- qf(fs[i, ], fo[i]); data.frame(group = fam_lab[i], obs = z$obs, mean = z$mean, lo = z$lo, hi = z$hi, p = z$p) }))\nwr(ft, \"family_counts.csv\"); R$family <- setNames(lapply(1:4, function(i) as.list(ft[i, -1])), c(\"kit\", \"site\", \"both\", \"none\"))\n```",
+      "stemMarkdown": "函数 `fam(m)` 同时用于观测矩阵 `M` 与 10,000 个 Curveball 随机矩阵，依次统计仅器材类、仅设施类、两类同时使用与两类皆无的项目数，空缺处返回四元向量的表达式为：\n\n源码定位：`build/r/03_translation_synergy_analysis.R` 第 L203–L207 行\n\n```r\nR$within_kit <- qf(colSums(simco[blk(KIT, KIT), ]), sum(obs[blk(KIT, KIT)]))\nfam <- function(m) { k <- rowSums(m[, KIT]) > 0; s <- rowSums(m[, SITE]) > 0; 【 ______ 】 }\nfo <- fam(M); fs <- apply(sim, 3, fam); fam_lab <- c(\"仅器材类\", \"仅设施类\", \"两类同时使用\", \"两类皆无\")\nft <- do.call(rbind, lapply(1:4, function(i) { z <- qf(fs[i, ], fo[i]); data.frame(group = fam_lab[i], obs = z$obs, mean = z$mean, lo = z$lo, hi = z$hi, p = z$p) }))\nwr(ft, \"family_counts.csv\"); R$family <- setNames(lapply(1:4, function(i) as.list(ft[i, -1])), c(\"kit\", \"site\", \"both\", \"none\"))\n```",
       "options": [
         {
           "key": "A",
@@ -33299,7 +33299,7 @@
       "moduleTag": "高亮裁切源码",
       "sectionTag": "05a_crop_evidence_and_terms.py · L468–L485",
       "difficulty": "核心",
-      "stemMarkdown": "`05a_crop_evidence_and_terms.py` 的 `EVIDENCE_SPEC` 对数字文字层 PDF 采用起止短语精确匹配，对无文字层扫描件按页面比例指定 `scan_page + rows`。空缺处采用 `scan_page + rows` 的经典文献截图键为：\n\n源码定位：`build/python/05a_crop_evidence_and_terms.py` 第 L468–L485 行\n\n```python\n                ((0.06, 0.205, 0.50, 0.330), \"Thus, comparing the\", \"random matrices.\", 0, 0, 5.2),\n            ],\n        },\n    ),\n\n    (\n        【 ______ 】,\n        \"core/15_LATOUR_Technology_is_society_made_durable_Sociological_Review_1990.pdf\",\n        {\n            \"scan_page\": 1,\n            \"clip\": (0.055, 0.478, 0.430, 0.898),\n            \"rows\": [\n                (0.2610, 0.4135, 0.5295, 0.5462),\n                (0.0635, 0.4135, 0.5502, 0.5660),\n                (0.0635, 0.4135, 0.5702, 0.5860),\n                (0.0635, 0.4135, 0.5898, 0.6068),\n                (0.0635, 0.3722, 0.6105, 0.6290),\n            ],\n```",
+      "stemMarkdown": "`05a_crop_evidence_and_terms.py` 的 `EVIDENCE_SPEC` 对数字文字层 PDF 采用起止短语精确匹配，对无文字层扫描件按页面比例指定 `scan_page + rows`。空缺处采用 `scan_page + rows` 的经典文献截图键为：\n\n源码定位：`build/python/05a_crop_evidence_and_terms.py` 第 L468–L485 行\n\n```python\n            \"spans\": [\n                ((0.06, 0.205, 0.50, 0.320), \"Thus, comparing the\", \"random matrices.\", 0, 0, -1.2),\n            ],\n        },\n    ),\n\n    (\n        【 ______ 】,\n        \"core/15_LATOUR_Technology_is_society_made_durable_Sociological_Review_1990.pdf\",\n        {\n            \"scan_page\": 1,\n            \"clip\": (0.055, 0.478, 0.430, 0.898),\n            \"rows\": [\n                (0.2610, 0.4135, 0.5295, 0.5462),\n                (0.0635, 0.4135, 0.5502, 0.5660),\n                (0.0635, 0.4135, 0.5702, 0.5860),\n                (0.0635, 0.4135, 0.5898, 0.6068),\n                (0.0635, 0.3722, 0.6105, 0.6290),\n```",
       "options": [
         {
           "key": "A",

@@ -463,9 +463,10 @@ EVIDENCE_SPEC = [
         "core/16_STRONA_Fast_unbiased_procedure_randomize_binary_matrices_Nature_Communications_2014.pdf",
         {
             "page": 2,
-            "clip": (0.060, 0.180, 0.504, 0.332),
+            "exact_clip": True,
+            "clip": (0.060, 0.1975, 0.504, 0.3446),
             "spans": [
-                ((0.06, 0.205, 0.50, 0.330), "Thus, comparing the", "random matrices.", 0, 0, 5.2),
+                ((0.06, 0.205, 0.50, 0.320), "Thus, comparing the", "random matrices.", 0, 0, -1.2),
             ],
         },
     ),
